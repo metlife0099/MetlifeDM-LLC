@@ -72,7 +72,12 @@ const drawHeader = (doc, quotation, logoBuffer) => {
 
 const drawFooter = (doc, quotation, page, pages) => {
   const brand = quotation.branding || {};
-  const contact = [brand.website, brand.email, brand.address].filter(Boolean).join('  •  ');
+  const configuredWebsite = String(brand.website || '');
+  const website = /^(?:https?:\/\/)?(?:localhost|127\.0\.0\.1)(?::\d+)?/i.test(configuredWebsite)
+    ? 'www.metlifedm.com'
+    : configuredWebsite || 'www.metlifedm.com';
+  const address = brand.address || '#571, Nassau, DE 19969, US';
+  const contact = [website, brand.email, address].filter(Boolean).join('  •  ');
   doc.moveTo(MARGIN, 806).lineTo(PAGE.width - MARGIN, 806).lineWidth(0.6).strokeColor(GOLD).stroke();
   doc.fillColor(MUTED).font('Helvetica').fontSize(7.5)
     .text(contact, MARGIN, 814, { width: CONTENT_WIDTH - 50, align: 'left', lineBreak: false });
@@ -90,9 +95,26 @@ const ensureSpace = (doc, height, quotation, logoBuffer) => {
 };
 
 const sectionTitle = (doc, title) => {
-  doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(9)
+  doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(10)
     .text(title.toUpperCase(), MARGIN, doc.y, { characterSpacing: 1.2 });
-  doc.moveDown(0.45);
+  doc.moveDown(0.7);
+};
+
+const contentTypography = (value) => {
+  const length = String(value || '').length;
+  if (length <= 450) return { fontSize: 13, lineGap: 8 };
+  if (length <= 1200) return { fontSize: 11.5, lineGap: 6 };
+  return { fontSize: 10, lineGap: 4.5 };
+};
+
+const drawStandaloneTextPage = (doc, title, value, quotation, logoBuffer) => {
+  if (!value) return;
+  addPage(doc, quotation, logoBuffer);
+  sectionTitle(doc, title);
+  doc.moveDown(0.6);
+  const typography = contentTypography(value);
+  doc.fillColor(SLATE).font('Helvetica').fontSize(typography.fontSize)
+    .text(value, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: typography.lineGap });
 };
 
 const drawServiceSections = (doc, quotation, logoBuffer) => {
@@ -103,17 +125,23 @@ const drawServiceSections = (doc, quotation, logoBuffer) => {
       : [];
   if (!sections.length) return;
 
-  ensureSpace(doc, 60, quotation, logoBuffer);
-  sectionTitle(doc, 'Service scope & deliverables');
   sections.forEach((service, index) => {
-    ensureSpace(doc, 58, quotation, logoBuffer);
+    addPage(doc, quotation, logoBuffer);
+    sectionTitle(doc, `Service ${String(index + 1).padStart(2, '0')} / Scope & deliverables`);
     const headingY = doc.y;
-    doc.rect(MARGIN, headingY, CONTENT_WIDTH, 25).fill(SOFT);
-    doc.fillColor(GOLD).font('Helvetica-Bold').fontSize(8)
-      .text(String(index + 1).padStart(2, '0'), MARGIN + 9, headingY + 8, { width: 24 });
-    doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(10)
-      .text(service.title, MARGIN + 39, headingY + 7, { width: CONTENT_WIDTH - 48 });
-    doc.y = headingY + 34;
+    doc.rect(MARGIN, headingY, CONTENT_WIDTH, 52).fill(SOFT);
+    doc.fillColor(GOLD).font('Helvetica-Bold').fontSize(11)
+      .text(String(index + 1).padStart(2, '0'), MARGIN + 14, headingY + 20, { width: 28 });
+    doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(18)
+      .text(service.title, MARGIN + 50, headingY + 15, { width: CONTENT_WIDTH - 66 });
+    doc.y = headingY + 72;
+
+    const pointCount = (service.scope?.length || 0) + (service.deliverables?.length || 0);
+    const pointStyle = pointCount <= 8
+      ? { fontSize: 12, lineGap: 5, spacing: 0.5 }
+      : pointCount <= 16
+        ? { fontSize: 10.5, lineGap: 4, spacing: 0.35 }
+        : { fontSize: 9.25, lineGap: 3, spacing: 0.2 };
 
     const groups = [
       ['Scope of work', service.scope],
@@ -121,60 +149,66 @@ const drawServiceSections = (doc, quotation, logoBuffer) => {
     ];
     groups.forEach(([label, points]) => {
       if (!points?.length) return;
-      ensureSpace(doc, 30, quotation, logoBuffer);
-      doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(8)
+      ensureSpace(doc, 38, quotation, logoBuffer);
+      doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(9.5)
         .text(label.toUpperCase(), MARGIN + 8, doc.y, { characterSpacing: 0.8 });
-      doc.moveDown(0.35);
+      doc.moveDown(0.65);
       points.forEach((point) => {
-        ensureSpace(doc, 22, quotation, logoBuffer);
+        const pointHeight = doc.heightOfString(point, { width: CONTENT_WIDTH - 30, lineGap: pointStyle.lineGap });
+        ensureSpace(doc, pointHeight + 10, quotation, logoBuffer);
         const pointY = doc.y;
-        doc.fillColor(GOLD).circle(MARGIN + 12, pointY + 4.5, 1.8).fill();
-        doc.fillColor(SLATE).font('Helvetica').fontSize(9)
-          .text(point, MARGIN + 22, pointY, { width: CONTENT_WIDTH - 30, lineGap: 2 });
-        doc.moveDown(0.22);
+        doc.fillColor(GOLD).circle(MARGIN + 12, pointY + pointStyle.fontSize * 0.48, 2.1).fill();
+        doc.fillColor(SLATE).font('Helvetica').fontSize(pointStyle.fontSize)
+          .text(point, MARGIN + 22, pointY, { width: CONTENT_WIDTH - 30, lineGap: pointStyle.lineGap });
+        doc.moveDown(pointStyle.spacing);
       });
-      doc.moveDown(0.35);
+      doc.moveDown(0.7);
     });
-    doc.moveDown(0.65);
   });
 };
 
 const drawTableHeader = (doc) => {
   const y = doc.y;
-  doc.rect(MARGIN, y, CONTENT_WIDTH, 25).fill(NAVY);
-  doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(8);
-  doc.text('SERVICE / DELIVERABLE', MARGIN + 8, y + 8, { width: 250 });
-  doc.text('QTY', 365, y + 8, { width: 40, align: 'right' });
-  doc.text('RATE', 411, y + 8, { width: 62, align: 'right' });
-  doc.text('AMOUNT', 477, y + 8, { width: 62, align: 'right' });
-  doc.y = y + 25;
+  doc.rect(MARGIN, y, CONTENT_WIDTH, 32).fill(NAVY);
+  doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(9);
+  doc.text('SERVICE / DELIVERABLE', MARGIN + 10, y + 11, { width: 248 });
+  doc.text('QTY', 365, y + 11, { width: 40, align: 'right' });
+  doc.text('RATE', 411, y + 11, { width: 62, align: 'right' });
+  doc.text('AMOUNT', 477, y + 11, { width: 62, align: 'right' });
+  doc.y = y + 32;
 };
 
 const drawPricing = (doc, quotation, logoBuffer) => {
-  ensureSpace(doc, 70, quotation, logoBuffer);
+  ensureSpace(doc, 110, quotation, logoBuffer);
   sectionTitle(doc, 'Investment');
+  doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(18)
+    .text(quotation.projectTitle, MARGIN, doc.y, { width: CONTENT_WIDTH });
+  doc.moveDown(0.35);
+  doc.fillColor(MUTED).font('Helvetica').fontSize(10)
+    .text(`Pricing summary · ${quotation.currency}`, MARGIN, doc.y, { width: CONTENT_WIDTH });
+  doc.moveDown(1.2);
   drawTableHeader(doc);
   quotation.lineItems.forEach((item, index) => {
     const descriptionHeight = item.description
       ? doc.heightOfString(item.description, { width: 245, lineGap: 1 })
       : 0;
-    const rowHeight = Math.max(34, 24 + descriptionHeight);
+    const rowHeight = Math.max(52, 34 + descriptionHeight);
     if (doc.y + rowHeight > 760) {
       addPage(doc, quotation, logoBuffer);
       drawTableHeader(doc);
     }
     const y = doc.y;
     if (index % 2 === 1) doc.rect(MARGIN, y, CONTENT_WIDTH, rowHeight).fill(SOFT);
-    doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(8.5)
-      .text(item.title, MARGIN + 8, y + 8, { width: 245 });
+    doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(10.5)
+      .text(item.title, MARGIN + 10, y + 11, { width: 243 });
     if (item.description) {
-      doc.fillColor(MUTED).font('Helvetica').fontSize(7.5)
-        .text(item.description, MARGIN + 8, y + 21, { width: 245, lineGap: 1 });
+      doc.fillColor(MUTED).font('Helvetica').fontSize(8.5)
+        .text(item.description, MARGIN + 10, y + 28, { width: 243, lineGap: 2 });
     }
-    doc.fillColor(SLATE).font('Helvetica').fontSize(8.5)
-      .text(String(item.quantity), 365, y + 10, { width: 40, align: 'right' })
-      .text(money(item.unitPrice, quotation.currency), 411, y + 10, { width: 62, align: 'right' })
-      .text(money(item.amount, quotation.currency), 477, y + 10, { width: 62, align: 'right' });
+    doc.fillColor(SLATE).font('Helvetica').fontSize(9.5)
+      .text(String(item.quantity), 365, y + 18, { width: 40, align: 'right' })
+      .text(money(item.unitPrice, quotation.currency), 411, y + 18, { width: 62, align: 'right' })
+      .text(money(item.amount, quotation.currency), 477, y + 18, { width: 62, align: 'right' });
     doc.moveTo(MARGIN, y + rowHeight).lineTo(PAGE.width - MARGIN, y + rowHeight)
       .lineWidth(0.4).strokeColor(LINE).stroke();
     doc.y = y + rowHeight;
@@ -184,10 +218,10 @@ const drawPricing = (doc, quotation, logoBuffer) => {
   const x = 365;
   let y = doc.y + 10;
   const totalRow = (label, value, bold = false) => {
-    doc.fillColor(bold ? NAVY : SLATE).font(bold ? 'Helvetica-Bold' : 'Helvetica').fontSize(bold ? 10 : 8.5)
+    doc.fillColor(bold ? NAVY : SLATE).font(bold ? 'Helvetica-Bold' : 'Helvetica').fontSize(bold ? 13 : 10)
       .text(label, x, y, { width: 88 })
       .text(value, 455, y, { width: 84, align: 'right' });
-    y += bold ? 22 : 17;
+    y += bold ? 29 : 22;
   };
   totalRow('Subtotal', money(quotation.subtotal, quotation.currency));
   if (quotation.discount > 0) totalRow('Discount', `−${money(quotation.discount, quotation.currency)}`);
@@ -268,27 +302,18 @@ export const generateQuotationPdf = async (quotationInput) => {
       .text(quotation.projectTitle, MARGIN + 14, doc.y + 5, { width: CONTENT_WIDTH - 28 });
     doc.y += 72;
     sectionTitle(doc, 'Project overview');
-    doc.fillColor(SLATE).font('Helvetica').fontSize(9.5)
-      .text(quotation.projectSummary, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: 3 });
+    doc.fillColor(SLATE).font('Helvetica').fontSize(11.5)
+      .text(quotation.projectSummary, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: 5 });
     doc.moveDown(1);
 
+    addPage(doc, quotation, logoBuffer);
     drawPricing(doc, quotation, logoBuffer);
     drawServiceSections(doc, quotation, logoBuffer);
 
-    const textSections = [
-      ['Timeline', quotation.timeline],
-      ['Payment terms', quotation.paymentTerms],
-      ['Terms & conditions', quotation.terms],
-      ['Notes', quotation.notes],
-    ];
-    for (const [title, value] of textSections) {
-      if (!value) continue;
-      ensureSpace(doc, 55, quotation, logoBuffer);
-      sectionTitle(doc, title);
-      doc.fillColor(SLATE).font('Helvetica').fontSize(9)
-        .text(value, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: 3 });
-      doc.moveDown(0.8);
-    }
+    drawStandaloneTextPage(doc, 'Timeline', quotation.timeline, quotation, logoBuffer);
+    drawStandaloneTextPage(doc, 'Payment terms', quotation.paymentTerms, quotation, logoBuffer);
+    drawStandaloneTextPage(doc, 'Terms & conditions', quotation.terms, quotation, logoBuffer);
+    drawStandaloneTextPage(doc, 'Additional notes', quotation.notes, quotation, logoBuffer);
 
     drawSignature(doc, quotation, signatureBuffer, coFounderSignatureBuffer, sealBuffer, logoBuffer);
     doc.fillColor(MUTED).font('Helvetica-Oblique').fontSize(7.5)

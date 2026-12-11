@@ -51,8 +51,8 @@ const resolveBranding = async (signatoryId) => {
     logoUrl: settings.site?.logo?.url,
     sealImageUrl: settings.business?.sealImage?.url,
     email: settings.contact?.email || config.mail.from.address,
-    website: config.urls.client?.replace(/^https?:\/\//, ''),
-    address: addressLine(primaryAddress),
+    website: 'www.metlifedm.com',
+    address: addressLine(primaryAddress) || '#571, Nassau, DE 19969, US',
     signatory: signatory ? {
       id: signatory._id,
       name: signatory.name,

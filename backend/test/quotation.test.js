@@ -18,6 +18,10 @@ const payload = () => ({
     { title: 'SEO', scope: ['Technical optimization'], deliverables: ['SEO report'] },
     { title: 'Social Media Marketing', scope: ['Campaign management'], deliverables: ['Monthly content plan'] },
   ],
+  timeline: 'Delivery will follow the agreed project milestones.',
+  paymentTerms: 'Payment is due according to the approved milestone schedule.',
+  terms: 'Work outside the approved scope requires a written change request.',
+  notes: 'Thank you for the opportunity to prepare this quotation.',
   validUntil: new Date(Date.now() + 86_400_000),
 });
 
@@ -65,6 +69,8 @@ test('quotation PDF is a valid generated PDF document', async () => {
   });
   assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
   assert.ok(pdf.length > 1000);
+  const pageCount = (pdf.toString('latin1').match(/\/Type \/Page\b/g) || []).length;
+  assert.ok(pageCount >= 9);
 });
 
 test('INR quotation PDF renders with portable currency labeling', async () => {
