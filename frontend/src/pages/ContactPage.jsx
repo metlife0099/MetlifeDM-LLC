@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button.jsx';
 import Seo from '@/components/seo/Seo.jsx';
 import { leadsApi } from '@/api/index.js';
 import { getErrorMessage } from '@/api/client.js';
+import { trackEvent } from '@/utils/analytics.js';
 import { BUDGET_OPTIONS, TIMELINE_OPTIONS, SERVICE_CATEGORIES, SITE } from '@/utils/constants.js';
 
 const PHONE_US = /^\+?1?[-.\s]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/;
@@ -49,6 +50,11 @@ export default function ContactPage() {
   const mutation = useMutation({
     mutationFn: leadsApi.submitContact,
     onSuccess: () => {
+      trackEvent('generate_lead', {
+        lead_source: 'contact_form',
+        form_name: 'contact_form',
+      });
+
       toast.success('Message received. We will review it and follow up by email.');
       reset();
     },
@@ -151,6 +157,8 @@ export default function ContactPage() {
 
             {/* Form */}
             <motion.form
+              id="contact-form"
+              name="contact_form"
               onSubmit={handleSubmit(onSubmit)}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
