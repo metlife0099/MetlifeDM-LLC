@@ -5,6 +5,7 @@ import { ArrowUpRight, Facebook, Instagram, Linkedin, Twitter } from 'lucide-rea
 import toast from 'react-hot-toast';
 import { leadsApi } from '@/api/index.js';
 import { getErrorMessage } from '@/api/client.js';
+import { trackEvent } from '@/utils/analytics.js';
 import { NAV_FOOTER, SITE } from '@/utils/constants.js';
 import Button from '@/components/ui/Button.jsx';
 import { Container } from '@/components/ui/Layout.jsx';
@@ -53,6 +54,10 @@ export default function Footer() {
   const mutation = useMutation({
     mutationFn: leadsApi.subscribeNewsletter,
     onSuccess: () => {
+      trackEvent('sign_up', {
+        method: 'newsletter',
+      });
+
       toast.success('Subscribed. Watch your inbox.');
       reset();
     },
@@ -71,7 +76,12 @@ export default function Footer() {
               <span className="text-italic-fraunces text-ultra-soft">{settings.footer.newsletterSubtitle}</span>
             </h2>
           </div>
-          <form onSubmit={handleSubmit(mutation.mutate)} className="space-y-4">
+          <form
+            id="newsletter-form"
+            name="newsletter_form"
+            onSubmit={handleSubmit(mutation.mutate)}
+            className="space-y-4"
+          >
             <div className="flex flex-col sm:flex-row gap-4">
               <input
                 aria-label="Full name for newsletter"
