@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { cookieDeletionTargets } from '@/utils/consent.js';
+import { isAnalyticsDebugMode } from '@/utils/analytics.js';
 import { usePublicSettings } from '@/providers/PublicSettingsProvider.jsx';
 
 const loadScript = (id, src) => {
@@ -43,6 +44,7 @@ export default function AnalyticsConsent() {
   const initializedMeta = useRef(false);
   const gaId = settings.analytics.ga4Id;
   const metaPixelId = settings.analytics.metaPixelId;
+  const gaDebugMode = isAnalyticsDebugMode();
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -71,7 +73,11 @@ export default function AnalyticsConsent() {
       loadScript('metlifedm-ga4', `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`);
       if (initializedGa.current !== gaId) {
         window.gtag('js', new Date());
-        window.gtag('config', gaId, { anonymize_ip: true, send_page_view: false });
+        window.gtag('config', gaId, {
+          anonymize_ip: true,
+          send_page_view: false,
+          ...(gaDebugMode ? { debug_mode: true } : {}),
+        });
         initializedGa.current = gaId;
       }
       window.gtag('event', 'page_view', {
@@ -107,7 +113,7 @@ export default function AnalyticsConsent() {
 
     if (!analyticsAllowed) deleteCookiesMatching(/^(_ga|_gid|_gat)/);
     if (!marketingAllowed) deleteCookiesMatching(/^(_fbp|_fbc)/);
-  }, [preferences, gaId, metaPixelId, pathname, search]);
+  }, [preferences, gaId, gaDebugMode, metaPixelId, pathname, search]);
 
   return null;
 }
