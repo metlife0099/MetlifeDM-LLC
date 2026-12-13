@@ -15,7 +15,7 @@ export default function PublicSettingsProvider({ children }) {
   });
 
   const settings = useMemo(() => normalizePublicSettings(data?.settings, {
-    ga4Id: import.meta.env.VITE_GA4_ID,
+    ga4Id: import.meta.env.VITE_GA4_ID || 'G-TJ25GRV3SZ',
     gtmId: import.meta.env.VITE_GTM_ID,
     metaPixelId: import.meta.env.VITE_META_PIXEL_ID,
   }), [data?.settings]);
