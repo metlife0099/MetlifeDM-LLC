@@ -186,19 +186,19 @@ export default function PortfolioDetailsPage() {
               <div className="space-y-10 max-w-3xl">
                 {p.overview && (
                   <div>
-                    <h3 className="text-display-sm mb-4">The brief</h3>
+                    <h2 className="text-display-sm mb-4">The brief</h2>
                     <p className="text-lg text-slate leading-relaxed whitespace-pre-line">{p.overview}</p>
                   </div>
                 )}
                 {p.challenge && (
                   <div>
-                    <h3 className="text-display-sm mb-4">The challenge</h3>
+                    <h2 className="text-display-sm mb-4">The challenge</h2>
                     <p className="text-lg text-slate leading-relaxed whitespace-pre-line">{p.challenge}</p>
                   </div>
                 )}
                 {p.solution && (
                   <div>
-                    <h3 className="text-display-sm mb-4">The solution</h3>
+                    <h2 className="text-display-sm mb-4">The solution</h2>
                     <p className="text-lg text-slate leading-relaxed whitespace-pre-line">{p.solution}</p>
                   </div>
                 )}

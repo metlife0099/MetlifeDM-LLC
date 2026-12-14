@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { usePublicSettings } from '@/providers/PublicSettingsProvider.jsx';
+import { buildSeoDescription, buildSeoTitle } from '@/utils/seoMeta.js';
 
 /**
  * <SEO />
@@ -46,7 +47,6 @@ export default function SEO({
 }) {
   const settings = usePublicSettings();
   const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com').replace(/\/$/, '');
-  const finalDescription = description || settings.seo.defaultMetaDescription;
   const finalAuthor = author || settings.site.name;
   const finalVerification = {
     google: import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || undefined,
@@ -59,9 +59,18 @@ export default function SEO({
     ? canonicalPath
     : `${siteUrl}${canonicalPath.startsWith('/') ? '' : '/'}${canonicalPath}`;
 
-  const finalTitle = absoluteTitle || (title
-    ? `${title} · ${settings.site.name}`
-    : settings.seo.defaultMetaTitle);
+  const finalTitle = buildSeoTitle({
+    title: title || settings.seo.defaultMetaTitle,
+    absoluteTitle,
+    siteName: settings.site.name,
+    pathname: location.pathname,
+  });
+  const finalDescription = buildSeoDescription({
+    description,
+    fallback: settings.seo.defaultMetaDescription,
+    pathname: location.pathname,
+    pageTitle: title || finalTitle,
+  });
 
   const suppliedSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   const hasBreadcrumbs = suppliedSchemas.some((schema) => schema?.['@type'] === 'BreadcrumbList');

@@ -240,9 +240,9 @@ export default function CareerDetailsPage() {
                 >
                   <div>
                     <Eyebrow>Apply</Eyebrow>
-                    <h3 className="text-display-sm mt-2">
+                    <h2 className="text-display-sm mt-2">
                       Send an <span className="text-italic-fraunces text-ultra">intro.</span>
-                    </h3>
+                    </h2>
                   </div>
 
                   <div className="grid gap-4 md:grid-cols-2">
