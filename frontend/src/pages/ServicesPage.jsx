@@ -75,6 +75,11 @@ export default function ServicesPage() {
             leads. These are the tools we reach for once we know. Prefer to start with your industry instead?{' '}
             <Link to="/industries" className="link-underline text-ivory">See industry playbooks</Link>.
           </p>
+          <p className="text-ivory/75 mt-5 max-w-xl leading-relaxed">
+            Looking for a digital marketing partner to help your business grow?{' '}
+            <Link to="/" className="link-underline text-ivory">Discover MetlifeDM</Link>{' '}
+            and learn how our senior team approaches sustainable digital growth.
+          </p>
         </Container>
       </Section>
 

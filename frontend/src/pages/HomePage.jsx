@@ -105,6 +105,9 @@ export default function HomePage() {
                 <Button to="/consultation" size="lg" variant="inverse">
                   Find My Growth Path <ArrowUpRight size={16} strokeWidth={1.5} />
                 </Button>
+                <Button to="/services" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
+                  Explore Our Digital Marketing Services
+                </Button>
                 <Button to="/case-studies" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
                   See how we work
                 </Button>
@@ -170,7 +173,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Button to="/services" variant="underline" size="md">
-              All services <ArrowRight size={14} strokeWidth={1.5} />
+              Explore Our Digital Marketing Services <ArrowRight size={14} strokeWidth={1.5} />
             </Button>
           </div>
           {servicesLoading ? (
@@ -182,6 +185,15 @@ export default function HomePage() {
           ) : (
             <div className="text-slate text-sm">No services are published yet.</div>
           )}
+          <nav aria-label="Explore core digital marketing services" className="mt-10 border-t border-hairline pt-8">
+            <p className="text-mono text-xs uppercase tracking-widest text-slate mb-4">Explore core services</p>
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <Link to="/services/search-engine-optimization-seo" className="text-sm text-ink link-underline">SEO Services</Link>
+              <Link to="/services/pay-per-click-ppc-advertising" className="text-sm text-ink link-underline">Google Ads &amp; PPC Management</Link>
+              <Link to="/services/social-media-marketing-advertising" className="text-sm text-ink link-underline">Social Media Marketing</Link>
+              <Link to="/services/professional-website-development-services" className="text-sm text-ink link-underline">Website Development</Link>
+            </div>
+          </nav>
         </Container>
       </Section>
 

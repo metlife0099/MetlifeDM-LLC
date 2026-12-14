@@ -41,7 +41,12 @@ export default function Footer() {
   const configuredFooterColumns = settings.footer.columns.length ? settings.footer.columns : NAV_FOOTER;
   const footerColumns = configuredFooterColumns.map((column) => ({
     ...column,
-    links: column.links.filter((link) => PUBLIC_PRICING_VISIBLE || link.href !== '/pricing'),
+    links: [
+      ...(column.title.toLowerCase() === 'solutions' && !column.links.some((link) => link.href === '/services')
+        ? [{ label: 'All Digital Marketing Services', href: '/services' }]
+        : []),
+      ...column.links,
+    ].filter((link) => PUBLIC_PRICING_VISIBLE || link.href !== '/pricing'),
   }));
   const primaryAddress = settings.contact.addresses.find((address) => address.isPrimary) || settings.contact.addresses[0];
   const locationLabel = [primaryAddress?.city, primaryAddress?.state].filter(Boolean).join(', ');
@@ -121,13 +126,13 @@ export default function Footer() {
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-6">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
+            <Link to="/" aria-label={`${settings.site.name} homepage`} className="flex items-center gap-3 mb-4 w-fit">
               <img src={settings.site.logo} alt="" className="h-11 w-auto" />
               <div className="text-display-md text-ivory">
                 {settings.site.name}
                 <span className="text-ultra-soft">.</span>
               </div>
-            </div>
+            </Link>
             <p className="text-ivory/60 text-sm max-w-sm mb-8 leading-relaxed">
               {settings.footer.about}
             </p>

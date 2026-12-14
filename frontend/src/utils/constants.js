@@ -73,6 +73,7 @@ export const NAV_FOOTER = [
   {
     title: 'Solutions',
     links: [
+      { label: 'All Digital Marketing Services', href: '/services' },
       { label: 'Growth Solutions', href: '/growth-solutions' },
       { label: 'SEO & Search Growth', href: '/seo' },
       { label: 'Google Ads & Paid Growth', href: '/google-ads' },

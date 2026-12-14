@@ -49,6 +49,8 @@ for (const route of generatedRoutes) {
     [!isDetailRoute || count(html, /<p\b/gi) >= 1, 'detail page must contain visible descriptive content'],
     [!hasHeadingSkip, 'heading hierarchy must not skip levels'],
     [count(html, /<a\b[^>]*href=["']\//gi) >= 5, 'must contain crawlable internal links'],
+    [html.includes('href="/"'), 'must contain a crawlable homepage link'],
+    [html.includes('href="/services"'), 'must contain a crawlable Services hub link'],
     [count(html, /<meta\b[^>]*property=["']og:title["']/gi) === 1, 'must contain exactly one Open Graph title'],
     [count(html, /<meta\b[^>]*property=["']og:description["']/gi) === 1, 'must contain exactly one Open Graph description'],
     [count(html, /<meta\b[^>]*property=["']og:url["']/gi) === 1, 'must contain exactly one Open Graph URL'],
@@ -98,6 +100,19 @@ for (const [heading, routes] of primaryHeadings) {
 }
 
 const servicesHtml = await readFile(routeFile('/services'), 'utf8');
+const homepageHtml = await readFile(routeFile('/'), 'utf8');
+for (const [html, href, label, message] of [
+  [homepageHtml, '/services', 'Explore Our Digital Marketing Services', '/: missing prominent Services hub link'],
+  [homepageHtml, '/services/search-engine-optimization-seo', 'SEO Services', '/: missing SEO service link'],
+  [homepageHtml, '/services/pay-per-click-ppc-advertising', 'Google Ads &amp; PPC Management', '/: missing paid media service link'],
+  [homepageHtml, '/services/social-media-marketing-advertising', 'Social Media Marketing', '/: missing social media service link'],
+  [homepageHtml, '/services/professional-website-development-services', 'Website Development', '/: missing website development link'],
+  [servicesHtml, '/', 'Discover MetlifeDM', '/services: missing contextual homepage link'],
+  [servicesHtml, '/services', 'All Digital Marketing Services', '/services: missing footer Services hub link'],
+]) {
+  if (!html.includes(`href="${href}"`) || !html.includes(label)) failures.push(message);
+}
+
 const serviceCards = [...servicesHtml.matchAll(/<article\b[^>]*data-ssg-service-card=["'][^"']+["'][^>]*>([\s\S]*?)<\/article>/gi)];
 const serviceDescriptions = serviceCards.map((card) => {
   const description = card[1].match(/<p\b[^>]*data-ssg-service-description(?:=["'][^"']*["'])?[^>]*>([\s\S]*?)<\/p>/i);
