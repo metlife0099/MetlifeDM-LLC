@@ -28,6 +28,7 @@ import { usePublicSettings } from '@/providers/PublicSettingsProvider.jsx';
 
 export default function SEO({
   title,
+  absoluteTitle,
   description,
   canonical,
   ogImage,
@@ -58,9 +59,9 @@ export default function SEO({
     ? canonicalPath
     : `${siteUrl}${canonicalPath.startsWith('/') ? '' : '/'}${canonicalPath}`;
 
-  const finalTitle = title
+  const finalTitle = absoluteTitle || (title
     ? `${title} · ${settings.site.name}`
-    : settings.seo.defaultMetaTitle;
+    : settings.seo.defaultMetaTitle);
 
   const suppliedSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   const hasBreadcrumbs = suppliedSchemas.some((schema) => schema?.['@type'] === 'BreadcrumbList');

@@ -30,19 +30,23 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Services for US Businesses"
-        description="SEO, PPC, content, social, web development, and AI marketing services — each one exists to solve a specific business problem, not fill a menu."
-        keywords="digital marketing services, SEO PPC social media services, full service marketing agency, marketing services USA, web development services, AI marketing solutions"
+        title="Digital Marketing Services in Miami"
+        absoluteTitle="Digital Marketing Services in Miami | MetlifeDM"
+        description="Explore digital marketing services in Miami, including SEO, PPC, Google Ads, social media marketing and website development. Get a strategy built for your business."
+        keywords="Digital Marketing Services in Miami, SEO Services Miami, Local SEO Miami, PPC Management Miami, Google Ads Management Miami, Social Media Marketing Miami, Website Development Miami, Web Design Miami, Lead Generation Services Miami"
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
             '@id': 'https://www.metlifedm.com/services#service',
-            name: 'Digital Marketing Services',
+            name: 'Digital Marketing Services in Miami',
             serviceType: 'Digital marketing strategy and execution',
             url: 'https://www.metlifedm.com/services',
             provider: { '@id': 'https://www.metlifedm.com/#organization' },
-            areaServed: 'US',
+            areaServed: [
+              { '@type': 'City', name: 'Miami' },
+              { '@type': 'Country', name: 'United States' },
+            ],
           },
           {
             '@context': 'https://schema.org',
@@ -63,8 +67,8 @@ export default function ServicesPage() {
         <Container className="relative z-10">
           <Eyebrow number="00" light>Services / Not a menu</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            Every service exists<br />
-            <span className="text-italic-fraunces text-ultra-soft">to fix one problem.</span>
+            Digital Marketing Services That{' '}
+            <span className="text-italic-fraunces text-ultra-soft">Drive Business Growth</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
             We don&apos;t start with &ldquo;what service do you want?&rdquo; — we start with what&apos;s costing you

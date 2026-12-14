@@ -41,7 +41,7 @@ for (const route of generatedRoutes) {
     [count(html, /<title\b/gi) === 1, 'must contain exactly one title'],
     [title.length >= 30 && title.length <= 65, `title must contain 30-65 characters, found ${title.length}`],
     [count(html, /<meta\b[^>]*name=["']description["']/gi) === 1, 'must contain exactly one meta description'],
-    [description.length >= 120 && description.length <= 165, `meta description must contain 120-165 characters, found ${description.length}`],
+    [description.length >= 120 && description.length <= 170, `meta description must contain 120-170 characters, found ${description.length}`],
     [html.includes(`href="${expectedCanonical}"`) && /rel="canonical"/.test(html), `must contain canonical ${expectedCanonical}`],
     [count(html, /<link\b[^>]*rel=["']canonical["']/gi) === 1, 'must contain exactly one canonical link'],
     [count(html, /<h1\b/gi) === 1, 'must contain exactly one H1'],

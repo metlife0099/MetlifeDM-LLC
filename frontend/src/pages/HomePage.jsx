@@ -44,9 +44,10 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Digital marketing excellence for USA businesses"
-        description="MetlifeDM helps US businesses grow through SEO, PPC, content, web development, and AI-powered marketing with measurable strategy and senior guidance."
-        keywords="digital marketing agency, digital marketing agency USA, SEO agency, PPC management agency, social media marketing agency, growth marketing agency, business growth agency, US digital marketing company, full service marketing agency"
+        title="Digital Marketing Agency in Miami"
+        absoluteTitle="Digital Marketing Agency in Miami | MetlifeDM"
+        description="MetlifeDM helps Miami businesses grow with SEO, Google Ads, social media marketing and professional website development. Let's build your digital growth strategy."
+        keywords="Digital Marketing Agency in Miami, Miami Digital Marketing Company, Digital Marketing Agency Near Me, Online Marketing Agency Miami, Digital Marketing for Businesses"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
@@ -74,9 +75,8 @@ export default function HomePage() {
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                 className="text-display-hero mt-8 text-ivory"
               >
-                We don&apos;t sell marketing services.
-                <br />
-                We solve <span className="text-italic-fraunces text-ultra-soft">growth bottlenecks.</span>
+                Digital Marketing Agency Helping{' '}
+                <span className="text-italic-fraunces text-ultra-soft">Miami Businesses Grow</span>
               </motion.h1>
               <motion.div
                 initial={{ opacity: 0 }}
