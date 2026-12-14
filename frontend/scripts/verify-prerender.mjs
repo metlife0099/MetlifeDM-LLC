@@ -75,8 +75,12 @@ for (const route of priorityRoutes) {
 }
 
 const renderConfig = await readFile(path.resolve('../render.yaml'), 'utf8');
-if (!/source:\s*\/:route[\s\S]*?destination:\s*\/:route\.html/.test(renderConfig)) {
-  failures.push('render.yaml: missing clean-route to route-specific HTML rewrite');
+for (const route of generatedRoutes.filter((candidate) => candidate !== '/')) {
+  const escapedRoute = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const routeRule = new RegExp(`source:\\s*${escapedRoute}\\s+destination:\\s*${escapedRoute}\\.html`);
+  if (!routeRule.test(renderConfig)) {
+    failures.push(`render.yaml: missing explicit ${route} to ${route}.html rewrite`);
+  }
 }
 if (/source:\s*\/\*[\s\S]*?destination:\s*\/index\.html/.test(renderConfig)) {
   failures.push('render.yaml: catch-all homepage rewrite would override route-specific SSG documents');

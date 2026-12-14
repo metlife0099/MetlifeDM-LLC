@@ -1,7 +1,8 @@
 services:
   - type: web
     runtime: static
-    name: metlifedm-public-site
+    # Must match the existing service behind metlifedm-llc.onrender.com.
+    name: metlifedm-llc
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
@@ -10,6 +11,122 @@ services:
       - type: rewrite
         source: /api/*
         destination: https://api.metlifedm.com/api/*
+      - type: rewrite
+        source: /sitemap.xml
+        destination: https://api.metlifedm.com/api/v1/seo/sitemap.xml
+      - type: rewrite
+        source: /robots.txt
+        destination: https://api.metlifedm.com/api/v1/seo/robots.txt
+
+      # Render must map clean public URLs to their own prerendered documents.
+      # Keep these before every client-side fallback rule.
+      - type: rewrite
+        source: /about
+        destination: /about.html
+      - type: rewrite
+        source: /services
+        destination: /services.html
+      - type: rewrite
+        source: /miami-digital-marketing
+        destination: /miami-digital-marketing.html
+      - type: rewrite
+        source: /growth-solutions
+        destination: /growth-solutions.html
+      - type: rewrite
+        source: /diagnostic
+        destination: /diagnostic.html
+      - type: rewrite
+        source: /pasco
+        destination: /pasco.html
+      - type: rewrite
+        source: /control
+        destination: /control.html
+      - type: rewrite
+        source: /customer-service
+        destination: /customer-service.html
+      - type: rewrite
+        source: /projects
+        destination: /projects.html
+      - type: rewrite
+        source: /seo
+        destination: /seo.html
+      - type: rewrite
+        source: /google-ads
+        destination: /google-ads.html
+      - type: rewrite
+        source: /social-growth
+        destination: /social-growth.html
+      - type: rewrite
+        source: /portfolio
+        destination: /portfolio.html
+      - type: rewrite
+        source: /case-studies
+        destination: /case-studies.html
+      - type: rewrite
+        source: /industries
+        destination: /industries.html
+      - type: rewrite
+        source: /partners
+        destination: /partners.html
+      - type: rewrite
+        source: /blog
+        destination: /blog.html
+      - type: rewrite
+        source: /testimonials
+        destination: /testimonials.html
+      - type: rewrite
+        source: /faq
+        destination: /faq.html
+      - type: rewrite
+        source: /careers
+        destination: /careers.html
+      - type: rewrite
+        source: /contact
+        destination: /contact.html
+      - type: rewrite
+        source: /consultation
+        destination: /consultation.html
+      - type: rewrite
+        source: /verify
+        destination: /verify.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy.html
+      - type: rewrite
+        source: /terms
+        destination: /terms.html
+      - type: rewrite
+        source: /cookies
+        destination: /cookies.html
+
+      # Fixed customer routes are generated with noindex metadata.
+      - type: rewrite
+        source: /cart
+        destination: /cart.html
+      - type: rewrite
+        source: /checkout
+        destination: /checkout.html
+      - type: rewrite
+        source: /order-success
+        destination: /order-success.html
+      - type: rewrite
+        source: /login
+        destination: /login.html
+      - type: rewrite
+        source: /register
+        destination: /register.html
+      - type: rewrite
+        source: /verify-email
+        destination: /verify-email.html
+      - type: rewrite
+        source: /forgot-password
+        destination: /forgot-password.html
+      - type: rewrite
+        source: /reset-password
+        destination: /reset-password.html
+      - type: rewrite
+        source: /403
+        destination: /403.html
 
       # CMS detail routes remain client-rendered until their slugs are exported.
       - type: rewrite
@@ -39,9 +156,3 @@ services:
       - type: rewrite
         source: /dashboard/*
         destination: /index.html
-
-      # Every fixed clean URL maps to its route-specific generated document.
-      # For example, /services serves dist/services.html, never dist/index.html.
-      - type: rewrite
-        source: /:route
-        destination: /:route.html
