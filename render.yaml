@@ -1,0 +1,47 @@
+services:
+  - type: web
+    runtime: static
+    name: metlifedm-public-site
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      # Proxy browser API requests before applying any HTML route mapping.
+      - type: rewrite
+        source: /api/*
+        destination: https://api.metlifedm.com/api/*
+
+      # CMS detail routes remain client-rendered until their slugs are exported.
+      - type: rewrite
+        source: /services/*
+        destination: /index.html
+      - type: rewrite
+        source: /portfolio/*
+        destination: /index.html
+      - type: rewrite
+        source: /case-studies/*
+        destination: /index.html
+      - type: rewrite
+        source: /industries/*
+        destination: /index.html
+      - type: rewrite
+        source: /blog/*
+        destination: /index.html
+      - type: rewrite
+        source: /careers/*
+        destination: /index.html
+      - type: rewrite
+        source: /verify/*
+        destination: /index.html
+      - type: rewrite
+        source: /dashboard
+        destination: /index.html
+      - type: rewrite
+        source: /dashboard/*
+        destination: /index.html
+
+      # Every fixed clean URL maps to its route-specific generated document.
+      # For example, /services serves dist/services.html, never dist/index.html.
+      - type: rewrite
+        source: /:route
+        destination: /:route.html

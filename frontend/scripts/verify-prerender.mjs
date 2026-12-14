@@ -44,6 +44,11 @@ for (const route of generatedRoutes) {
   for (const [passed, message] of checks) {
     if (!passed) failures.push(`${route}: ${message}`);
   }
+
+  if (route !== '/') {
+    const flatHtml = await readFile(path.join(DIST_DIR, `${route.slice(1)}.html`), 'utf8');
+    if (flatHtml !== html) failures.push(`${route}: flat Render document does not match its nested route document`);
+  }
 }
 
 const servicesHtml = await readFile(routeFile('/services'), 'utf8');
@@ -67,6 +72,14 @@ const sitemap = await readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
 for (const route of priorityRoutes) {
   const url = `${SITE_URL}${route}`;
   if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap.xml: missing ${url}`);
+}
+
+const renderConfig = await readFile(path.resolve('../render.yaml'), 'utf8');
+if (!/source:\s*\/:route[\s\S]*?destination:\s*\/:route\.html/.test(renderConfig)) {
+  failures.push('render.yaml: missing clean-route to route-specific HTML rewrite');
+}
+if (/source:\s*\/\*[\s\S]*?destination:\s*\/index\.html/.test(renderConfig)) {
+  failures.push('render.yaml: catch-all homepage rewrite would override route-specific SSG documents');
 }
 
 if (failures.length) {
