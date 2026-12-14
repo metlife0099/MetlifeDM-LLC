@@ -1,4 +1,4 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -127,6 +127,14 @@ await writeFile(
   path.join(DIST_DIR, 'ssg-report.json'),
   `${JSON.stringify({ generatedAt: new Date().toISOString(), routes: reports }, null, 2)}\n`,
 );
+
+// Render serves an existing static resource before evaluating rewrite rules.
+// Preserve the emergency files without letting them shadow the DB-backed SEO endpoints.
+await Promise.all([
+  rename(path.join(DIST_DIR, 'sitemap.xml'), path.join(DIST_DIR, 'sitemap-fallback.xml')),
+  rename(path.join(DIST_DIR, 'robots.txt'), path.join(DIST_DIR, 'robots-fallback.txt')),
+]);
+
 await rm(path.resolve('dist-ssr'), { recursive: true, force: true });
 
 process.stdout.write(`Prerendered ${publicRoutes.length} public routes with the React application tree; generated ${Object.keys(privateRoutes).length} noindex client routes.\n`);

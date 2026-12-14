@@ -17,7 +17,7 @@ const urlEntry = (loc, lastmod, changefreq = 'weekly', priority = 0.8) => `
 
 /* GET /sitemap.xml */
 export const sitemap = asyncHandler(async (req, res) => {
-  const base = config.urls.client;
+  const base = config.urls.client.replace(/\/+$/, '');
   const staticUrls = [
     { path: '/', priority: 1.0, changefreq: 'daily' },
     { path: '/about', priority: 0.7 },
@@ -45,26 +45,41 @@ export const sitemap = asyncHandler(async (req, res) => {
   ];
 
   const [services, blogs, portfolios, caseStudies, industries, pages] = await Promise.all([
-    Service.find({ isPublished: true }).select('slug updatedAt').lean(),
-    Blog.find({ status: 'published' }).select('slug updatedAt').lean(),
-    Portfolio.find({ isPublished: true }).select('slug updatedAt').lean(),
-    CaseStudy.find({ isPublished: true }).select('slug updatedAt').lean(),
-    Industry.find({ isPublished: true }).select('slug updatedAt').lean(),
-    Page.find({ isPublished: true }).select('slug updatedAt').lean(),
+    Service.find({ isPublished: true, slug: { $type: 'string', $ne: '' } }).select('slug updatedAt').lean(),
+    Blog.find({ status: 'published', 'seo.noIndex': { $ne: true }, slug: { $type: 'string', $ne: '' } })
+      .select('slug updatedAt').lean(),
+    Portfolio.find({ isPublished: true, slug: { $type: 'string', $ne: '' } }).select('slug updatedAt').lean(),
+    CaseStudy.find({ isPublished: true, slug: { $type: 'string', $ne: '' } }).select('slug updatedAt').lean(),
+    Industry.find({ isPublished: true, slug: { $type: 'string', $ne: '' } }).select('slug updatedAt').lean(),
+    Page.find({ isPublished: true, 'seo.noIndex': { $ne: true }, slug: { $type: 'string', $ne: '' } })
+      .select('slug updatedAt').lean(),
   ]);
+
+  const entries = [
+    ...staticUrls.map((u) => ({ loc: `${base}${u.path}`, changefreq: u.changefreq || 'weekly', priority: u.priority })),
+    ...services.map((item) => ({ loc: `${base}/services/${item.slug}`, lastmod: item.updatedAt, priority: 0.8 })),
+    ...blogs.map((item) => ({ loc: `${base}/blog/${item.slug}`, lastmod: item.updatedAt, priority: 0.7 })),
+    ...portfolios.map((item) => ({ loc: `${base}/portfolio/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.6 })),
+    ...caseStudies.map((item) => ({ loc: `${base}/case-studies/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.7 })),
+    ...industries.map((item) => ({ loc: `${base}/industries/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.6 })),
+    ...pages.map((item) => ({ loc: `${base}/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.5 })),
+  ];
+  const uniqueEntries = [...new Map(entries.map((entry) => [entry.loc, entry])).values()];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${staticUrls.map((u) => urlEntry(`${base}${u.path}`, new Date(), u.changefreq || 'weekly', u.priority)).join('')}
-${services.map((s) => urlEntry(`${base}/services/${s.slug}`, s.updatedAt, 'weekly', 0.8)).join('')}
-${blogs.map((b) => urlEntry(`${base}/blog/${b.slug}`, b.updatedAt, 'weekly', 0.7)).join('')}
-${portfolios.map((p) => urlEntry(`${base}/portfolio/${p.slug}`, p.updatedAt, 'monthly', 0.6)).join('')}
-${caseStudies.map((c) => urlEntry(`${base}/case-studies/${c.slug}`, c.updatedAt, 'monthly', 0.7)).join('')}
-${industries.map((i) => urlEntry(`${base}/industries/${i.slug}`, i.updatedAt, 'monthly', 0.6)).join('')}
-${pages.map((p) => urlEntry(`${base}/${p.slug}`, p.updatedAt, 'monthly', 0.5)).join('')}
+${uniqueEntries.map((entry) => urlEntry(
+    entry.loc,
+    entry.lastmod,
+    entry.changefreq || 'weekly',
+    entry.priority
+  )).join('')}
 </urlset>`;
 
-  res.header('Content-Type', 'application/xml').send(xml.trim());
+  res
+    .set('Content-Type', 'application/xml; charset=utf-8')
+    .set('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600')
+    .send(xml.trim());
 });
 
 /* GET /robots.txt */

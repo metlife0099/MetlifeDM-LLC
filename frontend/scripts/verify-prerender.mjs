@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
@@ -68,13 +68,29 @@ if (new Set(serviceDescriptions.filter(Boolean)).size < 5) {
   failures.push('/services: expected at least 5 unique visible service descriptions');
 }
 
-const sitemap = await readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+const sitemap = await readFile(path.join(DIST_DIR, 'sitemap-fallback.xml'), 'utf8');
 for (const route of priorityRoutes) {
   const url = `${SITE_URL}${route}`;
-  if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap.xml: missing ${url}`);
+  if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap-fallback.xml: missing ${url}`);
+}
+
+for (const edgePath of ['sitemap.xml', 'robots.txt']) {
+  try {
+    await access(path.join(DIST_DIR, edgePath));
+    failures.push(`${edgePath}: static build output would shadow its production backend rewrite`);
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error;
+  }
 }
 
 const renderConfig = await readFile(path.resolve('../render.yaml'), 'utf8');
+for (const [source, destination] of [
+  ['/sitemap.xml', 'https://api.metlifedm.com/api/v1/seo/sitemap.xml'],
+  ['/robots.txt', 'https://api.metlifedm.com/api/v1/seo/robots.txt'],
+]) {
+  const routeRule = new RegExp(`source:\\s*${source.replaceAll('.', '\\.')}\\s+destination:\\s*${destination.replaceAll('.', '\\.')}`);
+  if (!routeRule.test(renderConfig)) failures.push(`render.yaml: missing backend rewrite for ${source}`);
+}
 for (const route of generatedRoutes.filter((candidate) => candidate !== '/')) {
   const escapedRoute = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const routeRule = new RegExp(`source:\\s*${escapedRoute}\\s+destination:\\s*${escapedRoute}\\.html`);
