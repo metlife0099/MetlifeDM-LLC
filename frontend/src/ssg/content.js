@@ -60,6 +60,27 @@ export const FALLBACK_INDUSTRIES = [
   { _id: 'static-ecommerce', name: 'Ecommerce', slug: 'ecommerce', icon: '□', shortDescription: 'Acquisition and conversion systems that help stores turn more visitors into customers.' },
 ];
 
+const ensureMinimumServices = (services) => {
+  const normalized = services.filter((service) => (
+    service
+    && typeof service.slug === 'string'
+    && typeof service.title === 'string'
+    && typeof service.shortDescription === 'string'
+    && service.shortDescription.trim().length >= 40
+  ));
+  const slugs = new Set(normalized.map((service) => service.slug));
+
+  for (const fallback of FALLBACK_SERVICES) {
+    if (normalized.length >= 5) break;
+    if (!slugs.has(fallback.slug)) {
+      normalized.push(fallback);
+      slugs.add(fallback.slug);
+    }
+  }
+
+  return normalized;
+};
+
 const attempt = async (name, loader, fallback, validate = (value) => value != null) => {
   try {
     const value = await loader();
@@ -76,7 +97,14 @@ export const loadBuildContent = () => {
   if (!buildContentPromise) {
     buildContentPromise = Promise.all([
       attempt('settings', settingsApi.getPublic, { settings: DEFAULT_PUBLIC_SETTINGS }, (value) => Boolean(value?.settings && typeof value.settings === 'object')),
-      attempt('services', () => contentApi.listServices({ limit: 30, sortBy: 'order', sortOrder: 'asc' }).then((result) => result.data), FALLBACK_SERVICES, Array.isArray),
+      attempt(
+        'services',
+        () => contentApi
+          .listServices({ limit: 30, sortBy: 'order', sortOrder: 'asc' })
+          .then((result) => ensureMinimumServices(result.data)),
+        FALLBACK_SERVICES,
+        (value) => Array.isArray(value) && value.length >= 5,
+      ),
       attempt('industries', () => contentApi.listIndustries({ limit: 30, sortBy: 'order', sortOrder: 'asc' }).then((result) => result.data), FALLBACK_INDUSTRIES, Array.isArray),
       attempt('testimonials', () => contentApi.listTestimonials({ featured: 'true', limit: 6 }).then((result) => result.data), [], Array.isArray),
       attempt('faqs', () => contentApi.listFaqs({ featured: 'true', limit: 6 }), [], Array.isArray),

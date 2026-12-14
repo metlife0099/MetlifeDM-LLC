@@ -280,8 +280,9 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
   return (
   <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
     {services.map((s, i) => (
-      <motion.div
+      <motion.article
         key={s._id || i}
+        data-ssg-service-card={s.slug}
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
@@ -314,7 +315,7 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
               {s.title}
             </h3>
           </Link>
-          <p className="text-slate text-sm mt-3 leading-relaxed line-clamp-3 flex-1">
+          <p data-ssg-service-description className="text-slate text-sm mt-3 leading-relaxed line-clamp-3 flex-1">
             {s.shortDescription}
           </p>
           <div className="mt-6">
@@ -324,7 +325,7 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
             </Button>
           </div>
         </div>
-      </motion.div>
+      </motion.article>
     ))}
     {showAll && (
       <motion.div

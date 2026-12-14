@@ -47,12 +47,20 @@ for (const route of generatedRoutes) {
 }
 
 const servicesHtml = await readFile(routeFile('/services'), 'utf8');
-for (const text of [
-  'Technical SEO, search-led content',
-  'Accountable paid-search campaigns',
-  'Content and campaign systems',
-]) {
-  if (!servicesHtml.includes(text)) failures.push(`/services: missing static service description starting with "${text}"`);
+const serviceCards = [...servicesHtml.matchAll(/<article\b[^>]*data-ssg-service-card=["'][^"']+["'][^>]*>([\s\S]*?)<\/article>/gi)];
+const serviceDescriptions = serviceCards.map((card) => {
+  const description = card[1].match(/<p\b[^>]*data-ssg-service-description(?:=["'][^"']*["'])?[^>]*>([\s\S]*?)<\/p>/i);
+  return description?.[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() || '';
+});
+
+if (serviceCards.length < 5) {
+  failures.push(`/services: expected at least 5 statically rendered service cards, found ${serviceCards.length}`);
+}
+if (serviceDescriptions.filter((description) => description.length >= 40).length < 5) {
+  failures.push('/services: expected at least 5 complete visible service descriptions of 40 or more characters');
+}
+if (new Set(serviceDescriptions.filter(Boolean)).size < 5) {
+  failures.push('/services: expected at least 5 unique visible service descriptions');
 }
 
 const sitemap = await readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
