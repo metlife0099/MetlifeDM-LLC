@@ -45,7 +45,7 @@ export const DEFAULT_PUBLIC_SETTINGS = {
     legalName: 'MetlifeDM LLC',
     tagline: 'Digital marketing excellence for USA businesses',
     description: 'A US-based digital marketing agency helping businesses grow through SEO, paid media, content, and web development.',
-    logo: '/metlifedm-logo.png',
+    logo: '/metlifedm-logo.webp',
     ogImage: '/og/default.jpg',
   },
   contact: {
