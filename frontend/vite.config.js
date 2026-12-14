@@ -6,23 +6,30 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const apiTarget = env.VITE_API_URL_PROXY || 'http://localhost:5000';
 
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, './src'),
-        '@components': path.resolve(__dirname, './src/components'),
-        '@pages': path.resolve(__dirname, './src/pages'),
-        '@api': path.resolve(__dirname, './src/api'),
-        '@store': path.resolve(__dirname, './src/store'),
-        '@hooks': path.resolve(__dirname, './src/hooks'),
-        '@utils': path.resolve(__dirname, './src/utils'),
-        '@assets': path.resolve(__dirname, './src/assets'),
-      },
+      alias: [
+        {
+          find: '@/utils/sanitizeHtml.js',
+          replacement: path.resolve(
+            __dirname,
+            isSsrBuild === true ? './src/utils/sanitizeHtml.server.js' : './src/utils/sanitizeHtml.browser.js',
+          ),
+        },
+        { find: '@components', replacement: path.resolve(__dirname, './src/components') },
+        { find: '@pages', replacement: path.resolve(__dirname, './src/pages') },
+        { find: '@api', replacement: path.resolve(__dirname, './src/api') },
+        { find: '@store', replacement: path.resolve(__dirname, './src/store') },
+        { find: '@hooks', replacement: path.resolve(__dirname, './src/hooks') },
+        { find: '@utils', replacement: path.resolve(__dirname, './src/utils') },
+        { find: '@assets', replacement: path.resolve(__dirname, './src/assets') },
+        { find: '@', replacement: path.resolve(__dirname, './src') },
+      ],
     },
     server: {
       port: 3000,
