@@ -8,6 +8,7 @@ import Seo from '@/components/seo/Seo.jsx';
 import { CtaBanner, ServicesGrid } from '@/components/sections/index.jsx';
 import { contentApi } from '@/api/index.js';
 import { sanitizeRichText } from '@/utils/sanitizeHtml.js';
+import ConstructionIndustryPage from '@/pages/ConstructionIndustryPage.jsx';
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -98,6 +99,8 @@ export default function IndustryDetailsPage() {
   }
 
   const ind = data.industry;
+  if (ind.slug === 'construction') return <ConstructionIndustryPage industry={ind} />;
+
   const relatedCases = data.relatedCaseStudies || ind.caseStudies || [];
   const recommendedServices = data.recommendedServices || ind.recommendedServices || [];
 

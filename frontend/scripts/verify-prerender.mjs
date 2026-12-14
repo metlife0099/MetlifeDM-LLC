@@ -129,6 +129,25 @@ if (new Set(serviceDescriptions.filter(Boolean)).size < 5) {
   failures.push('/services: expected at least 5 unique visible service descriptions');
 }
 
+const constructionHtml = await readFile(routeFile('/industries/construction'), 'utf8');
+const constructionChecks = [
+  [constructionHtml.includes('<title>Digital Marketing for Construction Companies | MetlifeDM</title>'), 'must use the approved construction SEO title'],
+  [constructionHtml.includes('content="Grow your construction business with SEO, Google Ads, website development and lead generation strategies designed to attract more qualified project enquiries."'), 'must use the approved construction meta description'],
+  [constructionHtml.includes('Digital Marketing That Helps Construction Companies Generate More Leads'), 'must use the approved construction H1'],
+  [count(constructionHtml, /<h1\b/gi) === 1, 'must contain exactly one construction H1'],
+  [count(constructionHtml, /<h2\b/gi) >= 6, 'must contain complete construction content sections'],
+  [constructionHtml.includes('href="/services/search-engine-optimization-seo"'), 'must link to construction SEO services'],
+  [constructionHtml.includes('href="/services/pay-per-click-ppc-advertising"'), 'must link to Google Ads and PPC services'],
+  [constructionHtml.includes('href="/services/professional-website-development-services"'), 'must link to website development services'],
+  [constructionHtml.includes('href="/consultation"'), 'must link to the construction consultation'],
+  [constructionHtml.includes('building-a-digital-presence-that-generates-qualified-construction-leads'), 'must link to the genuine construction case study'],
+  [constructionHtml.includes('Construction professionals planning a building project on site'), 'must include descriptive construction image alt text'],
+  [count(constructionHtml, /"@type":"FAQPage"/g) === 1, 'must contain exactly one visible FAQ schema'],
+];
+for (const [passed, message] of constructionChecks) {
+  if (!passed) failures.push(`/industries/construction: ${message}`);
+}
+
 const sitemap = await readFile(path.join(DIST_DIR, 'sitemap-fallback.xml'), 'utf8');
 for (const route of priorityRoutes) {
   const url = `${SITE_URL}${route}`;
