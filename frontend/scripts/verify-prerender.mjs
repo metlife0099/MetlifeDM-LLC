@@ -1,0 +1,69 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const DIST_DIR = path.resolve('dist');
+const SITE_URL = 'https://www.metlifedm.com';
+const priorityRoutes = ['/', '/services', '/miami-digital-marketing', '/about', '/industries', '/portfolio', '/blog'];
+const failures = [];
+
+const count = (html, pattern) => (html.match(pattern) || []).length;
+const routeFile = (route) => route === '/'
+  ? path.join(DIST_DIR, 'index.html')
+  : path.join(DIST_DIR, route.slice(1), 'index.html');
+
+const report = JSON.parse(await readFile(path.join(DIST_DIR, 'ssg-report.json'), 'utf8'));
+const generatedRoutes = report.routes.map(({ route }) => route);
+
+for (const route of generatedRoutes) {
+  const html = await readFile(routeFile(route), 'utf8');
+  const expectedCanonical = `${SITE_URL}${route}`;
+  const checks = [
+    [count(html, /<title\b/gi) === 1, 'must contain exactly one title'],
+    [count(html, /<meta\b[^>]*name=["']description["']/gi) === 1, 'must contain exactly one meta description'],
+    [html.includes(`href="${expectedCanonical}"`) && /rel="canonical"/.test(html), `must contain canonical ${expectedCanonical}`],
+    [count(html, /<h1\b/gi) === 1, 'must contain exactly one H1'],
+    [count(html, /<h2\b/gi) >= 1, 'must contain at least one H2'],
+    [count(html, /<a\b[^>]*href=["']\//gi) >= 5, 'must contain crawlable internal links'],
+    [html.includes('data-prerendered'), 'must contain the prerender marker'],
+    [html.includes('__REACT_QUERY_STATE__'), 'must contain dehydrated query state'],
+    [!html.includes('data-static-shell'), 'must not contain the obsolete fallback shell'],
+  ];
+
+  const schemaMatches = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const schemaTypes = [];
+  for (const match of schemaMatches) {
+    try {
+      const parsed = JSON.parse(match[1]);
+      (Array.isArray(parsed) ? parsed : [parsed]).forEach((item) => schemaTypes.push(item?.['@type']));
+    } catch {
+      checks.push([false, 'contains invalid JSON-LD']);
+    }
+  }
+  checks.push([schemaTypes.filter((type) => type === 'Organization').length === 1, 'must contain exactly one Organization schema']);
+
+  for (const [passed, message] of checks) {
+    if (!passed) failures.push(`${route}: ${message}`);
+  }
+}
+
+const servicesHtml = await readFile(routeFile('/services'), 'utf8');
+for (const text of [
+  'Technical SEO, search-led content',
+  'Accountable paid-search campaigns',
+  'Content and campaign systems',
+]) {
+  if (!servicesHtml.includes(text)) failures.push(`/services: missing static service description starting with "${text}"`);
+}
+
+const sitemap = await readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+for (const route of priorityRoutes) {
+  const url = `${SITE_URL}${route}`;
+  if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap.xml: missing ${url}`);
+}
+
+if (failures.length) {
+  process.stderr.write(`SSG verification failed:\n- ${failures.join('\n- ')}\n`);
+  process.exit(1);
+}
+
+process.stdout.write(`Verified genuine prerendered content, metadata, links, and schemas for ${generatedRoutes.length} public routes, plus sitemap entries for ${priorityRoutes.length} priority routes.\n`);

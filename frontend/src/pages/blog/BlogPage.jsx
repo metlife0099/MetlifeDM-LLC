@@ -133,6 +133,10 @@ export default function BlogPage() {
 
       <Section tone="ivory" spacing="lg" divider={false}>
         <Container>
+          <div className="mb-12 max-w-3xl">
+            <Eyebrow number="01">Latest insights</Eyebrow>
+            <h2 className="text-display-lg mt-4">Practical thinking for measurable digital growth.</h2>
+          </div>
           {isLoading ? (
             <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => <PostSkeleton key={i} />)}

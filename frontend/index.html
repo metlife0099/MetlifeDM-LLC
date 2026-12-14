@@ -52,25 +52,6 @@
 
   <link rel="preconnect" href="https://res.cloudinary.com" />
 
-  <!-- Baseline Organization schema — a safety net for crawlers/scrapers
-         that read the raw HTML without executing JS. Pages themselves render
-         a richer, per-page version via <Seo jsonLd={...}> after React mounts
-         (Googlebot executes JS and sees that one too). -->
-  <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://www.metlifedm.com/#organization",
-        "name": "MetlifeDM LLC",
-        "url": "https://www.metlifedm.com",
-        "logo": "https://www.metlifedm.com/icons/icon-512.png",
-        "image": "https://www.metlifedm.com/og/default.jpg",
-        "description": "MetlifeDM LLC is a US-based digital marketing agency providing SEO, PPC, content, web development, and AI-enabled marketing services.",
-        "foundingDate": "2024",
-        "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 10 },
-        "areaServed": "US"
-      }
-    </script>
 </head>
 
 <body class="antialiased">

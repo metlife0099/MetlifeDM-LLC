@@ -6,6 +6,7 @@ import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import ChatWidget from '@/components/chat/ChatWidget.jsx';
 import { usePublicSettings } from '@/providers/PublicSettingsProvider.jsx';
+import ClientOnly from '@/components/utils/ClientOnly.jsx';
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -52,13 +53,17 @@ export default function Layout() {
       <Helmet>
         <script type="application/ld+json">{serializedOrganization}</script>
       </Helmet>
-      <AnnouncementBar />
+      <ClientOnly>
+        <AnnouncementBar />
+      </ClientOnly>
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
       <Footer />
-      {settings.features.chatbotEnabled && import.meta.env.VITE_ENABLE_CHAT !== 'false' && <ChatWidget />}
+      <ClientOnly>
+        {settings.features.chatbotEnabled && import.meta.env.VITE_ENABLE_CHAT !== 'false' && <ChatWidget />}
+      </ClientOnly>
     </div>
   );
 }

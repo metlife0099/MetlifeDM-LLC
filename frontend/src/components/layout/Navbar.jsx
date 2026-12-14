@@ -16,6 +16,7 @@ import { useAuth } from '@/hooks/useAuth.js';
 import Button from '@/components/ui/Button.jsx';
 import { cn, initials } from '@/utils/format.js';
 import { usePublicSettings } from '@/providers/PublicSettingsProvider.jsx';
+import ClientOnly from '@/components/utils/ClientOnly.jsx';
 
 // String -> component lookup for NAV_MAIN sub-item icons (constants.js stays
 // framework-agnostic, so icon names are strings there and resolved here).
@@ -318,11 +319,13 @@ export default function Navbar() {
               aria-label="Cart"
             >
               <ShoppingBag size={18} strokeWidth={1.5} />
-              {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-ultra text-ivory text-mono text-[0.6rem] font-medium w-4 h-4 grid place-items-center rounded-full">
-                  {cartCount}
-                </span>
-              )}
+              <ClientOnly>
+                {cartCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-ultra text-ivory text-mono text-[0.6rem] font-medium w-4 h-4 grid place-items-center rounded-full">
+                    {cartCount}
+                  </span>
+                )}
+              </ClientOnly>
             </Link>
 
             {/* User menu / login */}
@@ -430,11 +433,13 @@ export default function Navbar() {
               aria-label="Cart"
             >
               <ShoppingBag size={20} strokeWidth={1.5} />
-              {cartCount > 0 && (
-                <span className="absolute top-1 right-1 bg-ultra text-ivory text-mono text-[0.6rem] w-4 h-4 grid place-items-center rounded-full">
-                  {cartCount}
-                </span>
-              )}
+              <ClientOnly>
+                {cartCount > 0 && (
+                  <span className="absolute top-1 right-1 bg-ultra text-ivory text-mono text-[0.6rem] w-4 h-4 grid place-items-center rounded-full">
+                    {cartCount}
+                  </span>
+                )}
+              </ClientOnly>
             </Link>
             <button
               onClick={() => dispatch(toggleMobileMenu())}

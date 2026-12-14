@@ -89,6 +89,10 @@ export default function PortfolioPage() {
 
       <Section tone="ivory" spacing="lg" divider={false}>
         <Container>
+          <div className="mb-12 max-w-3xl">
+            <Eyebrow number="01">Selected work</Eyebrow>
+            <h2 className="text-display-lg mt-4">Digital work shaped by real business requirements.</h2>
+          </div>
           {isLoading ? (
             <div className="grid gap-10 md:grid-cols-2">
               {Array.from({ length: 4 }).map((_, i) => <ItemSkeleton key={i} />)}

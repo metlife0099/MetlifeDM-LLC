@@ -33,6 +33,26 @@ export default function ServicesPage() {
         title="Services"
         description="SEO, PPC, content, social, web development, and AI marketing services — each one exists to solve a specific business problem, not fill a menu."
         keywords="digital marketing services, SEO PPC social media services, full service marketing agency, marketing services USA, web development services, AI marketing solutions"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            '@id': 'https://www.metlifedm.com/services#service',
+            name: 'Digital Marketing Services',
+            serviceType: 'Digital marketing strategy and execution',
+            url: 'https://www.metlifedm.com/services',
+            provider: { '@id': 'https://www.metlifedm.com/#organization' },
+            areaServed: 'US',
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.metlifedm.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.metlifedm.com/services' },
+            ],
+          },
+        ]}
       />
 
       <Section tone="ink" spacing="lg" divider={false} className="relative">
@@ -86,6 +106,10 @@ export default function ServicesPage() {
 
       <Section tone="ivory" spacing="lg" divider={false}>
         <Container>
+          <div className="mb-12 max-w-3xl">
+            <Eyebrow number="01">Capabilities</Eyebrow>
+            <h2 className="text-display-lg mt-4">Services built around measurable business outcomes.</h2>
+          </div>
           {isLoading ? (
             <div className="flex justify-center py-24"><Spinner size={28} className="text-ultra" /></div>
           ) : isError ? (

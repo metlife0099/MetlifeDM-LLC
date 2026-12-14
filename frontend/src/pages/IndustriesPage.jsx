@@ -42,6 +42,10 @@ export default function IndustriesPage() {
 
       <Section tone="ivory" spacing="lg" divider={false}>
         <Container>
+          <div className="mb-12 max-w-3xl">
+            <Eyebrow number="01">Industry playbooks</Eyebrow>
+            <h2 className="text-display-lg mt-4">Different markets need different customer journeys.</h2>
+          </div>
           {isLoading ? (
             <div className="flex justify-center py-24"><Spinner size={28} className="text-ultra" /></div>
           ) : isError ? (

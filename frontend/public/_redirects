@@ -1,3 +1,4 @@
+/api/*         https://api.metlifedm.com/api/:splat              200!
 /sitemap.xml  https://api.metlifedm.com/api/v1/seo/sitemap.xml  200!
 /robots.txt    https://api.metlifedm.com/api/v1/seo/robots.txt   200!
 

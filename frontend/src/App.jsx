@@ -7,6 +7,7 @@ import ProtectedRoute from '@/components/auth/ProtectedRoute.jsx';
 import { PageLoader } from '@/components/ui/index.jsx';
 import CookieBanner from '@/components/layout/CookieBanner.jsx';
 import AnalyticsConsent from '@/components/analytics/AnalyticsConsent.jsx';
+import ClientOnly from '@/components/utils/ClientOnly.jsx';
 
 /* Eager: homepage */
 import HomePage from '@/pages/HomePage.jsx';
@@ -200,7 +201,9 @@ export default function App() {
       </Route>
     </Routes>
     <AnalyticsConsent />
-    <CookieBanner />
+    <ClientOnly>
+      <CookieBanner />
+    </ClientOnly>
     </>
   );
 }

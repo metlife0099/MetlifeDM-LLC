@@ -20,6 +20,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://api.metlifedm.com/api/:path*" },
     { "source": "/sitemap.xml", "destination": "https://api.metlifedm.com/api/v1/seo/sitemap.xml" },
     { "source": "/robots.txt", "destination": "https://api.metlifedm.com/api/v1/seo/robots.txt" },
     { "source": "/services/:slug", "destination": "/index" },

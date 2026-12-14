@@ -4,12 +4,27 @@
   <url><loc>https://www.metlifedm.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.metlifedm.com/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.metlifedm.com/miami-digital-marketing</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.metlifedm.com/growth-solutions</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.metlifedm.com/seo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.metlifedm.com/google-ads</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.metlifedm.com/social-growth</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.metlifedm.com/diagnostic</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.metlifedm.com/pasco</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.metlifedm.com/control</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.metlifedm.com/customer-service</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.metlifedm.com/projects</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.metlifedm.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.metlifedm.com/portfolio</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.metlifedm.com/case-studies</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.metlifedm.com/industries</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.metlifedm.com/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.metlifedm.com/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.metlifedm.com/consultation</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.metlifedm.com/partners</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.metlifedm.com/careers</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.metlifedm.com/testimonials</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.metlifedm.com/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.metlifedm.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.metlifedm.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.metlifedm.com/cookies</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

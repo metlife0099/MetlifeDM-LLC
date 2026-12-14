@@ -6,11 +6,12 @@
   "description": "MetlifeDM LLC — Public Marketing Site (React 19 + Vite 6 + Tailwind v4)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-static-pages.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/generate-static-pages.mjs && node scripts/verify-prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "node --test --test-isolation=none",
+    "verify:ssg": "node scripts/verify-prerender.mjs",
     "format": "prettier --write \"src/**/*.{js,jsx,css}\""
   },
   "dependencies": {

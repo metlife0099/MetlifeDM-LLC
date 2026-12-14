@@ -49,34 +49,12 @@ export default function HomePage() {
         keywords="digital marketing agency, digital marketing agency USA, SEO agency, PPC management agency, social media marketing agency, growth marketing agency, business growth agency, US digital marketing company, full service marketing agency"
         jsonLd={{
           '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          '@id': 'https://www.metlifedm.com/#organization',
-          name: 'MetlifeDM LLC',
-          // Google surfaces this as the brand icon in search results and
-          // knowledge panels — it must be the actual logo, not a stock photo.
-          logo: 'https://www.metlifedm.com/icons/icon-512.png',
-          image: 'https://www.metlifedm.com/og/default.jpg',
-          description:
-            'MetlifeDM is a US-based digital marketing agency helping US businesses across a range of industries grow through SEO, PPC, content, and AI-powered marketing.',
-          url: 'https://www.metlifedm.com',
-          email: 'metlifedm4u@gmail.com',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: '#571',
-            addressLocality: 'Nassau',
-            addressRegion: 'DE',
-            postalCode: '19969',
-            addressCountry: 'US',
-          },
-          areaServed: 'US',
-          foundingDate: '2024',
-          numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 10 },
-          sameAs: [
-            'https://x.com/MetlifeDM_LLC',
-            'https://linkedin.com/company/metlifedm-llc-digital-marketing',
-            'https://www.instagram.com/metlifedm.llc/',
-            'https://www.facebook.com/profile.php?id=61591351247538',
-          ],
+          '@type': 'WebSite',
+          '@id': 'https://www.metlifedm.com/#website',
+          name: 'MetlifeDM',
+          url: 'https://www.metlifedm.com/',
+          publisher: { '@id': 'https://www.metlifedm.com/#organization' },
+          inLanguage: 'en-US',
         }}
       />
 
