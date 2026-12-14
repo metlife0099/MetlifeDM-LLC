@@ -89,6 +89,19 @@ const renderClientOnly = (template, route, title, description) => {
   return html;
 };
 
+const renderClientShell = (template, { title, description, noindex = false }) => {
+  const robots = noindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const head = [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    `<meta name="robots" content="${robots}" />`,
+    `<meta name="googlebot" content="${robots}" />`,
+  ].join('\n  ');
+  return stripTemplateSeo(template).replace('</head>', `  ${head}\n</head>`);
+};
+
 const writeRoute = async (route, html) => {
   if (route === '/') {
     await writeFile(path.join(DIST_DIR, 'index.html'), html);
@@ -104,10 +117,12 @@ const writeRoute = async (route, html) => {
 };
 
 const template = await readFile(path.join(DIST_DIR, 'index.html'), 'utf8');
-const { renderRoute } = await import(pathToFileURL(SSR_ENTRY).href);
+const { getPrerenderedDetailRoutes, renderRoute } = await import(pathToFileURL(SSR_ENTRY).href);
+const detailRoutes = await getPrerenderedDetailRoutes();
+const generatedPublicRoutes = [...new Set([...publicRoutes, ...detailRoutes])];
 const reports = [];
 
-for (const route of publicRoutes) {
+for (const route of generatedPublicRoutes) {
   const rendered = await renderRoute(route);
   await writeRoute(route, injectSsg(template, rendered));
   reports.push({ route, dataSources: rendered.dataSources });
@@ -116,6 +131,24 @@ for (const route of publicRoutes) {
 for (const [route, [title, description]] of Object.entries(privateRoutes)) {
   await writeRoute(route, renderClientOnly(template, route, title, description));
 }
+
+await Promise.all([
+  writeFile(
+    path.join(DIST_DIR, 'public-shell.html'),
+    renderClientShell(template, {
+      title: 'MetlifeDM LLC',
+      description: 'Digital marketing services, industry solutions, insights, and client success stories from MetlifeDM LLC.',
+    }),
+  ),
+  writeFile(
+    path.join(DIST_DIR, 'private-shell.html'),
+    renderClientShell(template, {
+      title: 'MetlifeDM account',
+      description: 'Secure MetlifeDM account area.',
+      noindex: true,
+    }),
+  ),
+]);
 
 const notFound = await renderRoute('/404');
 let notFoundHtml = injectSsg(template, notFound);
@@ -137,4 +170,4 @@ await Promise.all([
 
 await rm(path.resolve('dist-ssr'), { recursive: true, force: true });
 
-process.stdout.write(`Prerendered ${publicRoutes.length} public routes with the React application tree; generated ${Object.keys(privateRoutes).length} noindex client routes.\n`);
+process.stdout.write(`Prerendered ${generatedPublicRoutes.length} public routes with the React application tree; generated ${Object.keys(privateRoutes).length} noindex client routes.\n`);

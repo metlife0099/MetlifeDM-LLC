@@ -23,14 +23,14 @@
     { "source": "/api/:path*", "destination": "https://api.metlifedm.com/api/:path*" },
     { "source": "/sitemap.xml", "destination": "https://api.metlifedm.com/api/v1/seo/sitemap.xml" },
     { "source": "/robots.txt", "destination": "https://api.metlifedm.com/api/v1/seo/robots.txt" },
-    { "source": "/services/:slug", "destination": "/index" },
-    { "source": "/portfolio/:slug", "destination": "/index" },
-    { "source": "/case-studies/:slug", "destination": "/index" },
-    { "source": "/industries/:slug", "destination": "/index" },
-    { "source": "/blog/:slug", "destination": "/index" },
-    { "source": "/careers/:slug", "destination": "/index" },
-    { "source": "/verify/:token", "destination": "/index" },
-    { "source": "/dashboard", "destination": "/index" },
-    { "source": "/dashboard/:path*", "destination": "/index" }
+    { "source": "/services/:slug", "destination": "/public-shell.html" },
+    { "source": "/portfolio/:slug", "destination": "/public-shell.html" },
+    { "source": "/case-studies/:slug", "destination": "/public-shell.html" },
+    { "source": "/industries/:slug", "destination": "/public-shell.html" },
+    { "source": "/blog/:slug", "destination": "/public-shell.html" },
+    { "source": "/careers/:slug", "destination": "/public-shell.html" },
+    { "source": "/verify/:token", "destination": "/private-shell.html" },
+    { "source": "/dashboard", "destination": "/private-shell.html" },
+    { "source": "/dashboard/:path*", "destination": "/private-shell.html" }
   ]
 }

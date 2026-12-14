@@ -5,7 +5,7 @@ import { StaticRouter } from 'react-router';
 
 import AppShell from './AppShell.jsx';
 import { createQueryClient } from '@/utils/queryClient.js';
-import { seedRouteQueries } from '@/ssg/content.js';
+import { getPrerenderedDetailRoutes, seedRouteQueries } from '@/ssg/content.js';
 
 const renderApp = (element) => new Promise((resolve, reject) => {
   let html = '';
@@ -69,3 +69,5 @@ export const renderRoute = async (route) => {
 
   return { body, head, dehydratedState, dataSources };
 };
+
+export { getPrerenderedDetailRoutes };

@@ -125,6 +125,20 @@ export const seedRouteQueries = async (queryClient, route) => {
   const content = await loadBuildContent();
   set(queryClient, ['settings', 'public'], content.settings, { settings: DEFAULT_PUBLIC_SETTINGS });
 
+  const industryDetailMatch = route.match(/^\/industries\/([^/]+)$/);
+  if (industryDetailMatch) {
+    const slug = decodeURIComponent(industryDetailMatch[1]);
+    const industry = (content.industries?.value || FALLBACK_INDUSTRIES)
+      .find((item) => item?.slug === slug);
+    if (industry) {
+      queryClient.setQueryData(['industry', slug], {
+        industry,
+        relatedCaseStudies: industry.caseStudies || [],
+        recommendedServices: industry.recommendedServices || [],
+      });
+    }
+  }
+
   if (route === '/') {
     set(
       queryClient,
@@ -149,4 +163,12 @@ export const seedRouteQueries = async (queryClient, route) => {
   }
 
   return Object.fromEntries(Object.entries(content).map(([key, entry]) => [key, entry.source]));
+};
+
+export const getPrerenderedDetailRoutes = async () => {
+  const content = await loadBuildContent();
+  const industries = content.industries?.value || FALLBACK_INDUSTRIES;
+  return industries
+    .filter((industry) => typeof industry?.slug === 'string' && industry.slug.trim())
+    .map((industry) => `/industries/${industry.slug}`);
 };

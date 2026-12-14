@@ -98,8 +98,8 @@ export default function IndustryDetailsPage() {
   }
 
   const ind = data.industry;
-  const relatedCases = data.relatedCaseStudies || [];
-  const recommendedServices = data.recommendedServices || [];
+  const relatedCases = data.relatedCaseStudies || ind.caseStudies || [];
+  const recommendedServices = data.recommendedServices || ind.recommendedServices || [];
 
   return (
     <>

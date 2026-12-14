@@ -131,28 +131,28 @@ services:
       # CMS detail routes remain client-rendered until their slugs are exported.
       - type: rewrite
         source: /services/*
-        destination: /index.html
+        destination: /public-shell.html
       - type: rewrite
         source: /portfolio/*
-        destination: /index.html
+        destination: /public-shell.html
       - type: rewrite
         source: /case-studies/*
-        destination: /index.html
+        destination: /public-shell.html
       - type: rewrite
         source: /industries/*
-        destination: /index.html
+        destination: /public-shell.html
       - type: rewrite
         source: /blog/*
-        destination: /index.html
+        destination: /public-shell.html
       - type: rewrite
         source: /careers/*
-        destination: /index.html
+        destination: /public-shell.html
       - type: rewrite
         source: /verify/*
-        destination: /index.html
+        destination: /private-shell.html
       - type: rewrite
         source: /dashboard
-        destination: /index.html
+        destination: /private-shell.html
       - type: rewrite
         source: /dashboard/*
-        destination: /index.html
+        destination: /private-shell.html
