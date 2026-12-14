@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://metlifedm.com').replace(/\/$/, '');
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://www.metlifedm.com').replace(/\/$/, '');
 const DIST_DIR = path.resolve('dist');
 const DEFAULT_IMAGE = `${SITE_URL}/og/default.jpg`;
 
@@ -9,16 +9,16 @@ const routes = {
   '/': ['Digital marketing built for USA businesses', 'MetlifeDM provides SEO, paid media, social growth, websites, and customer operations for growing US businesses.'],
   '/about': ['About MetlifeDM', 'Learn how MetlifeDM approaches practical, measurable digital marketing for growing businesses.'],
   '/services': ['Digital marketing services', 'Explore MetlifeDM services across SEO, paid media, social growth, websites, content, and customer operations.'],
-  '/pricing': ['Digital marketing plans and pricing', 'Compare current MetlifeDM service plans. Prices and billing terms are verified against the live service catalog before checkout.'],
+  '/miami-digital-marketing': ['Miami digital marketing agency', 'SEO, Google Ads, social media, web development, and growth strategy for businesses serving Miami and South Florida.'],
   '/growth-solutions': ['Growth solutions', 'Explore coordinated marketing, website, and customer-operation solutions built around your business goals.'],
   '/diagnostic': ['Digital growth diagnostic', 'Request a structured review of your visibility, positioning, website, conversion path, and growth priorities.'],
   '/pasco': ['PASCO growth framework', 'Explore MetlifeDM\'s practical framework for diagnosing, planning, activating, and improving digital growth.'],
   '/control': ['Marketing control and visibility', 'Build clearer oversight of your campaigns, customer journeys, reporting, and next actions.'],
   '/customer-service': ['Customer service operations', 'Scope a customer-service operation for enquiries, follow-up, booking, reviews, retention, and CRM workflows.'],
   '/projects': ['Digital projects', 'Discuss scoped website, landing-page, branding, campaign, integration, and marketing-system projects.'],
-  '/seo': ['SEO plans', 'Review current search-growth plans and a structured SEO diagnostic from MetlifeDM.'],
-  '/google-ads': ['Google Ads management plans', 'Review current paid-growth management plans, suggested media budgets, and diagnostic options.'],
-  '/social-growth': ['Social growth plans', 'Review current social strategy and management plans from MetlifeDM.'],
+  '/seo': ['SEO and search growth services', 'Build organic visibility, qualified traffic, and stronger local or national search performance with MetlifeDM.'],
+  '/google-ads': ['Google Ads and paid growth services', 'Build accountable paid-search campaigns, conversion paths, and measurement systems with MetlifeDM.'],
+  '/social-growth': ['Social media growth services', 'Build an audience, content system, and measurable social-media customer journey with MetlifeDM.'],
   '/portfolio': ['Portfolio', 'Browse selected MetlifeDM work and client-approved project context.'],
   '/case-studies': ['Case studies', 'Explore client-approved examples of MetlifeDM strategy, execution, and reported outcomes.'],
   '/industries': ['Industries', 'Explore how MetlifeDM adapts digital strategy to different industries and customer journeys.'],

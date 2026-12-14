@@ -218,7 +218,7 @@ export default function PricingPage() {
                     '@type': 'Service',
                     name: service.title,
                     description: service.shortDescription,
-                    url: `https://metlifedm.com/services/${service.slug}`,
+                    url: `https://www.metlifedm.com/services/${service.slug}`,
                     provider: { '@type': 'Organization', name: 'MetlifeDM LLC' },
                     offers: (service.pricingPlans?.length > 0 ? service.pricingPlans : [{ price: service.startingPrice }]).map(
                       (plan) => ({
@@ -226,7 +226,7 @@ export default function PricingPage() {
                         name: plan.name || service.title,
                         price: plan.price ?? service.startingPrice,
                         priceCurrency: plan.currency || 'USD',
-                        url: `https://metlifedm.com/services/${service.slug}`,
+                        url: `https://www.metlifedm.com/services/${service.slug}`,
                       })
                     ),
                   },

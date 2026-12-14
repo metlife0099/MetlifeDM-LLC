@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -8,7 +7,6 @@ import {
 import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
 import Button from '@/components/ui/Button.jsx';
 import Seo from '@/components/seo/Seo.jsx';
-import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
 
 /* ---- Projects ---- */
 const PROJECT_TYPES = [
@@ -35,7 +33,6 @@ const PROCESS_STAGES = [
 ];
 
 export default function ProjectsPage() {
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
   return (
     <>
       <Seo
@@ -48,7 +45,7 @@ export default function ProjectsPage() {
           name: 'Projects',
           serviceType: 'Digital project development',
           description: 'Custom-scoped digital projects — websites, redesigns, landing pages, SEO setup, branding, marketing strategy, campaigns, and custom technology.',
-          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://metlifedm.com' },
+          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}
       />
@@ -170,8 +167,8 @@ export default function ProjectsPage() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="border border-ink p-10 md:p-16 text-center max-w-3xl mx-auto"
           >
-            <div className="text-mono text-xs uppercase tracking-widest text-slate">Pricing</div>
-            <h2 className="text-display-lg mt-4">Custom quote.</h2>
+            <div className="text-mono text-xs uppercase tracking-widest text-slate">Project scoping</div>
+            <h2 className="text-display-lg mt-4">Built around the outcome.</h2>
             <p className="text-slate text-lg mt-6 max-w-lg mx-auto leading-relaxed">
               Every project is scoped around what it actually needs — not a template.
             </p>
@@ -179,15 +176,14 @@ export default function ProjectsPage() {
               <Button to="/consultation" size="lg">
                 Discuss a Project <ArrowUpRight size={16} strokeWidth={1.5} />
               </Button>
-              <Button variant="ghost" size="lg" onClick={() => setEnquiryOpen(true)}>
-                Enquire About Pricing
+              <Button to="/case-studies" variant="ghost" size="lg">
+                View case studies
               </Button>
             </div>
           </motion.div>
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Projects" />
     </>
   );
 }

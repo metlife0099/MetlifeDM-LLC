@@ -374,7 +374,7 @@ export default function ChatWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && !sending && !isResolved && send()}
-                placeholder={isResolved ? 'This conversation has been resolved' : 'Ask about SEO, pricing, timelines…'}
+                placeholder={isResolved ? 'This conversation has been resolved' : 'Ask about SEO, services, timelines…'}
                 className="flex-1 bg-transparent text-sm placeholder:text-slate focus:outline-none disabled:opacity-50"
                 disabled={sending || isResolved}
               />

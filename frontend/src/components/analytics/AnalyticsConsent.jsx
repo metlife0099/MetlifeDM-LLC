@@ -18,7 +18,7 @@ const deleteCookiesMatching = (pattern) => {
   const targets = cookieDeletionTargets({
     hostname: window.location.hostname,
     pathname: window.location.pathname,
-    siteUrl: import.meta.env.VITE_SITE_URL || 'https://metlifedm.com',
+    siteUrl: import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com',
   });
   document.cookie.split(';').forEach((entry) => {
     const name = entry.split('=')[0].trim();

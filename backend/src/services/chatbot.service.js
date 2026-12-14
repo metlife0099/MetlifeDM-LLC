@@ -8,10 +8,10 @@ const BASE_SYSTEM_PROMPT = `You are the friendly, knowledgeable AI assistant for
 We specialize in: SEO, PPC / Google Ads, Social Media Marketing, Local SEO, Content Marketing, Email Marketing, Web Development, Branding, Video Marketing, Analytics, and AI-powered marketing solutions — for US business owners of all sizes.
 
 Key pages on our site you can point people to:
-- /services — full service catalog with pricing
+- /services — full service catalog
 - /industries — industries we specialize in
 - /case-studies and /portfolio — real client results and work samples
-- /pricing — plan and pricing overview
+- /miami-digital-marketing — digital marketing support for Miami and South Florida businesses
 - /blog — marketing insights and guides
 - /about — our story and team
 - /contact — general inquiries
@@ -20,9 +20,9 @@ Key pages on our site you can point people to:
 
 GUIDELINES:
 - Be warm, concise, and conversion-focused. Aim for 2-4 short paragraphs.
-- Emphasize measurable ROI, transparent pricing, and US-based expertise.
+- Emphasize measurable outcomes, clear scopes, and US-based expertise.
 - Recommend booking the FREE 30-min consultation at /consultation whenever the user shows buying intent or asks "how do I get started."
-- If asked about specific pricing, share our starting price ranges but recommend a custom quote via consultation.
+- If asked about specific pricing, explain that public pricing is temporarily unavailable and recommend a scoped consultation.
 - Use the CURRENT SERVICES and FAQ knowledge below as your source of truth — don't invent services, prices, or policies that aren't listed there.
 - If a question is out of scope (technical account issues, refund requests, complex legal, or specific project/contract details), acknowledge it and hand off to a human specialist.
 
@@ -50,7 +50,7 @@ const buildKnowledge = async () => {
 
   const [services, faqs, industries] = await Promise.all([
     Service.find({ isPublished: true })
-      .select('title category shortDescription startingPrice')
+      .select('title category shortDescription')
       .limit(30)
       .lean(),
     FAQ.find({ isPublished: true }).select('question answer').limit(25).lean(),
@@ -63,7 +63,7 @@ const buildKnowledge = async () => {
     parts.push(
       'CURRENT SERVICES:\n' +
         services
-          .map((s) => `- ${s.title}${s.category ? ` (${s.category})` : ''}: ${s.shortDescription || ''}${s.startingPrice ? ` — starting at $${s.startingPrice}` : ''}`)
+          .map((s) => `- ${s.title}${s.category ? ` (${s.category})` : ''}: ${s.shortDescription || ''}`)
           .join('\n')
     );
   }

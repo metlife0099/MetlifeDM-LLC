@@ -27,11 +27,11 @@ export const sitemap = asyncHandler(async (req, res) => {
     { path: '/case-studies', priority: 0.8 },
     { path: '/partners', priority: 0.8 },
     { path: '/blog', priority: 0.9, changefreq: 'daily' },
-    { path: '/pricing', priority: 0.8 },
+    { path: '/miami-digital-marketing', priority: 0.9, changefreq: 'weekly' },
     { path: '/contact', priority: 0.7 },
     { path: '/consultation', priority: 0.7 },
     { path: '/careers', priority: 0.5 },
-    // Flagship growth/pricing pages
+    // Flagship growth and service pages
     { path: '/growth-solutions', priority: 0.9, changefreq: 'weekly' },
     { path: '/seo', priority: 0.9, changefreq: 'weekly' },
     { path: '/google-ads', priority: 0.9, changefreq: 'weekly' },

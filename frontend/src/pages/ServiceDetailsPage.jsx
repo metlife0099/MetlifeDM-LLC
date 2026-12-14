@@ -1,23 +1,18 @@
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { useDispatch } from 'react-redux';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Star, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Check, Star } from 'lucide-react';
 import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
 import { Badge, QueryError, Spinner } from '@/components/ui/index.jsx';
 import Button from '@/components/ui/Button.jsx';
 import Seo from '@/components/seo/Seo.jsx';
 import { CtaBanner, FaqAccordion, ProcessTimeline } from '@/components/sections/index.jsx';
 import { contentApi } from '@/api/index.js';
-import { addItem } from '@/store/index.js';
-import { formatMoney } from '@/utils/format.js';
-import toast from 'react-hot-toast';
 import WishlistButton from '@/components/commerce/WishlistButton.jsx';
 import { sanitizeRichText } from '@/utils/sanitizeHtml.js';
 
 export default function ServiceDetailsPage() {
   const { slug } = useParams();
-  const dispatch = useDispatch();
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['service', slug],
@@ -49,11 +44,6 @@ export default function ServiceDetailsPage() {
   }
 
   const { service, reviews } = data;
-
-  const addToCart = (plan) => {
-    dispatch(addItem({ service, plan, quantity: 1 }));
-    toast.success(`${plan?.name || service.title} added to cart`);
-  };
 
   return (
     <>
@@ -113,17 +103,11 @@ export default function ServiceDetailsPage() {
                 {service.shortDescription}
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
-                {service.pricingPlans?.length > 0 ? (
-                  <Button size="lg" variant="inverse" to="/pricing">
-                    View pricing <ArrowUpRight size={16} strokeWidth={1.5} />
-                  </Button>
-                ) : (
-                  <Button size="lg" variant="inverse" onClick={() => addToCart(null)}>
-                    <ShoppingBag size={16} strokeWidth={1.5} /> Add to cart
-                  </Button>
-                )}
-                <Button to="/consultation" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
-                  Book a call
+                <Button size="lg" variant="inverse" to="/consultation">
+                  Discuss this service <ArrowUpRight size={16} strokeWidth={1.5} />
+                </Button>
+                <Button to="/case-studies" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
+                  View case studies
                 </Button>
                 <WishlistButton serviceId={service._id} inverse />
               </div>
@@ -133,8 +117,8 @@ export default function ServiceDetailsPage() {
               <div className="text-eyebrow mb-6">Snapshot</div>
               <dl className="space-y-4">
                 <div className="flex justify-between text-mono text-sm border-b border-hairline pb-3">
-                  <dt className="text-slate">Starting price</dt>
-                  <dd className="text-ink">{formatMoney(service.startingPrice)}</dd>
+                  <dt className="text-slate">Engagement</dt>
+                  <dd className="text-ink">Scoped to your goals</dd>
                 </div>
                 <div className="flex justify-between text-mono text-sm border-b border-hairline pb-3">
                   <dt className="text-slate">Category</dt>

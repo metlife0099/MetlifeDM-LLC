@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import Layout from '@/components/layout/Layout.jsx';
 import AuthLayout from '@/components/auth/AuthLayout.jsx';
@@ -15,8 +15,8 @@ import HomePage from '@/pages/HomePage.jsx';
 const AboutPage = lazy(() => import('@/pages/AboutPage.jsx'));
 const ServicesPage = lazy(() => import('@/pages/ServicesPage.jsx'));
 const ServiceDetailsPage = lazy(() => import('@/pages/ServiceDetailsPage.jsx'));
-const PricingPage = lazy(() => import('@/pages/PricingPage.jsx'));
 const GrowthSolutionsPage = lazy(() => import('@/pages/GrowthSolutionsPage.jsx'));
+const MiamiDigitalMarketingPage = lazy(() => import('@/pages/MiamiDigitalMarketingPage.jsx'));
 const DiagnosticPage = lazy(() => import('@/pages/DiagnosticPage.jsx'));
 const PascoPage = lazy(() => import('@/pages/PascoPage.jsx'));
 const ControlPage = lazy(() => import('@/pages/ControlPage.jsx'));
@@ -113,19 +113,20 @@ export default function App() {
         {/* Company */}
         <Route path="about" element={withSuspense(AboutPage, 'About')} />
 
-        {/* Services + Pricing */}
+        {/* Services + Solutions */}
         <Route path="services" element={withSuspense(ServicesPage, 'Services')} />
         <Route path="services/:slug" element={withSuspense(ServiceDetailsPage, 'Service')} />
-        <Route path="pricing" element={withSuspense(PricingPage, 'Pricing')} />
+        <Route path="pricing" element={<Navigate to="/services" replace />} />
         <Route path="growth-solutions" element={withSuspense(GrowthSolutionsPage, 'Growth Solutions')} />
+        <Route path="miami-digital-marketing" element={withSuspense(MiamiDigitalMarketingPage, 'Miami Digital Marketing')} />
         <Route path="diagnostic" element={withSuspense(DiagnosticPage, 'Diagnostic')} />
         <Route path="pasco" element={withSuspense(PascoPage, 'PASCO')} />
         <Route path="control" element={withSuspense(ControlPage, 'Control')} />
         <Route path="customer-service" element={withSuspense(CustomerServicePage, 'Customer Service')} />
         <Route path="projects" element={withSuspense(ProjectsPage, 'Projects')} />
-        <Route path="seo" element={withSuspense(SeoPricingPage, 'SEO Pricing')} />
-        <Route path="google-ads" element={withSuspense(GoogleAdsPricingPage, 'Google Ads Pricing')} />
-        <Route path="social-growth" element={withSuspense(SocialGrowthPage, 'Social Growth Pricing')} />
+        <Route path="seo" element={withSuspense(SeoPricingPage, 'SEO & Search Growth')} />
+        <Route path="google-ads" element={withSuspense(GoogleAdsPricingPage, 'Google Ads & Paid Growth')} />
+        <Route path="social-growth" element={withSuspense(SocialGrowthPage, 'Social Growth')} />
 
         {/* Work */}
         <Route path="portfolio" element={withSuspense(PortfolioPage, 'Portfolio')} />

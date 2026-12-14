@@ -1,5 +1,5 @@
 # MetlifeDM LLC — robots.txt
-# https://metlifedm.com
+# https://www.metlifedm.com
 #
 # This static file is a fallback. In production, requests to /robots.txt
 # should be proxied to the backend which serves a dynamic version editable
@@ -12,7 +12,7 @@ Allow: /industries
 Allow: /portfolio
 Allow: /case-studies
 Allow: /blog
-Allow: /pricing
+Allow: /miami-digital-marketing
 Allow: /contact
 Allow: /consultation
 Allow: /about
@@ -84,4 +84,4 @@ User-agent: Google-Extended
 Allow: /
 
 # Sitemap location
-Sitemap: https://metlifedm.com/sitemap.xml
+Sitemap: https://www.metlifedm.com/sitemap.xml

@@ -45,22 +45,21 @@ export default function HomePage() {
     <>
       <Seo
         title="Digital marketing excellence for USA businesses"
-        description="MetlifeDM helps US businesses across a range of industries grow through SEO, PPC, content, and AI-powered marketing. Measurable ROI, transparent pricing, senior strategists."
+        description="MetlifeDM helps US businesses grow through SEO, PPC, content, web development, and AI-powered marketing with measurable strategy and senior guidance."
         keywords="digital marketing agency, digital marketing agency USA, SEO agency, PPC management agency, social media marketing agency, growth marketing agency, business growth agency, US digital marketing company, full service marketing agency"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'LocalBusiness',
-          '@id': 'https://metlifedm.com/#organization',
+          '@id': 'https://www.metlifedm.com/#organization',
           name: 'MetlifeDM LLC',
           // Google surfaces this as the brand icon in search results and
           // knowledge panels — it must be the actual logo, not a stock photo.
-          logo: 'https://metlifedm.com/icons/icon-512.png',
-          image: 'https://metlifedm.com/og/default.jpg',
+          logo: 'https://www.metlifedm.com/icons/icon-512.png',
+          image: 'https://www.metlifedm.com/og/default.jpg',
           description:
             'MetlifeDM is a US-based digital marketing agency helping US businesses across a range of industries grow through SEO, PPC, content, and AI-powered marketing.',
-          url: 'https://metlifedm.com',
+          url: 'https://www.metlifedm.com',
           email: 'metlifedm4u@gmail.com',
-          priceRange: '$$',
           address: {
             '@type': 'PostalAddress',
             streetAddress: '#571',

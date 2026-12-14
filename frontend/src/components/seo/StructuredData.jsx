@@ -27,7 +27,7 @@ import { Helmet } from 'react-helmet-async';
  *   <StructuredData type="FAQPage" data={{ questions: [{ q, a }] }} />
  */
 
-const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://metlifedm.com';
+const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com';
 
 const BUILDERS = {
   Organization: (d) => ({

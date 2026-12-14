@@ -9,6 +9,7 @@ import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.j
 import Button from '@/components/ui/Button.jsx';
 import Seo from '@/components/seo/Seo.jsx';
 import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
+import { PUBLIC_PRICING_VISIBLE } from '@/utils/constants.js';
 
 /* ---- Customer Operations ---- */
 const OPERATIONS = [
@@ -45,7 +46,7 @@ export default function CustomerServicePage() {
     <>
       <Seo
         title="Customer Service — Built Around Your Business"
-        description="MetlifeDM designs and runs the customer service operation your business needs — WhatsApp, enquiries, follow-up, booking, reviews, retention, and CRM — with scope-based pricing."
+        description="MetlifeDM designs customer-service operations around WhatsApp, enquiries, follow-up, booking, reviews, retention, CRM, and your real customer journey."
         keywords="customer service outsourcing, WhatsApp business management, customer support services, lead follow-up service, CRM management service, customer service agency, outsourced customer support USA"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -53,7 +54,7 @@ export default function CustomerServicePage() {
           name: 'Customer Service',
           serviceType: 'Customer service operations',
           description: 'A custom-built customer service operation covering WhatsApp management, enquiries, follow-up, booking, reviews, retention, and CRM.',
-          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://metlifedm.com' },
+          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}
       />
@@ -170,6 +171,7 @@ export default function CustomerServicePage() {
       {/* ============================================================ */}
       {/* PRICING                                                       */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg">
         <Container>
           <motion.div
@@ -201,6 +203,8 @@ export default function CustomerServicePage() {
         </Container>
       </Section>
 
+      )}
+
       {/* ============================================================ */}
       {/* CTA                                                           */}
       {/* ============================================================ */}
@@ -226,7 +230,9 @@ export default function CustomerServicePage() {
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Customer Service" />
+      {PUBLIC_PRICING_VISIBLE && (
+        <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Customer Service" />
+      )}
     </>
   );
 }

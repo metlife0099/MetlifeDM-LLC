@@ -14,6 +14,10 @@ export const SITE = {
   },
 };
 
+// Public pricing can be restored later without deleting the underlying
+// catalog, checkout, or admin pricing tools.
+export const PUBLIC_PRICING_VISIBLE = false;
+
 /**
  * Header nav. A plain entry ({label, href}) renders as a top-level link.
  * An entry with `items` renders as a dropdown/mega-menu on desktop and an
@@ -26,13 +30,13 @@ export const NAV_MAIN = [
   {
     label: 'Solutions',
     items: [
-      { label: 'Growth Solutions', href: '/growth-solutions', desc: 'Our main growth plans', icon: 'TrendingUp' },
-      { label: 'SEO & Search Growth', href: '/seo', desc: 'Search-growth plans & diagnostic', icon: 'Search' },
-      { label: 'Google Ads & Paid Growth', href: '/google-ads', desc: 'Paid-growth plans & diagnostic', icon: 'Target' },
-      { label: 'Social Growth', href: '/social-growth', desc: 'Audience-growth plans & diagnostic', icon: 'MessageCircle' },
+      { label: 'Growth Solutions', href: '/growth-solutions', desc: 'Diagnosis-led growth systems', icon: 'TrendingUp' },
+      { label: 'SEO & Search Growth', href: '/seo', desc: 'Organic visibility and qualified demand', icon: 'Search' },
+      { label: 'Google Ads & Paid Growth', href: '/google-ads', desc: 'Paid acquisition and conversion strategy', icon: 'Target' },
+      { label: 'Social Growth', href: '/social-growth', desc: 'Audience, content, and demand systems', icon: 'MessageCircle' },
+      { label: 'Miami Digital Marketing', href: '/miami-digital-marketing', desc: 'Growth support for Miami businesses', icon: 'MapPin' },
       { label: 'Customer Service', href: '/customer-service', desc: 'Support systems built around you', icon: 'Headphones' },
       { label: 'Projects', href: '/projects', desc: 'Build it once, build it right', icon: 'Hammer' },
-      { label: 'Pricing', href: '/pricing', desc: 'Full pricing reference', icon: 'Receipt' },
     ],
   },
   {
@@ -73,6 +77,7 @@ export const NAV_FOOTER = [
       { label: 'SEO & Search Growth', href: '/seo' },
       { label: 'Google Ads & Paid Growth', href: '/google-ads' },
       { label: 'Social Growth', href: '/social-growth' },
+      { label: 'Miami Digital Marketing', href: '/miami-digital-marketing' },
       { label: 'Customer Service', href: '/customer-service' },
       { label: 'Projects', href: '/projects' },
       { label: 'The Diagnostic', href: '/diagnostic' },
@@ -95,7 +100,6 @@ export const NAV_FOOTER = [
     title: 'Resources',
     links: [
       { label: 'Blog', href: '/blog' },
-      { label: 'Pricing', href: '/pricing' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Testimonials', href: '/testimonials' },
       { label: 'Portfolio', href: '/portfolio' },

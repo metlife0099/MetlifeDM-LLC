@@ -255,7 +255,7 @@ export default function PartnersPage() {
           serviceType: 'White-label web development, SEO, and digital marketing fulfillment',
           description:
             'MetlifeDM delivers websites, SEO, maintenance, and digital solutions under partner agencies’ own brand, backed by NDA, a dedicated project manager, and the SYSTOLAB quality assurance engine.',
-          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://metlifedm.com' },
+          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
           audience: {
             '@type': 'Audience',

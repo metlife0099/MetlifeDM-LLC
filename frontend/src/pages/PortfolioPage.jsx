@@ -167,7 +167,7 @@ export default function PortfolioPage() {
 
       <CtaBanner
         title="Have a project?"
-        subtitle="From launches to full rebrands — book a call to talk scope, timelines, and pricing."
+        subtitle="From launches to full rebrands — book a call to talk goals, scope, and timelines."
       />
     </>
   );

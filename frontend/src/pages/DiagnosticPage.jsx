@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight, Check,
@@ -8,7 +7,6 @@ import {
 import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
 import Button from '@/components/ui/Button.jsx';
 import Seo from '@/components/seo/Seo.jsx';
-import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
 
 /* ---- What We Diagnose ---- */
 const DIAGNOSE_AREAS = [
@@ -54,7 +52,6 @@ const SEVERITY_STYLES = {
 };
 
 export default function DiagnosticPage() {
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
   return (
     <>
       <Seo
@@ -67,7 +64,7 @@ export default function DiagnosticPage() {
           name: 'The MetlifeDM Diagnostic',
           serviceType: 'Digital business diagnostic',
           description: "Identifies the real growth bottleneck across visibility, positioning, trust, website, conversion, customer journey, and retention before recommending any service.",
-          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://metlifedm.com' },
+          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}
       />
@@ -303,15 +300,14 @@ export default function DiagnosticPage() {
               <Button to="/consultation" size="lg">
                 Find My Growth Bottleneck <ArrowUpRight size={16} strokeWidth={1.5} />
               </Button>
-              <Button variant="ghost" size="lg" onClick={() => setEnquiryOpen(true)}>
-                Enquire About Pricing
+              <Button to="/case-studies" variant="ghost" size="lg">
+                View case studies
               </Button>
             </div>
           </motion.div>
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="The Diagnostic" />
     </>
   );
 }

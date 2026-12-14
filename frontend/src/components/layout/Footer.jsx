@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { leadsApi } from '@/api/index.js';
 import { getErrorMessage } from '@/api/client.js';
 import { trackEvent } from '@/utils/analytics.js';
-import { NAV_FOOTER, SITE } from '@/utils/constants.js';
+import { NAV_FOOTER, PUBLIC_PRICING_VISIBLE } from '@/utils/constants.js';
 import Button from '@/components/ui/Button.jsx';
 import { Container } from '@/components/ui/Layout.jsx';
 import { useDispatch } from 'react-redux';
@@ -38,7 +38,11 @@ const Socials = ({ social }) => (
 export default function Footer() {
   const dispatch = useDispatch();
   const settings = usePublicSettings();
-  const footerColumns = settings.footer.columns.length ? settings.footer.columns : NAV_FOOTER;
+  const configuredFooterColumns = settings.footer.columns.length ? settings.footer.columns : NAV_FOOTER;
+  const footerColumns = configuredFooterColumns.map((column) => ({
+    ...column,
+    links: column.links.filter((link) => PUBLIC_PRICING_VISIBLE || link.href !== '/pricing'),
+  }));
   const primaryAddress = settings.contact.addresses.find((address) => address.isPrimary) || settings.contact.addresses[0];
   const locationLabel = [primaryAddress?.city, primaryAddress?.state].filter(Boolean).join(', ');
   const currentYear = new Date().getFullYear();

@@ -6,21 +6,10 @@ import { Autoplay } from 'swiper/modules';
 import { ChevronDown, Star, ArrowUpRight, MessageCircleQuestion } from 'lucide-react';
 import { Container, Section, Eyebrow } from '@/components/ui/Layout.jsx';
 import Button from '@/components/ui/Button.jsx';
-import { cn, formatMoney } from '@/utils/format.js';
+import { cn } from '@/utils/format.js';
 import { useInView } from '@/hooks/index.js';
 import 'swiper/css';
 import WishlistButton from '@/components/commerce/WishlistButton.jsx';
-import { billingCycleLabel } from '@/utils/commerce.js';
-
-const serviceStartingFee = (service) => {
-  const plans = service.pricingPlans || [];
-  if (plans.length === 0) return null;
-  const plan = plans.reduce((lowest, candidate) => (
-    Number(candidate.price) < Number(lowest.price) ? candidate : lowest
-  ));
-  const cadence = plan.billingCycle === 'one_time' ? ' one-time' : `/${billingCycleLabel(plan.billingCycle)}`;
-  return `${formatMoney(plan.price, plan.currency || 'USD')}${cadence}`;
-};
 
 /* ================== STATS ================== */
 export const StatsBand = ({ stats }) => (
@@ -328,11 +317,6 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
           <p className="text-slate text-sm mt-3 leading-relaxed line-clamp-3 flex-1">
             {s.shortDescription}
           </p>
-          {serviceStartingFee(s) && (
-            <div className="mt-5 pt-5 border-t border-hairline text-mono text-xs uppercase tracking-widest text-slate">
-              Starting at <span className="text-ink">{serviceStartingFee(s)}</span>
-            </div>
-          )}
           <div className="mt-6">
             <Button to={`/services/${s.slug}`} size="sm" className="w-full">
               Read more

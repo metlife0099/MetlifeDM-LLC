@@ -19,6 +19,7 @@ import { contentApi } from '@/api/index.js';
 import { addItem } from '@/store/index.js';
 import { billingCycleLabel, isPlanPurchasable } from '@/utils/commerce.js';
 import { cn, formatMoney } from '@/utils/format.js';
+import { PUBLIC_PRICING_VISIBLE } from '@/utils/constants.js';
 
 const GROWTH_PATHS_SLUG = 'professional-website-development-services';
 
@@ -160,6 +161,7 @@ export default function GrowthSolutionsPage() {
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['services', 'growth-paths', GROWTH_PATHS_SLUG],
     queryFn: () => contentApi.getServiceBySlug(GROWTH_PATHS_SLUG),
+    enabled: PUBLIC_PRICING_VISIBLE,
   });
   const growthService = data?.service;
   const plans = growthService?.pricingPlans || [];
@@ -178,10 +180,10 @@ export default function GrowthSolutionsPage() {
     <>
       <Seo
         title="Growth Solutions"
-        description="MetlifeDM's Growth Solutions — Foundation, Growth, and Growth Partnership plans built around a diagnose-first process, not a fixed service list."
-        keywords="growth marketing plans, digital marketing packages, growth solutions agency, monthly marketing retainer, business growth plans, marketing pricing plans, growth partnership agency, digital marketing subscription"
+        description="Diagnosis-led digital growth strategy connecting SEO, paid media, content, websites, and customer journeys around measurable business goals."
+        keywords="growth marketing agency, digital growth strategy, integrated marketing strategy, customer acquisition strategy, conversion optimization, business growth agency"
         jsonLd={
-          plans.length > 0
+          PUBLIC_PRICING_VISIBLE && plans.length > 0
             ? {
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
@@ -217,11 +219,11 @@ export default function GrowthSolutionsPage() {
             We solve <span className="text-italic-fraunces text-ultra-soft">growth bottlenecks.</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            Every plan below starts with a diagnosis, not a guess — so the path we recommend is built around your
+            Every engagement starts with a diagnosis, not a guess — so the path we recommend is built around your
             business, not a fixed service list.
           </p>
-          <Button href="#growth-paths" size="lg" variant="inverse" className="mt-10">
-            See Growth Paths <ArrowUpRight size={16} strokeWidth={1.5} />
+          <Button to="/consultation" size="lg" variant="inverse" className="mt-10">
+            Discuss your growth bottleneck <ArrowUpRight size={16} strokeWidth={1.5} />
           </Button>
         </Container>
       </Section>
@@ -273,6 +275,7 @@ export default function GrowthSolutionsPage() {
       {/* ============================================================ */}
       {/* 03 — GROWTH PATHS                                             */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (<>
       <Section tone="ivory" spacing="lg" divider={false} id="growth-paths">
         <Container>
           <motion.div
@@ -463,6 +466,8 @@ export default function GrowthSolutionsPage() {
         </Container>
       </Section>
 
+      </>)}
+
       {/* ============================================================ */}
       {/* 06 — SPECIALIZED SOLUTIONS                                    */}
       {/* ============================================================ */}
@@ -495,7 +500,6 @@ export default function GrowthSolutionsPage() {
                   <s.icon size={18} strokeWidth={1.5} />
                 </div>
                 <div className="text-mono text-xs uppercase tracking-widest text-slate mt-6">{s.name}</div>
-                <div className="text-display-sm mt-2">{s.price}</div>
                 <p className="text-sm text-ink mt-3 leading-relaxed">{s.tagline}</p>
 
                 <div className="mt-5 flex-1">
@@ -604,7 +608,9 @@ export default function GrowthSolutionsPage() {
         primary={{ label: 'Find My Growth Path', href: '/consultation' }}
       />
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Growth Solutions" />
+      {PUBLIC_PRICING_VISIBLE && (
+        <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Growth Solutions" />
+      )}
     </>
   );
 }

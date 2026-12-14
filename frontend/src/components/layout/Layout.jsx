@@ -10,7 +10,7 @@ import { usePublicSettings } from '@/providers/PublicSettingsProvider.jsx';
 export default function Layout() {
   const { pathname } = useLocation();
   const settings = usePublicSettings();
-  const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://metlifedm.com').replace(/\/$/, '');
+  const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com').replace(/\/$/, '');
   const address = settings.contact.addresses.find((item) => item.isPrimary) || settings.contact.addresses[0];
   const fallbackOrganization = {
     '@context': 'https://schema.org',

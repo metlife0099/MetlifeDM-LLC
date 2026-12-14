@@ -44,7 +44,7 @@ export default function SEO({
   children,
 }) {
   const settings = usePublicSettings();
-  const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://metlifedm.com').replace(/\/$/, '');
+  const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com').replace(/\/$/, '');
   const finalDescription = description || settings.seo.defaultMetaDescription;
   const finalAuthor = author || settings.site.name;
   const finalVerification = {

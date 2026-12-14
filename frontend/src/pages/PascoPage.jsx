@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight, Check, ChevronRight, ShieldAlert,
@@ -10,7 +9,6 @@ import {
 import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
 import Button from '@/components/ui/Button.jsx';
 import Seo from '@/components/seo/Seo.jsx';
-import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
 
 /* ---- The Problem — how digital continuity breaks ---- */
 const PROBLEM_TRIGGERS = [
@@ -87,7 +85,6 @@ const ENGAGEMENTS = [
 ];
 
 export default function PascoPage() {
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
   return (
     <>
       <Seo
@@ -100,7 +97,7 @@ export default function PascoPage() {
           name: 'PASCO — Business Digital Continuity & Recovery',
           serviceType: 'Digital business continuity and recovery',
           description: 'A structured framework to secure, audit, recover, stabilize, rebuild, and transition digital business assets after a loss of control.',
-          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://metlifedm.com' },
+          provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}
       />
@@ -363,10 +360,10 @@ export default function PascoPage() {
             <Button
               variant="ghost"
               size="md"
-              onClick={() => setEnquiryOpen(true)}
+              to="/consultation"
               className="mt-6 border-ivory/30 text-ivory hover:bg-ivory hover:text-ink"
             >
-              Not Sure Which Engagement? Enquire About Pricing
+              Discuss the right PASCO engagement
             </Button>
           </motion.div>
 
@@ -419,7 +416,6 @@ export default function PascoPage() {
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="PASCO" />
     </>
   );
 }

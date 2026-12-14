@@ -19,6 +19,7 @@ import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
 import { addItem } from '@/store/index.js';
 import { billingCycleLabel } from '@/utils/commerce.js';
 import { cn, formatMoney } from '@/utils/format.js';
+import { PUBLIC_PRICING_VISIBLE } from '@/utils/constants.js';
 
 const SOCIAL_SLUG = 'social-media-marketing-advertising';
 const DIAGNOSTIC_SLUG = 'metlifedm-social-growth-diagnostic';
@@ -248,6 +249,7 @@ export default function SocialGrowthPage() {
   const { data: socialData, isLoading, isError, refetch } = useQuery({
     queryKey: ['services', 'social-pricing', SOCIAL_SLUG],
     queryFn: () => contentApi.getServiceBySlug(SOCIAL_SLUG),
+    enabled: PUBLIC_PRICING_VISIBLE,
   });
   const socialService = socialData?.service;
   const plans = socialService?.pricingPlans || [];
@@ -256,6 +258,7 @@ export default function SocialGrowthPage() {
   const { data: diagData } = useQuery({
     queryKey: ['services', 'social-diagnostic', DIAGNOSTIC_SLUG],
     queryFn: () => contentApi.getServiceBySlug(DIAGNOSTIC_SLUG),
+    enabled: PUBLIC_PRICING_VISIBLE,
   });
   const diagnosticService = diagData?.service;
   const diagnosticPlan = diagnosticService?.pricingPlans?.[0];
@@ -285,11 +288,11 @@ export default function SocialGrowthPage() {
   return (
     <>
       <Seo
-        title="Social Growth Pricing"
-        description="Don't just post. Build an audience that moves. Social Foundation, Social Growth, and Social Partnership plans, plus a one-time Social Growth Diagnostic to find out what your presence is missing."
-        keywords="social media marketing pricing, social media management packages, social media agency pricing, Instagram marketing agency, social media growth services, content marketing packages, social media management cost"
+        title="Social Media Growth Services"
+        description="Build an audience that moves with social strategy, content systems, campaign integration, customer journeys, and measurement from MetlifeDM."
+        keywords="social media marketing agency, social media strategy, content marketing, audience growth, Instagram marketing agency, social media lead generation, Miami social media agency"
         jsonLd={
-          plans.length > 0
+          PUBLIC_PRICING_VISIBLE && plans.length > 0
             ? {
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
@@ -351,8 +354,8 @@ export default function SocialGrowthPage() {
             ))}
           </motion.div>
 
-          <Button href="#pricing" size="lg" variant="inverse" className="mt-12">
-            See Social Growth Plans <ArrowUpRight size={16} strokeWidth={1.5} />
+          <Button to="/consultation" size="lg" variant="inverse" className="mt-12">
+            Discuss your social-growth goals <ArrowUpRight size={16} strokeWidth={1.5} />
           </Button>
         </Container>
       </Section>
@@ -430,6 +433,7 @@ export default function SocialGrowthPage() {
       {/* ============================================================ */}
       {/* SOCIAL GROWTH PLANS                                           */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg" divider={false} id="pricing">
         <Container>
           <motion.div
@@ -497,10 +501,12 @@ export default function SocialGrowthPage() {
           )}
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* COMPARE PLANS                                                 */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg">
         <Container>
           <motion.div
@@ -590,6 +596,7 @@ export default function SocialGrowthPage() {
           )}
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* DON'T SELL "POSTS"                                            */}
@@ -783,25 +790,13 @@ export default function SocialGrowthPage() {
                 Growth Roadmap.
               </p>
 
-              <div className="mt-10 flex items-baseline gap-2">
-                <span className="text-display-md num-plate text-ivory">
-                  {diagnosticPlan ? formatMoney(diagnosticPlan.price, diagnosticPlan.currency || 'USD') : 'Current price unavailable'}
-                </span>
-                <span className="text-mono text-xs uppercase text-ivory/50">one-time</span>
-              </div>
-              <p className="text-ivory/60 text-sm mt-3 max-w-md leading-relaxed">
-                Any follow-on service credit will be stated explicitly in your written proposal; it is not assumed at checkout.
-              </p>
-
               <Button
-                onClick={() => diagnosticService && diagnosticPlan && handleAddToCart(diagnosticService, diagnosticPlan)}
+                to="/consultation"
                 size="lg"
                 variant="inverse"
                 className="mt-8"
-                disabled={!diagnosticPlan}
               >
-                <ShoppingBag size={14} strokeWidth={1.5} />
-                Get My Diagnostic
+                Request a social-growth diagnostic <ArrowUpRight size={14} strokeWidth={1.5} />
               </Button>
             </motion.div>
 
@@ -863,6 +858,7 @@ export default function SocialGrowthPage() {
       {/* ============================================================ */}
       {/* FINAL PRICING RECAP                                           */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ink" spacing="lg" divider={false}>
         <Container>
           <motion.div
@@ -911,6 +907,7 @@ export default function SocialGrowthPage() {
           </p>
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* FINAL CTA                                                     */}
@@ -931,21 +928,22 @@ export default function SocialGrowthPage() {
             </h2>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Button
-                onClick={() => diagnosticService && diagnosticPlan && handleAddToCart(diagnosticService, diagnosticPlan)}
+                to="/consultation"
                 size="lg"
-                disabled={!diagnosticPlan}
               >
-                Find My Social Growth Bottleneck <ArrowUpRight size={16} strokeWidth={1.5} />
+                Request a social-growth consultation <ArrowUpRight size={16} strokeWidth={1.5} />
               </Button>
-              <Button href="#pricing" variant="ghost" size="lg">
-                Explore Social Growth Plans
+              <Button to="/case-studies" variant="ghost" size="lg">
+                View case studies
               </Button>
             </div>
           </motion.div>
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Social Growth" />
+      {PUBLIC_PRICING_VISIBLE && (
+        <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Social Growth" />
+      )}
     </>
   );
 }

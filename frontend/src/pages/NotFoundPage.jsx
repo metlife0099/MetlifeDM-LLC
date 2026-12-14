@@ -61,7 +61,7 @@ export default function NotFoundPage() {
                 {[
                   { label: 'Case studies', href: '/case-studies' },
                   { label: 'Blog', href: '/blog' },
-                  { label: 'Pricing', href: '/pricing' },
+                  { label: 'Miami services', href: '/miami-digital-marketing' },
                   { label: 'FAQ', href: '/faq' },
                 ].map((l) => (
                   <Link

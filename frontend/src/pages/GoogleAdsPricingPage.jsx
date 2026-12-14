@@ -18,6 +18,7 @@ import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
 import { addItem } from '@/store/index.js';
 import { billingCycleLabel } from '@/utils/commerce.js';
 import { cn, formatMoney } from '@/utils/format.js';
+import { PUBLIC_PRICING_VISIBLE } from '@/utils/constants.js';
 
 const ADS_SLUG = 'pay-per-click-ppc-advertising';
 const DIAGNOSTIC_SLUG = 'metlifedm-paid-growth-diagnostic';
@@ -260,6 +261,7 @@ export default function GoogleAdsPricingPage() {
   const { data: adsData, isLoading, isError, refetch } = useQuery({
     queryKey: ['services', 'ads-pricing', ADS_SLUG],
     queryFn: () => contentApi.getServiceBySlug(ADS_SLUG),
+    enabled: PUBLIC_PRICING_VISIBLE,
   });
   const adsService = adsData?.service;
   const plans = adsService?.pricingPlans || [];
@@ -268,6 +270,7 @@ export default function GoogleAdsPricingPage() {
   const { data: diagData } = useQuery({
     queryKey: ['services', 'ads-diagnostic', DIAGNOSTIC_SLUG],
     queryFn: () => contentApi.getServiceBySlug(DIAGNOSTIC_SLUG),
+    enabled: PUBLIC_PRICING_VISIBLE,
   });
   const diagnosticService = diagData?.service;
   const diagnosticPlan = diagnosticService?.pricingPlans?.[0];
@@ -298,11 +301,11 @@ export default function GoogleAdsPricingPage() {
   return (
     <>
       <Seo
-        title="Google Ads & Paid Growth Pricing"
-        description="Don't buy clicks. Buy better customer opportunities. MetlifeDM's Paid Growth System — Ads Foundation, Ads Growth, and Ads Partnership plans, plus a one-time Paid Growth Diagnostic to find out where the money is leaking."
-        keywords="Google Ads pricing, PPC management pricing, Google Ads management cost, paid search agency, Google Ads agency pricing, PPC agency packages, paid media management, Google Ads management services"
+        title="Google Ads & Paid Growth Services"
+        description="Build accountable Google Ads campaigns, landing-page journeys, conversion tracking, and lead-quality feedback with MetlifeDM's paid-growth system."
+        keywords="Google Ads agency, PPC management, paid search agency, conversion tracking, landing page optimization, paid media strategy, Miami Google Ads agency"
         jsonLd={
-          plans.length > 0
+          PUBLIC_PRICING_VISIBLE && plans.length > 0
             ? {
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
@@ -364,8 +367,8 @@ export default function GoogleAdsPricingPage() {
             ))}
           </motion.div>
 
-          <Button href="#pricing" size="lg" variant="inverse" className="mt-12">
-            See Ads Plans <ArrowUpRight size={16} strokeWidth={1.5} />
+          <Button to="/consultation" size="lg" variant="inverse" className="mt-12">
+            Discuss your paid-growth goals <ArrowUpRight size={16} strokeWidth={1.5} />
           </Button>
         </Container>
       </Section>
@@ -464,6 +467,7 @@ export default function GoogleAdsPricingPage() {
       {/* ============================================================ */}
       {/* GOOGLE ADS PLANS                                              */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg" divider={false} id="pricing">
         <Container>
           <motion.div
@@ -531,6 +535,7 @@ export default function GoogleAdsPricingPage() {
           )}
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* YOUR AD SPEND IS NOT OUR REVENUE                              */}
@@ -561,6 +566,7 @@ export default function GoogleAdsPricingPage() {
       {/* ============================================================ */}
       {/* COMPARE PLANS                                                 */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg">
         <Container>
           <motion.div
@@ -650,6 +656,7 @@ export default function GoogleAdsPricingPage() {
           )}
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* DON'T CONFUSE ACTIVITY WITH PERFORMANCE                       */}
@@ -799,24 +806,12 @@ export default function GoogleAdsPricingPage() {
                 Paid-Growth Action Plan.
               </p>
 
-              <div className="mt-10 flex items-baseline gap-2">
-                <span className="text-display-md num-plate">
-                  {diagnosticPlan ? formatMoney(diagnosticPlan.price, diagnosticPlan.currency || 'USD') : 'Current price unavailable'}
-                </span>
-                <span className="text-mono text-xs uppercase text-slate">one-time</span>
-              </div>
-              <p className="text-slate text-sm mt-3 max-w-md leading-relaxed">
-                Any follow-on service credit will be stated explicitly in your written proposal; it is not assumed at checkout.
-              </p>
-
               <Button
-                onClick={() => diagnosticService && diagnosticPlan && handleAddToCart(diagnosticService, diagnosticPlan)}
+                to="/consultation"
                 size="lg"
                 className="mt-8"
-                disabled={!diagnosticPlan}
               >
-                <ShoppingBag size={14} strokeWidth={1.5} />
-                Get My Diagnosis
+                Request a paid-growth diagnostic <ArrowUpRight size={14} strokeWidth={1.5} />
               </Button>
             </motion.div>
 
@@ -885,6 +880,7 @@ export default function GoogleAdsPricingPage() {
       {/* ============================================================ */}
       {/* FINAL PRICING RECAP                                           */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg">
         <Container>
           <motion.div
@@ -932,6 +928,7 @@ export default function GoogleAdsPricingPage() {
           <p className="text-slate text-xs text-center mt-6">Suggested media budgets are paid directly to Google and are separate from MetlifeDM service fees.</p>
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* FINAL CTA                                                     */}
@@ -952,22 +949,23 @@ export default function GoogleAdsPricingPage() {
             </h2>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Button
-                onClick={() => diagnosticService && diagnosticPlan && handleAddToCart(diagnosticService, diagnosticPlan)}
+                to="/consultation"
                 size="lg"
                 variant="inverse"
-                disabled={!diagnosticPlan}
               >
-                Get My Paid-Growth Diagnosis <ArrowUpRight size={16} strokeWidth={1.5} />
+                Request a paid-growth consultation <ArrowUpRight size={16} strokeWidth={1.5} />
               </Button>
-              <Button href="#pricing" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
-                Explore Ads Plans
+              <Button to="/case-studies" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
+                View case studies
               </Button>
             </div>
           </motion.div>
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Google Ads & Paid Growth" />
+      {PUBLIC_PRICING_VISIBLE && (
+        <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="Google Ads & Paid Growth" />
+      )}
     </>
   );
 }

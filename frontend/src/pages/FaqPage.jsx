@@ -21,7 +21,6 @@ const SUPPORT_STATS = [
 const CATEGORIES = [
   { value: '', label: 'All' },
   { value: 'general', label: 'General' },
-  { value: 'pricing', label: 'Pricing' },
   { value: 'services', label: 'Services' },
   { value: 'process', label: 'Process' },
   { value: 'payment', label: 'Payment' },
@@ -46,14 +45,14 @@ export default function FaqPage() {
           search: debouncedQuery || undefined,
           limit: 100,
         })
-        .then((r) => r.data || r),
+        .then((r) => (r.data || r).filter((faq) => faq.category !== 'pricing')),
   });
 
   return (
     <>
       <Seo
         title="FAQ"
-        description="Answers to common questions about MetlifeDM's services, pricing, timelines, and process."
+        description="Answers to common questions about MetlifeDM's services, timelines, process, payments, and support."
         keywords="digital marketing FAQ, marketing agency questions, SEO PPC FAQ, marketing agency process questions"
       />
 

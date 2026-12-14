@@ -17,9 +17,9 @@ import PricingEnquiryModal from '@/components/sections/PricingEnquiryModal.jsx';
 import { addItem } from '@/store/index.js';
 import { billingCycleLabel } from '@/utils/commerce.js';
 import { cn, formatMoney } from '@/utils/format.js';
+import { PUBLIC_PRICING_VISIBLE } from '@/utils/constants.js';
 
 const SEO_SLUG = 'search-engine-optimization-seo';
-const DIAGNOSTIC_SLUG = 'metlifedm-seo-diagnostic';
 
 const formatPlanFee = (plan) => {
   if (!plan) return 'View current plans';
@@ -66,10 +66,10 @@ const DIFFERENTIATOR_CHAIN = [
 
 /* ---- Which one is right for me? ---- */
 const SELF_SELECTION = [
-  { situation: "My website exists, but I'm not really being found.", plan: 'Search Foundation', href: '#pricing' },
-  { situation: "We're getting some visibility, but we need more qualified traffic and enquiries.", plan: 'Search Growth', href: '#pricing', popular: true },
-  { situation: 'Organic search is strategically important to our business and we want a serious long-term system.', plan: 'Search Partnership', href: '#pricing' },
-  { situation: 'We’re operating across multiple markets, locations or a large website.', plan: 'Search Enterprise', href: '#pricing' },
+  { situation: "My website exists, but I'm not really being found.", plan: 'Search Foundation', href: '/consultation' },
+  { situation: "We're getting some visibility, but we need more qualified traffic and enquiries.", plan: 'Search Growth', href: '/consultation', popular: true },
+  { situation: 'Organic search is strategically important to our business and we want a serious long-term system.', plan: 'Search Partnership', href: '/consultation' },
+  { situation: 'We’re operating across multiple markets, locations or a large website.', plan: 'Search Enterprise', href: '/consultation' },
 ];
 
 /* ---- The MetlifeDM SEO Diagnostic — what it analyzes ---- */
@@ -240,17 +240,11 @@ export default function SeoPricingPage() {
   const { data: seoData, isLoading, isError, refetch } = useQuery({
     queryKey: ['services', 'seo-pricing', SEO_SLUG],
     queryFn: () => contentApi.getServiceBySlug(SEO_SLUG),
+    enabled: PUBLIC_PRICING_VISIBLE,
   });
   const seoService = seoData?.service;
   const plans = seoService?.pricingPlans || [];
   const comparisonTable = seoService?.comparisonTable || [];
-
-  const { data: diagData } = useQuery({
-    queryKey: ['services', 'seo-diagnostic', DIAGNOSTIC_SLUG],
-    queryFn: () => contentApi.getServiceBySlug(DIAGNOSTIC_SLUG),
-  });
-  const diagnosticService = diagData?.service;
-  const diagnosticPlan = diagnosticService?.pricingPlans?.[0];
 
   const handleAddToCart = (service, plan) => {
     if (plan.billingCycle === 'custom') {
@@ -264,11 +258,11 @@ export default function SeoPricingPage() {
   return (
     <>
       <Seo
-        title="SEO & Search Growth Pricing"
-        description="SEO isn't a monthly checklist — it's a search-growth system that gets smarter over time. Search Foundation, Search Growth, and Search Partnership plans, plus a one-time SEO Diagnostic to find the bottleneck first."
-        keywords="SEO pricing, SEO packages, SEO services pricing, monthly SEO plans, SEO agency pricing, search engine optimization cost, SEO management pricing, affordable SEO packages USA, SEO audit"
+        title="SEO & Search Growth Services"
+        description="Build stronger organic visibility, qualified traffic, local search presence, and conversion paths with MetlifeDM's diagnosis-led SEO system."
+        keywords="SEO services, search growth agency, technical SEO, local SEO, content strategy, organic traffic growth, SEO audit, Miami SEO agency"
         jsonLd={
-          plans.length > 0
+          PUBLIC_PRICING_VISIBLE && plans.length > 0
             ? {
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
@@ -307,8 +301,8 @@ export default function SeoPricingPage() {
           <div className="mt-6 text-sm uppercase tracking-[0.2em] font-medium text-ivory/60">
             Diagnose first. Optimize second. Measure always.
           </div>
-          <Button href="#pricing" size="lg" variant="inverse" className="mt-10">
-            See Search Growth Plans <ArrowUpRight size={16} strokeWidth={1.5} />
+          <Button to="/consultation" size="lg" variant="inverse" className="mt-10">
+            Discuss your search goals <ArrowUpRight size={16} strokeWidth={1.5} />
           </Button>
         </Container>
       </Section>
@@ -316,6 +310,7 @@ export default function SeoPricingPage() {
       {/* ============================================================ */}
       {/* PRICING TIERS                                                 */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg" divider={false} id="pricing">
         <Container>
           <motion.div
@@ -387,6 +382,7 @@ export default function SeoPricingPage() {
           </p>
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* THE DIFFERENTIATOR                                            */}
@@ -435,6 +431,7 @@ export default function SeoPricingPage() {
       {/* ============================================================ */}
       {/* COMPARE YOUR SEARCH GROWTH PLAN                               */}
       {/* ============================================================ */}
+      {PUBLIC_PRICING_VISIBLE && (
       <Section tone="ivory" spacing="lg">
         <Container>
           <motion.div
@@ -524,6 +521,7 @@ export default function SeoPricingPage() {
           )}
         </Container>
       </Section>
+      )}
 
       {/* ============================================================ */}
       {/* WHICH ONE IS RIGHT FOR ME?                                    */}
@@ -561,7 +559,7 @@ export default function SeoPricingPage() {
                     {s.popular && <Star size={10} strokeWidth={0} className="fill-current text-ultra-soft" />}
                   </div>
                   <div className="text-ultra-soft text-xs mt-1 flex items-center gap-1 justify-end">
-                    {formatPlanFee(plans.find((plan) => plan.name === s.plan))}{' '}
+                    Discuss your goals{' '}
                     <ArrowUpRight size={11} strokeWidth={1.5} className="group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
@@ -592,24 +590,12 @@ export default function SeoPricingPage() {
                 Roadmap, with the top opportunities prioritized by impact.
               </p>
 
-              <div className="mt-10 flex items-baseline gap-2">
-                <span className="text-display-md num-plate">
-                  {diagnosticPlan ? formatMoney(diagnosticPlan.price, diagnosticPlan.currency || 'USD') : 'Current price unavailable'}
-                </span>
-                <span className="text-mono text-xs uppercase text-slate">one-time</span>
-              </div>
-              <p className="text-slate text-sm mt-3 max-w-md leading-relaxed">
-                Any follow-on service credit will be stated explicitly in your written proposal; it is not assumed at checkout.
-              </p>
-
               <Button
-                onClick={() => diagnosticService && diagnosticPlan && handleAddToCart(diagnosticService, diagnosticPlan)}
+                to="/consultation"
                 size="lg"
                 className="mt-8"
-                disabled={!diagnosticPlan}
               >
-                <ShoppingBag size={14} strokeWidth={1.5} />
-                Get My Diagnostic
+                Request an SEO diagnostic <ArrowUpRight size={14} strokeWidth={1.5} />
               </Button>
             </motion.div>
 
@@ -844,7 +830,9 @@ export default function SeoPricingPage() {
         </Container>
       </Section>
 
-      <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="SEO & Search Growth" />
+      {PUBLIC_PRICING_VISIBLE && (
+        <PricingEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} service="SEO & Search Growth" />
+      )}
     </>
   );
 }
