@@ -62,6 +62,40 @@ export default function SEO({
     ? `${title} · ${settings.site.name}`
     : settings.seo.defaultMetaTitle;
 
+  const suppliedSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const hasBreadcrumbs = suppliedSchemas.some((schema) => schema?.['@type'] === 'BreadcrumbList');
+  const pathSegments = location.pathname.split('/').filter(Boolean);
+  const automaticBreadcrumbs = !noindex && location.pathname !== '/' && !hasBreadcrumbs
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${siteUrl}/`,
+          },
+          ...pathSegments.map((segment, index) => {
+            const path = `/${pathSegments.slice(0, index + 1).join('/')}`;
+            const fallbackName = decodeURIComponent(segment)
+              .replace(/-/g, ' ')
+              .replace(/\b\w/g, (character) => character.toUpperCase());
+            return {
+              '@type': 'ListItem',
+              position: index + 2,
+              name: index === pathSegments.length - 1 && title ? title : fallbackName,
+              item: `${siteUrl}${path}`,
+            };
+          }),
+        ],
+      }
+    : null;
+  const structuredData = [
+    ...suppliedSchemas,
+    ...(automaticBreadcrumbs ? [automaticBreadcrumbs] : []),
+  ];
+
   const finalOgImage = ogImage
     ? (ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
     : (settings.seo.defaultOgImage.startsWith('http')
@@ -148,9 +182,9 @@ export default function SEO({
       )}
 
       {/* ————— JSON-LD (optional) ————— */}
-      {jsonLd && (
+      {structuredData.length > 0 && (
         <script type="application/ld+json">
-          {JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])}
+          {JSON.stringify(structuredData)}
         </script>
       )}
 

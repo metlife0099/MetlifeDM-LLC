@@ -67,8 +67,8 @@ export default function BlogPage() {
   return (
     <>
       <Seo
-        title="Blog"
-        description="Growth playbooks, SEO strategy, PPC deep-dives, and marketing analytics from MetlifeDM's senior team."
+        title="Digital Marketing Insights and Growth Guides"
+        description="Read practical guides on SEO, paid media, content, websites, customer journeys, analytics, and digital growth strategy from the MetlifeDM team."
         keywords="digital marketing blog, SEO tips, marketing strategy blog, growth marketing insights, PPC blog, marketing analytics blog"
       />
 

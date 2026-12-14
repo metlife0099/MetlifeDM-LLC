@@ -424,6 +424,21 @@ const FALLBACKS = {
   },
 };
 
+const LEGAL_SEO = {
+  privacy: {
+    title: 'Website Privacy Policy and Data Practices',
+    description: 'Read how MetlifeDM collects, uses, protects, and shares personal and business information, including your privacy choices and data rights.',
+  },
+  terms: {
+    title: 'Website Terms of Service and Use',
+    description: 'Review the terms governing use of the MetlifeDM website, accounts, digital services, project communications, payments, and client responsibilities.',
+  },
+  cookies: {
+    title: 'Cookie Policy and Tracking Technologies',
+    description: 'Learn how MetlifeDM uses essential and optional cookies, analytics, consent controls, and similar technologies across its website and services.',
+  },
+};
+
 export default function LegalPage({ slug: slugProp }) {
   const location = useLocation();
   const slug = slugProp || location.pathname.replace('/', '') || 'privacy';
@@ -440,10 +455,11 @@ export default function LegalPage({ slug: slugProp }) {
   const intro = page?.excerpt || fallback?.intro || '';
   const sections = page?.sections || fallback?.sections || [];
   const updatedAt = page?.updatedAt || page?.lastUpdated;
+  const seo = LEGAL_SEO[slug];
 
   return (
     <>
-      <Seo title={title} description={intro} />
+      <Seo title={seo?.title || title} description={seo?.description || intro} />
 
       <Section tone="ivory" spacing="lg" divider={false}>
         <Container className="max-w-4xl">

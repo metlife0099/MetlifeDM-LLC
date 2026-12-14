@@ -1,4 +1,4 @@
-import { contentApi, settingsApi } from '@/api/index.js';
+import { contentApi, leadsApi, settingsApi } from '@/api/index.js';
 import apiClient from '@/api/client.js';
 import { DEFAULT_PUBLIC_SETTINGS } from '@/utils/publicSettings.js';
 
@@ -15,6 +15,10 @@ export const FALLBACK_SERVICES = [
     category: 'seo',
     icon: '⌕',
     shortDescription: 'Technical SEO, search-led content, local visibility, and conversion paths designed to attract qualified organic demand.',
+    seo: {
+      metaTitle: 'SEO and Search Growth Services',
+      metaDescription: 'Technical SEO, search-led content, local visibility, and conversion improvements designed to help US businesses attract qualified organic demand.',
+    },
   },
   {
     _id: 'static-paid-growth',
@@ -23,6 +27,10 @@ export const FALLBACK_SERVICES = [
     category: 'paid_media',
     icon: '↗',
     shortDescription: 'Accountable paid-search campaigns, focused landing pages, and measurement systems built around lead quality.',
+    seo: {
+      metaTitle: 'Google Ads and Paid Search Management',
+      metaDescription: 'Google Ads strategy, accountable paid-search campaigns, focused landing pages, and measurement systems designed around lead quality and business goals.',
+    },
   },
   {
     _id: 'static-social-growth',
@@ -31,6 +39,10 @@ export const FALLBACK_SERVICES = [
     category: 'social_media',
     icon: '◎',
     shortDescription: 'Content and campaign systems that turn audience attention into trust, enquiries, and measurable customer journeys.',
+    seo: {
+      metaTitle: 'Social Media Growth and Campaign Services',
+      metaDescription: 'Social media content and campaign systems designed to build useful audience attention, strengthen trust, and support measurable customer journeys.',
+    },
   },
   {
     _id: 'static-web-development',
@@ -39,6 +51,10 @@ export const FALLBACK_SERVICES = [
     category: 'web_development',
     icon: '◇',
     shortDescription: 'Fast, responsive websites and landing pages structured around clear offers, useful content, and simple conversion paths.',
+    seo: {
+      metaTitle: 'Professional Website Development Services',
+      metaDescription: 'Responsive websites and landing pages structured around clear offers, useful content, accessible experiences, performance, and practical conversion paths.',
+    },
   },
   {
     _id: 'static-analytics',
@@ -47,17 +63,77 @@ export const FALLBACK_SERVICES = [
     category: 'analytics',
     icon: '⌁',
     shortDescription: 'Consent-aware tracking and reporting that connect marketing activity with enquiries, sales, and business outcomes.',
+    seo: {
+      metaTitle: 'Marketing Analytics and Conversion Services',
+      metaDescription: 'Consent-aware analytics, conversion tracking, and reporting that connect marketing activity with enquiries, sales, customer journeys, and business outcomes.',
+    },
   },
 ];
 
 export const FALLBACK_INDUSTRIES = [
-  { _id: 'static-construction', name: 'Construction', slug: 'construction', icon: '◫', shortDescription: 'Digital systems designed to help construction companies generate more qualified project enquiries.' },
-  { _id: 'static-real-estate', name: 'Real Estate', slug: 'real-estate', icon: '⌂', shortDescription: 'Search, content, and conversion journeys designed to generate qualified property leads.' },
-  { _id: 'static-healthcare', name: 'Healthcare', slug: 'healthcare', icon: '+', shortDescription: 'Clear patient journeys that support local visibility and appointment enquiries.' },
-  { _id: 'static-legal', name: 'Legal Services', slug: 'legal-services', icon: '§', shortDescription: 'Trust-focused digital journeys designed to help law firms generate consultation enquiries.' },
-  { _id: 'static-education', name: 'Education', slug: 'education', icon: '△', shortDescription: 'Campaign and website systems designed to support enrollment enquiries.' },
-  { _id: 'static-hospitality', name: 'Hospitality & Tourism', slug: 'hospitality-tourism', icon: '✦', shortDescription: 'Search and conversion experiences designed to support direct bookings.' },
-  { _id: 'static-ecommerce', name: 'Ecommerce', slug: 'ecommerce', icon: '□', shortDescription: 'Acquisition and conversion systems that help stores turn more visitors into customers.' },
+  {
+    _id: 'static-construction', name: 'Construction', slug: 'construction', icon: '◫',
+    shortDescription: 'Digital marketing systems designed to help construction companies improve local visibility, explain their capabilities, and generate qualified project enquiries.',
+    seo: {
+      metaTitle: 'Construction Digital Marketing Services',
+      metaDescription: 'Digital marketing for construction companies, combining local SEO, clear service content, conversion-focused websites, and qualified project enquiry paths.',
+      keywords: ['construction marketing', 'construction company SEO', 'contractor digital marketing'],
+    },
+  },
+  {
+    _id: 'static-real-estate', name: 'Real Estate', slug: 'real-estate', icon: '⌂',
+    shortDescription: 'Search, content, paid media, and conversion journeys designed to help real estate businesses attract and qualify relevant property enquiries.',
+    seo: {
+      metaTitle: 'Real Estate Digital Marketing Services',
+      metaDescription: 'Digital marketing for real estate businesses using search visibility, useful property content, paid campaigns, and focused lead-conversion journeys.',
+      keywords: ['real estate marketing', 'real estate SEO', 'property lead generation'],
+    },
+  },
+  {
+    _id: 'static-healthcare', name: 'Healthcare', slug: 'healthcare', icon: '+',
+    shortDescription: 'Clear, accessible digital journeys that help healthcare organizations improve local visibility and guide prospective patients toward enquiries.',
+    seo: {
+      metaTitle: 'Healthcare Digital Marketing Services',
+      metaDescription: 'Digital marketing for healthcare organizations focused on accessible content, local search visibility, clear patient journeys, and appointment enquiries.',
+      keywords: ['healthcare marketing', 'healthcare SEO', 'patient acquisition marketing'],
+    },
+  },
+  {
+    _id: 'static-legal', name: 'Legal Services', slug: 'legal-services', icon: '§',
+    shortDescription: 'Trust-focused search, content, and website journeys designed to help law firms explain their services and generate consultation enquiries.',
+    seo: {
+      metaTitle: 'Digital Marketing Services for Law Firms',
+      metaDescription: 'Digital marketing for law firms using trust-focused content, local search visibility, clear practice-area pages, and consultation enquiry paths.',
+      keywords: ['law firm marketing', 'legal SEO services', 'law firm lead generation'],
+    },
+  },
+  {
+    _id: 'static-education', name: 'Education', slug: 'education', icon: '△',
+    shortDescription: 'Campaign, content, and website systems designed to explain programs clearly, support prospective learners, and generate enrollment enquiries.',
+    seo: {
+      metaTitle: 'Education Digital Marketing Services',
+      metaDescription: 'Digital marketing for education providers using clear program content, search visibility, focused campaigns, and practical enrollment enquiry journeys.',
+      keywords: ['education marketing', 'education SEO', 'student enrollment marketing'],
+    },
+  },
+  {
+    _id: 'static-hospitality', name: 'Hospitality & Tourism', slug: 'hospitality-tourism', icon: '✦',
+    shortDescription: 'Search, content, and conversion experiences designed to help hospitality and tourism businesses improve discovery and support direct bookings.',
+    seo: {
+      metaTitle: 'Hospitality and Tourism Digital Marketing',
+      metaDescription: 'Digital marketing for hospitality and tourism businesses using search visibility, useful destination content, focused campaigns, and direct-booking journeys.',
+      keywords: ['hospitality marketing', 'tourism digital marketing', 'hotel SEO services'],
+    },
+  },
+  {
+    _id: 'static-ecommerce', name: 'Ecommerce', slug: 'ecommerce', icon: '□',
+    shortDescription: 'Acquisition, product discovery, and conversion systems designed to help ecommerce stores attract relevant shoppers and improve customer journeys.',
+    seo: {
+      metaTitle: 'Ecommerce Digital Marketing Services',
+      metaDescription: 'Digital marketing for ecommerce stores using search visibility, paid acquisition, product content, analytics, and conversion-focused customer journeys.',
+      keywords: ['ecommerce marketing', 'ecommerce SEO', 'online store conversion optimization'],
+    },
+  },
 ];
 
 const ensureMinimumServices = (services) => {
@@ -110,8 +186,16 @@ export const loadBuildContent = () => {
       attempt('faqs', () => contentApi.listFaqs({ featured: 'true', limit: 6 }), [], Array.isArray),
       attempt('portfolio', () => contentApi.listPortfolio({ limit: 24 }).then((result) => result.data), [], Array.isArray),
       attempt('portfolioCategories', () => contentApi.getPortfolioCategories(), [], Array.isArray),
+      attempt('caseStudies', () => contentApi.listCaseStudies({ limit: 24 }).then((result) => result.data), [], Array.isArray),
+      attempt('caseStudyCategories', () => contentApi.getCaseStudyCategories(), [], Array.isArray),
       attempt('posts', () => contentApi.listPosts({ status: 'published', limit: 30 }).then((result) => result.data), [], Array.isArray),
       attempt('blogCategories', () => contentApi.getBlogCategories(), [], Array.isArray),
+      attempt(
+        'careers',
+        () => leadsApi.listCareers({ status: 'open', limit: 30 }).then((result) => result.data),
+        [],
+        Array.isArray,
+      ),
     ]).then((entries) => Object.fromEntries(entries.map((entry) => [entry.name, entry])));
   }
   return buildContentPromise;
@@ -139,6 +223,25 @@ export const seedRouteQueries = async (queryClient, route) => {
     }
   }
 
+  const detailCollections = [
+    { pattern: /^\/services\/([^/]+)$/, entry: content.services, fallback: FALLBACK_SERVICES, key: 'service', result: 'service' },
+    { pattern: /^\/portfolio\/([^/]+)$/, entry: content.portfolio, fallback: [], key: 'portfolio', result: 'portfolio' },
+    { pattern: /^\/case-studies\/([^/]+)$/, entry: content.caseStudies, fallback: [], key: 'case-study', result: 'caseStudy' },
+    { pattern: /^\/blog\/([^/]+)$/, entry: content.posts, fallback: [], key: 'blog', result: 'post' },
+    { pattern: /^\/careers\/([^/]+)$/, entry: content.careers, fallback: [], key: 'career', result: 'job' },
+  ];
+  for (const collection of detailCollections) {
+    const match = route.match(collection.pattern);
+    if (!match) continue;
+    const slug = decodeURIComponent(match[1]);
+    const item = (collection.entry?.value || collection.fallback).find((candidate) => candidate?.slug === slug);
+    if (item) {
+      const related = collection.result === 'post' ? { related: [], comments: [] } : {};
+      const reviews = collection.result === 'service' ? { reviews: [] } : {};
+      queryClient.setQueryData([collection.key, slug], { [collection.result]: item, ...related, ...reviews });
+    }
+  }
+
   if (route === '/') {
     set(
       queryClient,
@@ -157,18 +260,30 @@ export const seedRouteQueries = async (queryClient, route) => {
     set(queryClient, ['portfolio', 'list', ''], content.portfolio, []);
     set(queryClient, ['portfolio', 'categories'], content.portfolioCategories, []);
   }
+  if (route === '/case-studies') {
+    set(queryClient, ['case-studies', 'list', ''], content.caseStudies, []);
+    set(queryClient, ['case-studies', 'categories'], content.caseStudyCategories, []);
+  }
   if (route === '/blog') {
     set(queryClient, ['blog', 'list', '', ''], content.posts, []);
     set(queryClient, ['blog', 'categories'], content.blogCategories, []);
   }
+  if (route === '/careers') set(queryClient, ['careers', 'list', 'all'], content.careers, []);
 
   return Object.fromEntries(Object.entries(content).map(([key, entry]) => [key, entry.source]));
 };
 
 export const getPrerenderedDetailRoutes = async () => {
   const content = await loadBuildContent();
-  const industries = content.industries?.value || FALLBACK_INDUSTRIES;
-  return industries
-    .filter((industry) => typeof industry?.slug === 'string' && industry.slug.trim())
-    .map((industry) => `/industries/${industry.slug}`);
+  const collections = [
+    ['/services', content.services?.value || FALLBACK_SERVICES],
+    ['/industries', content.industries?.value || FALLBACK_INDUSTRIES],
+    ['/portfolio', content.portfolio?.value || []],
+    ['/case-studies', content.caseStudies?.value || []],
+    ['/blog', content.posts?.value || []],
+    ['/careers', content.careers?.value || []],
+  ];
+  return collections.flatMap(([base, items]) => items
+    .filter((item) => typeof item?.slug === 'string' && item.slug.trim())
+    .map((item) => `${base}/${item.slug}`));
 };

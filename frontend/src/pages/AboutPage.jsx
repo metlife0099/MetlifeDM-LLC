@@ -24,8 +24,8 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About"
-        description="MetlifeDM LLC — a US business growth machine. Bold digital strategies, killer results, and a team obsessed with turning your brand into a powerhouse of clicks and cash."
+        title="About Our US Digital Marketing Agency"
+        description="Learn how MetlifeDM combines senior strategy, SEO, paid media, content, web development, and customer operations to help US businesses grow."
         keywords="about MetlifeDM, digital marketing team, marketing agency USA, senior marketing strategists, digital marketing company history"
       />
 

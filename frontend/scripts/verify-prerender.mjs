@@ -5,6 +5,9 @@ const DIST_DIR = path.resolve('dist');
 const SITE_URL = 'https://www.metlifedm.com';
 const priorityRoutes = ['/', '/services', '/miami-digital-marketing', '/about', '/industries', '/portfolio', '/blog'];
 const failures = [];
+const titles = new Map();
+const descriptions = new Map();
+const primaryHeadings = new Map();
 
 const count = (html, pattern) => (html.match(pattern) || []).length;
 const routeFile = (route) => route === '/'
@@ -18,17 +21,44 @@ for (const route of generatedRoutes) {
   const html = await readFile(routeFile(route), 'utf8');
   const expectedCanonical = `${SITE_URL}${route}`;
   const isDetailRoute = route.split('/').filter(Boolean).length > 1;
+  const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/<[^>]+>/g, '').trim() || '';
+  const description = html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)/i)?.[1].trim() || '';
+  const headings = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
+  const primaryHeading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() || '';
+  const hasHeadingSkip = headings.some((level, index) => index > 0 && level - headings[index - 1] > 1);
+
+  if (!titles.has(title)) titles.set(title, []);
+  titles.get(title).push(route);
+  if (!descriptions.has(description)) descriptions.set(description, []);
+  descriptions.get(description).push(route);
+  if (!primaryHeadings.has(primaryHeading)) primaryHeadings.set(primaryHeading, []);
+  primaryHeadings.get(primaryHeading).push(route);
+
   const checks = [
     [count(html, /<title\b/gi) === 1, 'must contain exactly one title'],
+    [title.length >= 30 && title.length <= 65, `title must contain 30-65 characters, found ${title.length}`],
     [count(html, /<meta\b[^>]*name=["']description["']/gi) === 1, 'must contain exactly one meta description'],
+    [description.length >= 120 && description.length <= 165, `meta description must contain 120-165 characters, found ${description.length}`],
     [html.includes(`href="${expectedCanonical}"`) && /rel="canonical"/.test(html), `must contain canonical ${expectedCanonical}`],
+    [count(html, /<link\b[^>]*rel=["']canonical["']/gi) === 1, 'must contain exactly one canonical link'],
     [count(html, /<h1\b/gi) === 1, 'must contain exactly one H1'],
     [isDetailRoute || count(html, /<h2\b/gi) >= 1, 'must contain at least one H2'],
     [!isDetailRoute || count(html, /<p\b/gi) >= 1, 'detail page must contain visible descriptive content'],
+    [!hasHeadingSkip, 'heading hierarchy must not skip levels'],
     [count(html, /<a\b[^>]*href=["']\//gi) >= 5, 'must contain crawlable internal links'],
+    [count(html, /<meta\b[^>]*property=["']og:title["']/gi) === 1, 'must contain exactly one Open Graph title'],
+    [count(html, /<meta\b[^>]*property=["']og:description["']/gi) === 1, 'must contain exactly one Open Graph description'],
+    [count(html, /<meta\b[^>]*property=["']og:url["']/gi) === 1, 'must contain exactly one Open Graph URL'],
+    [count(html, /<meta\b[^>]*name=["']twitter:title["']/gi) === 1, 'must contain exactly one Twitter title'],
+    [count(html, /<meta\b[^>]*name=["']twitter:description["']/gi) === 1, 'must contain exactly one Twitter description'],
+    [count(html, /<meta\b[^>]*name=["']robots["']/gi) === 1, 'must contain exactly one robots directive'],
     [html.includes('data-prerendered'), 'must contain the prerender marker'],
     [html.includes('__REACT_QUERY_STATE__'), 'must contain dehydrated query state'],
     [!html.includes('data-static-shell'), 'must not contain the obsolete fallback shell'],
+    [!/lorem ipsum|coming soon|placeholder content/i.test(html), 'must not contain placeholder content'],
   ];
 
   const schemaMatches = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
@@ -42,6 +72,10 @@ for (const route of generatedRoutes) {
     }
   }
   checks.push([schemaTypes.filter((type) => type === 'Organization').length === 1, 'must contain exactly one Organization schema']);
+  checks.push([
+    route === '/' || schemaTypes.filter((type) => type === 'BreadcrumbList').length === 1,
+    'must contain exactly one BreadcrumbList schema',
+  ]);
 
   for (const [passed, message] of checks) {
     if (!passed) failures.push(`${route}: ${message}`);
@@ -51,6 +85,16 @@ for (const route of generatedRoutes) {
     const flatHtml = await readFile(path.join(DIST_DIR, `${route.slice(1)}.html`), 'utf8');
     if (flatHtml !== html) failures.push(`${route}: flat Render document does not match its nested route document`);
   }
+}
+
+for (const [title, routes] of titles) {
+  if (!title || routes.length > 1) failures.push(`duplicate or empty title "${title}" on ${routes.join(', ')}`);
+}
+for (const [description, routes] of descriptions) {
+  if (!description || routes.length > 1) failures.push(`duplicate or empty meta description on ${routes.join(', ')}`);
+}
+for (const [heading, routes] of primaryHeadings) {
+  if (!heading || routes.length > 1) failures.push(`duplicate or empty H1 "${heading}" on ${routes.join(', ')}`);
 }
 
 const servicesHtml = await readFile(routeFile('/services'), 'utf8');

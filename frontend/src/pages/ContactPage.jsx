@@ -83,8 +83,8 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact"
-        description="Contact MetlifeDM about digital marketing, web development, account support, or a potential project."
+        title="Contact Our Digital Marketing Team"
+        description="Contact MetlifeDM about SEO, paid media, web development, digital strategy, customer support, partnership opportunities, or a potential project."
         keywords="contact digital marketing agency, get a marketing quote, marketing agency contact, digital marketing consultation request"
       />
 

@@ -34,8 +34,8 @@ export default function PortfolioPage() {
   return (
     <>
       <Seo
-        title="Portfolio"
-        description="Selected work from MetlifeDM — websites, campaigns, and brand systems for US businesses."
+        title="Digital Marketing and Web Design Portfolio"
+        description="Explore selected MetlifeDM websites, campaigns, landing pages, and brand systems built to improve clarity, conversion paths, and customer acquisition."
         keywords="marketing portfolio, web design portfolio, digital marketing case studies, client work examples, website design examples"
       />
 

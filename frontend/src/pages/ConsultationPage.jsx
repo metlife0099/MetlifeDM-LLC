@@ -152,8 +152,8 @@ export default function ConsultationPage() {
   return (
     <>
       <Seo
-        title="Request a consultation"
-        description="Request a free 30-minute strategy call with MetlifeDM and share the times that work best for you."
+        title="Book a Digital Marketing Consultation"
+        description="Request a 30-minute consultation with MetlifeDM to discuss your business goals, current marketing constraints, preferred schedule, and useful next steps."
         keywords="free marketing consultation, book a growth strategy call, marketing audit consultation, free SEO consultation, digital marketing strategy call"
       />
 
@@ -182,7 +182,7 @@ export default function ConsultationPage() {
             ].map((s) => (
               <div key={s.icon} className="bg-ivory p-6">
                 <div className="num-plate text-slate text-xs mb-3">{s.icon}</div>
-                <h3 className="text-display-sm mb-2">{s.title}</h3>
+                <h2 className="text-display-sm mb-2">{s.title}</h2>
                 <p className="text-slate text-xs leading-relaxed">{s.body}</p>
               </div>
             ))}

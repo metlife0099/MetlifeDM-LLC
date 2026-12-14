@@ -50,7 +50,7 @@ export default function VerifyPage() {
   return (
     <>
       <Seo
-        title="Verify a Document"
+        title="Official Document Verification"
         description="Verify the authenticity of a MetlifeDM LLC certificate, letter, or official document using its document number or QR code."
         keywords="document verification, certificate verification, verify MetlifeDM certificate, authenticate document"
         noindex={Boolean(token)}

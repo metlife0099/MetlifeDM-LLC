@@ -45,8 +45,8 @@ export default function CareersPage() {
   return (
     <>
       <Seo
-        title="Careers"
-        description="Join MetlifeDM. We're hiring strategists, designers, engineers, and content operators who care about craft."
+        title="Digital Marketing Agency Careers"
+        description="Explore career opportunities with MetlifeDM for strategists, designers, engineers, marketers, and content professionals who care about useful work."
         keywords="marketing agency careers, digital marketing jobs, remote marketing jobs USA, SEO jobs, PPC jobs, marketing agency hiring"
       />
 
@@ -75,7 +75,7 @@ export default function CareersPage() {
             {VALUES.map((v) => (
               <div key={v.n}>
                 <div className="num-plate text-slate text-xs mb-4">{v.n}</div>
-                <h3 className="text-display-sm mb-3">{v.title}</h3>
+                <h2 className="text-display-sm mb-3">{v.title}</h2>
                 <p className="text-slate leading-relaxed">{v.body}</p>
               </div>
             ))}

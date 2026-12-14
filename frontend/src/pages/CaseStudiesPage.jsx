@@ -46,8 +46,8 @@ export default function CaseStudiesPage() {
   return (
     <>
       <Seo
-        title="Case Studies"
-        description="Detailed case studies showing measurable ROI from MetlifeDM's SEO, PPC, and content campaigns for US businesses."
+        title="Digital Marketing Case Studies and Results"
+        description="Explore MetlifeDM case studies covering SEO, paid media, websites, content, and digital strategy for US businesses with specific growth challenges."
         keywords="marketing case studies, SEO case studies, PPC case studies, digital marketing results, client success stories, marketing ROI examples"
       />
 

@@ -246,7 +246,7 @@ export default function PartnersPage() {
     <>
       <Seo
         title="White-Label Digital Delivery Partner for Agencies"
-        description="MetlifeDM is the white-label delivery partner for marketing, web, SEO, and branding agencies — websites, SEO, and maintenance delivered under your brand, reviewed by our SYSTOLAB QA engine, backed by NDA."
+        description="White-label websites, SEO, maintenance, and digital delivery for agencies that need dependable fulfillment under their own brand and client relationships."
         keywords="white label web development, white label SEO agency, white label digital marketing partner, agency fulfillment partner, outsourced web development for agencies"
         jsonLd={{
           '@context': 'https://schema.org',

@@ -179,7 +179,7 @@ export default function GrowthSolutionsPage() {
   return (
     <>
       <Seo
-        title="Growth Solutions"
+        title="Business Growth Marketing Solutions"
         description="Diagnosis-led digital growth strategy connecting SEO, paid media, content, websites, and customer journeys around measurable business goals."
         keywords="growth marketing agency, digital growth strategy, integrated marketing strategy, customer acquisition strategy, conversion optimization, business growth agency"
         jsonLd={
@@ -214,9 +214,9 @@ export default function GrowthSolutionsPage() {
         <Container className="relative z-10">
           <Eyebrow number="00" light>Growth Solutions</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            We don&apos;t sell marketing services.
+            Growth strategy built around
             <br />
-            We solve <span className="text-italic-fraunces text-ultra-soft">growth bottlenecks.</span>
+            your real <span className="text-italic-fraunces text-ultra-soft">business bottleneck.</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
             Every engagement starts with a diagnosis, not a guess — so the path we recommend is built around your
