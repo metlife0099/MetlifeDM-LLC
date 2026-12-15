@@ -30,7 +30,7 @@ export const GrowthStory = () => (
 
     <Container className="relative z-10">
       <div className="max-w-3xl">
-        <Eyebrow number="01" light>Our energy</Eyebrow>
+        <Eyebrow number="01" light>How we think</Eyebrow>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -38,11 +38,11 @@ export const GrowthStory = () => (
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-display-hero mt-6 text-ivory"
         >
-          Electrifying <span className="text-italic-fraunces text-ultra-soft">digital growth.</span>
+          Marketing built around <span className="text-italic-fraunces text-ultra-soft">real business problems.</span>
         </motion.h2>
         <p className="text-ivory/70 text-lg mt-6 leading-relaxed max-w-xl">
-          Welcome to MetlifeDM LLC — where high energy meets high conversion, and your business growth isn&apos;t
-          just a goal, it&apos;s our obsession.
+          MetlifeDM helps US businesses understand what is limiting digital growth and decide what to fix first.
+          That may be search visibility, paid acquisition, the website experience or the way leads are handled.
         </p>
       </div>
 
@@ -60,12 +60,12 @@ export const GrowthStory = () => (
           </div>
           <div className="text-mono text-xs uppercase tracking-widest text-ivory/40 mb-4">The problem</div>
           <p className="text-ivory/85 text-lg leading-relaxed">
-            Tired of watching your digital presence flatline while competitors steal the spotlight?
+            Marketing activity can look busy without producing useful business information.
           </p>
           <p className="text-ivory/60 mt-5 leading-relaxed">
-            Frustrated by marketing efforts that drain your budget but deliver zero buzz, zero leads, and zero
-            results? We get it. The pain is real — wasted time, shrinking ROI, and that sinking feeling of being
-            left behind in a fast-moving digital world.
+            A business may be publishing content, paying for clicks and redesigning pages without knowing where
+            prospects lose confidence or why enquiries fail to convert. More activity will not solve a problem
+            that has not been diagnosed.
           </p>
         </motion.div>
 
@@ -93,16 +93,15 @@ export const GrowthStory = () => (
           </div>
           <div className="text-mono text-xs uppercase tracking-widest text-ivory/70 mb-4">The turn</div>
           <p className="text-ivory text-lg leading-relaxed font-medium">
-            But here&apos;s the kicker: it doesn&apos;t have to be that way. We&apos;re not your typical agency —
-            we&apos;re MetlifeDM.
+            We begin with the commercial goal, the customer journey and the evidence already available.
           </p>
           <p className="text-ivory/85 mt-5 leading-relaxed">
-            We&apos;re a team of relentless innovators, data-driven strategists, and creative powerhouses who live
-            for one thing: solving your toughest growth challenges with solutions that hit hard and deliver fast.
+            Our team reviews the offer, audience, search demand, campaigns, website, measurement and follow-up
+            process before recommending a scope of work.
           </p>
           <p className="text-ivory/85 mt-5 leading-relaxed">
-            What keeps us up at night? The thrill of crafting campaigns that don&apos;t just get clicks — they
-            spark conversations, ignite curiosity, and drive real, measurable results.
+            Clients can expect a clear explanation of what we found, which improvements matter most and how the
+            work will be measured. We avoid promising outcomes that depend on factors outside our control.
           </p>
         </motion.div>
       </div>
@@ -112,10 +111,10 @@ export const GrowthStory = () => (
 
 /* ================== 2. CAPABILITY STRIP (hover-reveal) ================== */
 const CAPABILITIES = [
-  { icon: Zap, title: 'High-Octane Strategies', desc: 'Cutting-edge tactics that deliver immediate impact.' },
-  { icon: BarChart3, title: 'Data-Driven Results', desc: 'Metrics-focused campaigns that prove ROI.' },
-  { icon: Sparkles, title: 'Creative Powerhouse', desc: 'Bold ideas that break through the noise.' },
-  { icon: Rocket, title: 'Rapid Execution', desc: 'From concept to conversion at lightning speed.' },
+  { icon: Zap, title: 'Focused strategy', desc: 'Priorities tied to a defined business problem, audience and customer journey.' },
+  { icon: BarChart3, title: 'Useful measurement', desc: 'Reporting that connects marketing activity to enquiries, sales feedback and business decisions.' },
+  { icon: Sparkles, title: 'Clear creative work', desc: 'Content and design that make the offer easier to understand and trust.' },
+  { icon: Rocket, title: 'Structured delivery', desc: 'Documented scopes, review points and practical next steps throughout the engagement.' },
 ];
 
 export const CapabilityStrip = () => (
@@ -124,7 +123,7 @@ export const CapabilityStrip = () => (
       <div className="max-w-2xl mb-14">
         <Eyebrow number="02">What drives us</Eyebrow>
         <h2 className="text-display-lg mt-4">
-          Four gears. <span className="text-italic-fraunces text-ultra">One machine.</span>
+          The standards behind <span className="text-italic-fraunces text-ultra">every engagement.</span>
         </h2>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -167,40 +166,41 @@ export const AboutIntroBand = () => (
         <div className="p-10 md:p-14 flex flex-col justify-center">
           <Eyebrow number="03">About us</Eyebrow>
           <p className="text-slate mt-3 max-w-md leading-relaxed">
-            Ignite your digital presence with our high-voltage marketing solutions.
+            Senior digital strategy and implementation for businesses that want clearer priorities.
           </p>
           <div className="mt-6 inline-flex w-fit items-center gap-2 bg-ultra-tint text-ultra text-mono text-xs uppercase tracking-widest px-4 py-2">
-            Ready to dominate the digital world 🌎
+            Built for practical, sustainable growth
           </div>
           <h2 className="text-display-lg mt-6">
             Welcome to <span className="text-italic-fraunces text-ultra">MetlifeDM LLC.</span>
           </h2>
           <p className="text-slate mt-6 leading-relaxed">
-            We&apos;re MetlifeDM LLC, the digital marketing crew that&apos;s all about real results. We&apos;re the
-            strategists who turn clicks into customers, the creatives who make your brand buzz, and the data
-            experts who optimize until your ROI is screaming &ldquo;BOOM!&rdquo;
+            MetlifeDM LLC is a US-based digital marketing agency working across SEO, paid media, social strategy,
+            websites, analytics and customer operations. We bring these disciplines together when the customer
+            journey crosses more than one channel.
           </p>
           <p className="text-slate mt-4 leading-relaxed">
-            We&apos;ve helped businesses just like yours — from hungry startups to established brands — go from
-            invisible to unstoppable. And we&apos;ve got the receipts to prove it.
+            Our work starts with context. A local service business needs a different acquisition system than an
+            ecommerce brand or a professional firm with a long sales cycle. We shape the scope around the market,
+            internal capacity and evidence available.
           </p>
           <p className="text-slate mt-4 leading-relaxed">
-            Forget empty promises; we deliver rocket-fueled results. More traffic, bigger buzz, and conversions
-            that hit hard — that&apos;s our specialty.
+            Clients receive a defined scope, clear review points and reporting that explains what changed. Where
+            outcomes depend on competition, budget or sales follow-up, we say so plainly.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Button href="mailto:metlifedm4u@gmail.com" size="lg">
               <Mail size={16} strokeWidth={1.5} /> Email us
             </Button>
             <Button to="/consultation" variant="ghost" size="lg">
-              Get free quote <ArrowUpRight size={14} strokeWidth={1.5} />
+              Discuss your goals <ArrowUpRight size={14} strokeWidth={1.5} />
             </Button>
           </div>
         </div>
         <div className="relative min-h-80 lg:min-h-full img-zoom">
           <img
             src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80&auto=format&fit=crop"
-            alt="MetlifeDM team celebrating a campaign win"
+            alt="Marketing team reviewing a digital strategy together"
             className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
           />
@@ -214,23 +214,23 @@ export const AboutIntroBand = () => (
 const WHY_CHOOSE = [
   {
     emoji: '🛠️',
-    title: 'Where Creativity Meets Impact — And We Own It!',
-    desc: "We don't just love what we do — we live for it. At MetlifeDM LLC, bold ideas meet expert execution to create work that connects, converts, and dominates.",
+    title: 'Strategy before production',
+    desc: 'We clarify the problem, audience and desired action before creating campaigns, content or website features.',
   },
   {
     emoji: '👨‍💻',
-    title: 'Obsessed With Excellence — Down to the Last Pixel',
-    desc: 'Quality is our baseline. Every design is crafted with strategy, precision, and serious attention to detail — built to turn heads and drive results.',
+    title: 'Senior attention to the details',
+    desc: 'Structure, messaging, measurement and technical quality are reviewed as parts of one customer experience.',
   },
   {
     emoji: '❤️',
-    title: 'Fueled by Curiosity. Driven by Innovation.',
-    desc: "We never settle. At MetlifeDM LLC, we're constantly learning, evolving, and creating bold brand stories that stay ahead of the curve — and your competition.",
+    title: 'Direct and useful communication',
+    desc: 'Clients should understand what is being done, why it matters, what we need from them and what happens next.',
   },
   {
     emoji: '⚡',
-    title: 'People-Powered. Future-Focused.',
-    desc: 'Our team is our superpower. We empower talent to innovate, lead, and deliver digital experiences that shape the future and fuel brand growth.',
+    title: 'A scope that fits the business',
+    desc: 'We consider the market, team, budget and sales process instead of forcing every client into the same package.',
   },
 ];
 
@@ -240,7 +240,7 @@ export const WhyChooseUs = () => (
       <div className="max-w-2xl mb-14">
         <Eyebrow number="04">Why choose us</Eyebrow>
         <h2 className="text-display-lg mt-4">
-          We don&apos;t just build the future — <span className="text-italic-fraunces text-ultra">we engineer it.</span>
+          What clients can expect <span className="text-italic-fraunces text-ultra">from our team.</span>
         </h2>
       </div>
       <div className="grid gap-6 sm:grid-cols-2">

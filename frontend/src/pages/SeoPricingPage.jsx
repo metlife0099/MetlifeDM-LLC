@@ -259,7 +259,7 @@ export default function SeoPricingPage() {
     <>
       <Seo
         title="SEO & Search Growth Services"
-        description="Build stronger organic visibility, qualified traffic, local search presence, and conversion paths with MetlifeDM's diagnosis-led SEO system."
+        description="Build stronger organic visibility, qualified traffic, local search presence and conversion paths with MetlifeDM's diagnosis-led SEO system."
         keywords="SEO services, search growth agency, technical SEO, local SEO, content strategy, organic traffic growth, SEO audit, Miami SEO agency"
         jsonLd={
           PUBLIC_PRICING_VISIBLE && plans.length > 0
@@ -377,7 +377,7 @@ export default function SeoPricingPage() {
             </div>
           )}
           <p className="text-slate text-xs text-center mt-8 max-w-lg mx-auto leading-relaxed">
-            Search Enterprise is custom strategy, custom infrastructure, and custom investment — final pricing
+            Search Enterprise is custom strategy, custom infrastructure and custom investment — final pricing
             depends on website size, market complexity, geographic coverage, competition and execution requirements.
           </p>
         </Container>

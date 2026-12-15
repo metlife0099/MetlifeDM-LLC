@@ -14,10 +14,10 @@ export const FALLBACK_SERVICES = [
     slug: 'search-engine-optimization-seo',
     category: 'seo',
     icon: '⌕',
-    shortDescription: 'Technical SEO, search-led content, local visibility, and conversion paths designed to attract qualified organic demand.',
+    shortDescription: 'Technical SEO, search-led content, local visibility and conversion paths designed to attract qualified organic demand.',
     seo: {
       metaTitle: 'SEO and Search Growth Services',
-      metaDescription: 'Technical SEO, search-led content, local visibility, and conversion improvements designed to help US businesses attract qualified organic demand.',
+      metaDescription: 'Technical SEO, search-led content, local visibility and conversion improvements designed to help US businesses attract qualified organic demand.',
     },
   },
   {
@@ -26,10 +26,10 @@ export const FALLBACK_SERVICES = [
     slug: 'pay-per-click-ppc-advertising',
     category: 'paid_media',
     icon: '↗',
-    shortDescription: 'Accountable paid-search campaigns, focused landing pages, and measurement systems built around lead quality.',
+    shortDescription: 'Accountable paid-search campaigns, focused landing pages and measurement systems built around lead quality.',
     seo: {
       metaTitle: 'Google Ads and Paid Search Management',
-      metaDescription: 'Google Ads strategy, accountable paid-search campaigns, focused landing pages, and measurement systems designed around lead quality and business goals.',
+      metaDescription: 'Google Ads strategy, accountable paid-search campaigns, focused landing pages and measurement systems designed around lead quality and business goals.',
     },
   },
   {
@@ -38,10 +38,10 @@ export const FALLBACK_SERVICES = [
     slug: 'social-media-marketing-advertising',
     category: 'social_media',
     icon: '◎',
-    shortDescription: 'Content and campaign systems that turn audience attention into trust, enquiries, and measurable customer journeys.',
+    shortDescription: 'Content and campaign systems that turn audience attention into trust, enquiries and measurable customer journeys.',
     seo: {
       metaTitle: 'Social Media Growth and Campaign Services',
-      metaDescription: 'Social media content and campaign systems designed to build useful audience attention, strengthen trust, and support measurable customer journeys.',
+      metaDescription: 'Social media content and campaign systems designed to build useful audience attention, strengthen trust and support measurable customer journeys.',
     },
   },
   {
@@ -50,10 +50,10 @@ export const FALLBACK_SERVICES = [
     slug: 'professional-website-development-services',
     category: 'web_development',
     icon: '◇',
-    shortDescription: 'Fast, responsive websites and landing pages structured around clear offers, useful content, and simple conversion paths.',
+    shortDescription: 'Fast, responsive websites and landing pages structured around clear offers, useful content and simple conversion paths.',
     seo: {
       metaTitle: 'Professional Website Development Services',
-      metaDescription: 'Responsive websites and landing pages structured around clear offers, useful content, accessible experiences, performance, and practical conversion paths.',
+      metaDescription: 'Responsive websites and landing pages structured around clear offers, useful content, accessible experiences, performance and practical conversion paths.',
     },
   },
   {
@@ -62,10 +62,10 @@ export const FALLBACK_SERVICES = [
     slug: 'analytics-conversion-optimization',
     category: 'analytics',
     icon: '⌁',
-    shortDescription: 'Consent-aware tracking and reporting that connect marketing activity with enquiries, sales, and business outcomes.',
+    shortDescription: 'Consent-aware tracking and reporting that connect marketing activity with enquiries, sales and business outcomes.',
     seo: {
       metaTitle: 'Marketing Analytics and Conversion Services',
-      metaDescription: 'Consent-aware analytics, conversion tracking, and reporting that connect marketing activity with enquiries, sales, customer journeys, and business outcomes.',
+      metaDescription: 'Consent-aware analytics, conversion tracking and reporting that connect marketing activity with enquiries, sales, customer journeys and business outcomes.',
     },
   },
 ];
@@ -73,19 +73,19 @@ export const FALLBACK_SERVICES = [
 export const FALLBACK_INDUSTRIES = [
   {
     _id: 'static-construction', name: 'Construction', slug: 'construction', icon: '◫',
-    shortDescription: 'Digital marketing systems designed to help construction companies improve local visibility, explain their capabilities, and generate qualified project enquiries.',
+    shortDescription: 'Digital marketing systems designed to help construction companies improve local visibility, explain their capabilities and generate qualified project enquiries.',
     seo: {
       metaTitle: 'Construction Digital Marketing Services',
-      metaDescription: 'Digital marketing for construction companies, combining local SEO, clear service content, conversion-focused websites, and qualified project enquiry paths.',
+      metaDescription: 'Digital marketing for construction companies, combining local SEO, clear service content, conversion-focused websites and qualified project enquiry paths.',
       keywords: ['construction marketing', 'construction company SEO', 'contractor digital marketing'],
     },
   },
   {
     _id: 'static-real-estate', name: 'Real Estate', slug: 'real-estate', icon: '⌂',
-    shortDescription: 'Search, content, paid media, and conversion journeys designed to help real estate businesses attract and qualify relevant property enquiries.',
+    shortDescription: 'Search, content, paid media and conversion journeys designed to help real estate businesses attract and qualify relevant property enquiries.',
     seo: {
       metaTitle: 'Real Estate Digital Marketing Services',
-      metaDescription: 'Digital marketing for real estate businesses using search visibility, useful property content, paid campaigns, and focused lead-conversion journeys.',
+      metaDescription: 'Digital marketing for real estate businesses using search visibility, useful property content, paid campaigns and focused lead-conversion journeys.',
       keywords: ['real estate marketing', 'real estate SEO', 'property lead generation'],
     },
   },
@@ -94,43 +94,43 @@ export const FALLBACK_INDUSTRIES = [
     shortDescription: 'Clear, accessible digital journeys that help healthcare organizations improve local visibility and guide prospective patients toward enquiries.',
     seo: {
       metaTitle: 'Healthcare Digital Marketing Services',
-      metaDescription: 'Digital marketing for healthcare organizations focused on accessible content, local search visibility, clear patient journeys, and appointment enquiries.',
+      metaDescription: 'Digital marketing for healthcare organizations focused on accessible content, local search visibility, clear patient journeys and appointment enquiries.',
       keywords: ['healthcare marketing', 'healthcare SEO', 'patient acquisition marketing'],
     },
   },
   {
     _id: 'static-legal', name: 'Legal Services', slug: 'legal-services', icon: '§',
-    shortDescription: 'Trust-focused search, content, and website journeys designed to help law firms explain their services and generate consultation enquiries.',
+    shortDescription: 'Trust-focused search, content and website journeys designed to help law firms explain their services and generate consultation enquiries.',
     seo: {
       metaTitle: 'Digital Marketing Services for Law Firms',
-      metaDescription: 'Digital marketing for law firms using trust-focused content, local search visibility, clear practice-area pages, and consultation enquiry paths.',
+      metaDescription: 'Digital marketing for law firms using trust-focused content, local search visibility, clear practice-area pages and consultation enquiry paths.',
       keywords: ['law firm marketing', 'legal SEO services', 'law firm lead generation'],
     },
   },
   {
     _id: 'static-education', name: 'Education', slug: 'education', icon: '△',
-    shortDescription: 'Campaign, content, and website systems designed to explain programs clearly, support prospective learners, and generate enrollment enquiries.',
+    shortDescription: 'Campaign, content and website systems designed to explain programs clearly, support prospective learners and generate enrollment enquiries.',
     seo: {
       metaTitle: 'Education Digital Marketing Services',
-      metaDescription: 'Digital marketing for education providers using clear program content, search visibility, focused campaigns, and practical enrollment enquiry journeys.',
+      metaDescription: 'Digital marketing for education providers using clear program content, search visibility, focused campaigns and practical enrollment enquiry journeys.',
       keywords: ['education marketing', 'education SEO', 'student enrollment marketing'],
     },
   },
   {
     _id: 'static-hospitality', name: 'Hospitality & Tourism', slug: 'hospitality-tourism', icon: '✦',
-    shortDescription: 'Search, content, and conversion experiences designed to help hospitality and tourism businesses improve discovery and support direct bookings.',
+    shortDescription: 'Search, content and conversion experiences designed to help hospitality and tourism businesses improve discovery and support direct bookings.',
     seo: {
       metaTitle: 'Hospitality and Tourism Digital Marketing',
-      metaDescription: 'Digital marketing for hospitality and tourism businesses using search visibility, useful destination content, focused campaigns, and direct-booking journeys.',
+      metaDescription: 'Digital marketing for hospitality and tourism businesses using search visibility, useful destination content, focused campaigns and direct-booking journeys.',
       keywords: ['hospitality marketing', 'tourism digital marketing', 'hotel SEO services'],
     },
   },
   {
     _id: 'static-ecommerce', name: 'Ecommerce', slug: 'ecommerce', icon: '□',
-    shortDescription: 'Acquisition, product discovery, and conversion systems designed to help ecommerce stores attract relevant shoppers and improve customer journeys.',
+    shortDescription: 'Acquisition, product discovery and conversion systems designed to help ecommerce stores attract relevant shoppers and improve customer journeys.',
     seo: {
       metaTitle: 'Ecommerce Digital Marketing Services',
-      metaDescription: 'Digital marketing for ecommerce stores using search visibility, paid acquisition, product content, analytics, and conversion-focused customer journeys.',
+      metaDescription: 'Digital marketing for ecommerce stores using search visibility, paid acquisition, product content, analytics and conversion-focused customer journeys.',
       keywords: ['ecommerce marketing', 'ecommerce SEO', 'online store conversion optimization'],
     },
   },

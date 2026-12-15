@@ -212,4 +212,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-process.stdout.write(`Verified genuine prerendered content, metadata, links, and schemas for ${generatedRoutes.length} public routes, plus sitemap entries for ${priorityRoutes.length} priority routes.\n`);
+process.stdout.write(`Verified genuine prerendered content, metadata, links and schemas for ${generatedRoutes.length} public routes, plus sitemap entries for ${priorityRoutes.length} priority routes.\n`);

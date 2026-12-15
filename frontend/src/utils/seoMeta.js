@@ -43,24 +43,24 @@ const detailQualifier = (pathname) => {
 const descriptionContext = (pathname, pageTitle) => {
   const subject = collapseWhitespace(pageTitle) || 'this solution';
   if (pathname.startsWith('/services/')) {
-    return `Learn how ${subject} supports qualified leads, measurable performance, and sustainable business growth.`;
+    return `Learn how ${subject} supports qualified leads, measurable performance and sustainable business growth.`;
   }
   if (pathname.startsWith('/industries/')) {
-    return 'Explore practical strategy, campaigns, and digital experiences designed for organizations in this industry.';
+    return 'Explore practical strategy, campaigns and digital experiences designed for organizations in this industry.';
   }
   if (pathname.startsWith('/portfolio/')) {
-    return 'See how MetlifeDM approached the strategy, digital experience, execution, and business goals for this client project.';
+    return 'See how MetlifeDM approached the strategy, digital experience, execution and business goals for this client project.';
   }
   if (pathname.startsWith('/case-studies/')) {
-    return 'Review the challenge, strategy, implementation, and measurable outcomes delivered through this MetlifeDM client engagement.';
+    return 'Review the challenge, strategy, implementation and measurable outcomes delivered through this MetlifeDM client engagement.';
   }
   if (pathname.startsWith('/blog/')) {
-    return 'Read practical guidance from MetlifeDM for improving digital visibility, customer journeys, and sustainable business growth.';
+    return 'Read practical guidance from MetlifeDM for improving digital visibility, customer journeys and sustainable business growth.';
   }
   if (pathname.startsWith('/careers/')) {
-    return 'Explore the role, responsibilities, requirements, benefits, and application process for joining the MetlifeDM team.';
+    return 'Explore the role, responsibilities, requirements, benefits and application process for joining the MetlifeDM team.';
   }
-  return 'Explore the strategy, implementation, and measurable outcomes MetlifeDM delivers for growing businesses.';
+  return 'Explore the strategy, implementation and measurable outcomes MetlifeDM delivers for growing businesses.';
 };
 
 export const buildSeoTitle = ({ title, absoluteTitle, siteName, pathname = '/' }) => {

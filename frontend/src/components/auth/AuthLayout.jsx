@@ -41,7 +41,7 @@ export default function AuthLayout() {
             <br />not a lottery.
           </h2>
           <p className="mt-8 text-ivory/60 max-w-md leading-relaxed">
-            Log in to your dashboard to review orders, invoices, and open tickets — or create an account to book your first strategy call.
+            Log in to your dashboard to review orders, invoices and open tickets — or create an account to book your first strategy call.
           </p>
         </motion.div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-mono text-xs uppercase tracking-widest">

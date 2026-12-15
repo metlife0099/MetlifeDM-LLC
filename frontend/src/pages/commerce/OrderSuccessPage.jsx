@@ -34,7 +34,7 @@ const statusContent = (status, pollingExpired = false) => {
       eyebrow: 'Payment processing',
       title: 'Your payment is still processing.',
       body: pollingExpired
-        ? 'This payment is taking longer than usual. The order page will show the authoritative status, and you can safely return later.'
+        ? 'This payment is taking longer than usual. The order page will show the authoritative status and you can safely return later.'
         : 'Some payment methods need extra time. This page will update automatically for a short period.',
       Icon: Clock3,
     };

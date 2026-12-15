@@ -44,7 +44,7 @@ const HERO_CHAIN = [
 /* ---- MetlifeDM Social Growth System ---- */
 const SOCIAL_GROWTH_SYSTEM = [
   { num: '01', icon: Crosshair, title: 'Position', desc: 'Who are you? Who should care? Why should they choose you?' },
-  { num: '02', icon: Megaphone, title: 'Attract', desc: 'Create content designed to reach the right audience — reels, short-form video, educational content, thought leadership, and creative campaigns.' },
+  { num: '02', icon: Megaphone, title: 'Attract', desc: 'Create content designed to reach the right audience — reels, short-form video, educational content, thought leadership and creative campaigns.' },
   { num: '03', icon: MessageCircle, title: 'Connect', desc: 'Turn attention into relationships — community, comments, DMs, stories, engagement, conversation.' },
   { num: '04', icon: ShieldCheck, title: 'Build Trust', desc: 'Show people why they should believe you — proof, reviews, testimonials, behind-the-scenes, expertise, customer stories.' },
   { num: '05', icon: MousePointerClick, title: 'Convert', desc: 'Give attention somewhere to go — WhatsApp, website, landing pages, lead forms, bookings, enquiries.' },
@@ -289,7 +289,7 @@ export default function SocialGrowthPage() {
     <>
       <Seo
         title="Social Media Growth Services"
-        description="Build an audience that moves with social strategy, content systems, campaign integration, customer journeys, and measurement from MetlifeDM."
+        description="Build an audience that moves with social strategy, content systems, campaign integration, customer journeys and measurement from MetlifeDM."
         keywords="social media marketing agency, social media strategy, content marketing, audience growth, Instagram marketing agency, social media lead generation, Miami social media agency"
         jsonLd={
           PUBLIC_PRICING_VISIBLE && plans.length > 0
@@ -329,7 +329,7 @@ export default function SocialGrowthPage() {
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
             Your social media shouldn&apos;t exist to fill a content calendar. It should help people discover,
-            understand, trust, engage, enquire, buy, and return. We build social systems around the business — not
+            understand, trust, engage, enquire, buy and return. We build social systems around the business — not
             just around Instagram.
           </p>
 

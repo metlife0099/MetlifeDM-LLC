@@ -68,7 +68,7 @@ export default function BlogPage() {
     <>
       <Seo
         title="Digital Marketing Insights and Growth Guides"
-        description="Read practical guides on SEO, paid media, content, websites, customer journeys, analytics, and digital growth strategy from the MetlifeDM team."
+        description="Read practical guides on SEO, paid media, content, websites, customer journeys, analytics and digital growth strategy from the MetlifeDM team."
         keywords="digital marketing blog, SEO tips, marketing strategy blog, growth marketing insights, PPC blog, marketing analytics blog"
       />
 
@@ -84,7 +84,7 @@ export default function BlogPage() {
             <span className="text-italic-fraunces text-ultra-soft">stealing.</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            SEO teardowns, PPC frameworks, brand strategy, and honest post-mortems — written by senior strategists, not intern content mills.
+            SEO teardowns, PPC frameworks, brand strategy and honest post-mortems — written by senior strategists, not intern content mills.
           </p>
 
           {/* Search */}

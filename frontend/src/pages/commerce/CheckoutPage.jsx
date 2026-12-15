@@ -213,7 +213,7 @@ export default function CheckoutPage() {
       return;
     }
     if (!isContactValid) {
-      setError('Please fill in your full name, email, phone, and complete address to continue.');
+      setError('Please fill in your full name, email, phone and complete address to continue.');
       return;
     }
     if (!acceptedTerms) {
@@ -383,7 +383,7 @@ export default function CheckoutPage() {
                           I agree to the{' '}
                           <Link to="/terms" className="link-underline text-ink">Terms</Link>,{' '}
                           <Link to="/privacy" className="link-underline text-ink">Privacy Policy</Link>,{' '}
-                          <Link to="/terms#subscriptions-retainers" className="link-underline text-ink">cancellation policy</Link>, and{' '}
+                          <Link to="/terms#subscriptions-retainers" className="link-underline text-ink">cancellation policy</Link> and{' '}
                           <Link to="/terms#refund-policy" className="link-underline text-ink">refund policy</Link>.
                         </>
                       }

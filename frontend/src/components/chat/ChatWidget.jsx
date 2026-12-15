@@ -24,7 +24,7 @@ const guestId = () => {
 // Both the REST response and the live socket deliver the same messages
 // (send → REST returns {message, botReply}; the server also emits
 // 'message:new' for each over the socket). Merge through one place so a
-// message can never be appended twice no matter which arrives first, and so
+// message can never be appended twice no matter which arrives first and so
 // the optimistic local echo gets replaced exactly once by the real one.
 const mergeMessages = (prev, incoming) => {
   const list = (Array.isArray(incoming) ? incoming : [incoming]).filter(Boolean);
@@ -120,7 +120,7 @@ export default function ChatWidget() {
     })();
   }, [open, chatId, started, user, enabled]);
 
-  /* Live updates: join this chat's room so admin replies, AI handoffs, and
+  /* Live updates: join this chat's room so admin replies, AI handoffs and
      status changes made from the admin panel show up without a reload. */
   useEffect(() => {
     if (!chatId || !open || !enabled) return;

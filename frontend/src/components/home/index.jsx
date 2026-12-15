@@ -65,15 +65,14 @@ export const SolutionsNotServices = () => {
     <Section tone="ink" spacing="lg" divider={false}>
       <Container>
         <div className="max-w-2xl">
-          <Eyebrow number="01" light>Not services. Outcomes.</Eyebrow>
+          <Eyebrow number="01" light>Start with the business goal</Eyebrow>
           <h2 className="text-display-lg mt-4 text-ivory">
-            We don&apos;t sell websites.<br />
-            We sell <span className="text-italic-fraunces text-ultra-soft">outcomes.</span>
+            Services are tools.<br />
+            The goal is <span className="text-italic-fraunces text-ultra-soft">business progress.</span>
           </h2>
           <p className="text-ivory/70 text-lg mt-6 leading-relaxed">
-            Businesses don&apos;t hire an agency for SEO or a website — they hire us to fix a specific problem:
-            not enough enquiries, not enough bookings, not enough qualified leads. Our outreach and strategy start
-            with your industry, not a generic service menu.
+            SEO, advertising and web development only matter when they solve a specific problem. We start with
+            the market, customer journey and commercial goal so the recommended work has a clear reason to exist.
           </p>
         </div>
         <div className="mt-14 grid gap-px bg-ivory/10 border border-ivory/10 sm:grid-cols-2 lg:grid-cols-4">
@@ -138,14 +137,15 @@ export const BrandStory = () => (
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="text-display-lg mt-4 max-w-xl"
           >
-            Grow your business with{' '}
-            <span className="text-italic-fraunces text-ultra">data-driven</span> digital marketing.
+            Digital marketing decisions<br />
+            grounded in <span className="text-italic-fraunces text-ultra">business context.</span>
           </motion.h2>
           <p className="text-slate text-lg mt-6 max-w-xl leading-relaxed">
-            Your digital roadmap to success starts with MetlifeDM — America&apos;s best digital marketing agency.
+            MetlifeDM is a US-based agency that helps businesses connect search, paid media, content, websites and
+            lead measurement around a clear growth problem.
           </p>
 
-          <motion.blockquote
+          <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -153,21 +153,20 @@ export const BrandStory = () => (
             className="mt-8 border-l-2 border-ultra pl-6 max-w-lg"
           >
             <p className="text-xl md:text-2xl text-italic-fraunces leading-snug">
-              &ldquo;I&apos;ve tried everything,&rdquo; complained one small business owner, exasperated by having
-              spent time and money on web marketing campaigns that failed to deliver. &ldquo;My site is not seen.
-              My ads won&apos;t convert. I just want to grow.&rdquo;
+              A common pattern: the business is investing in marketing but cannot tell which part of the customer
+              journey is preventing qualified prospects from taking the next step.
             </p>
-          </motion.blockquote>
+          </motion.div>
 
           <div className="mt-8 space-y-4 text-slate leading-relaxed max-w-lg">
             <p>
-              That call wasn&apos;t made to any agency — it was made to MetlifeDM, a rapidly emerging digital
-              marketing agency rewriting the rules of online growth.
+              Sometimes the problem is visibility. Sometimes the campaign attracts the wrong audience. In other
+              cases the offer, landing page or follow-up process creates friction after a promising click.
             </p>
             <p>
-              What began as a single call became the way we work with every client since — across real estate,
-              construction, healthcare, law, education, hospitality, and ecommerce. A lean, senior-only team built
-              on strategy, evidence, and data-driven execution.
+              Our job is to separate those problems, establish priorities and build the right combination of
+              services for the business. This approach supports clients across professional services, construction,
+              healthcare, real estate, hospitality, education and ecommerce.
             </p>
           </div>
 
@@ -277,12 +276,12 @@ export const PlatformShowcase = () => (
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-display-hero mt-6 text-ivory"
         >
-          Empowering American brands<br />
-          for <span className="text-italic-fraunces text-ultra-soft">next-level growth.</span>
+          Websites built for<br />
+          <span className="text-italic-fraunces text-ultra-soft">real business operations.</span>
         </motion.h2>
         <p className="text-ivory/75 text-lg mt-6 leading-relaxed max-w-xl">
-          We build powerful websites using WordPress, Shopify, and custom CMF solutions tailored to your business
-          needs.
+          We select WordPress, Shopify or custom development based on what the site must do, who will maintain it
+          and how it fits the wider customer journey.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <Button to="/consultation" size="lg" variant="inverse">
@@ -294,7 +293,7 @@ export const PlatformShowcase = () => (
             size="lg"
             className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink"
           >
-            Learn more
+            Explore website development
           </Button>
         </div>
       </div>
@@ -345,11 +344,11 @@ export const PlatformShowcase = () => (
 /* ================== 3. BUILDER FEATURES (bento) ================== */
 const BUILDER_FEATURES = [
   { icon: LayoutTemplate, title: 'Content management', desc: 'Choose an established CMS or a custom editing workflow that fits your team.' },
-  { icon: ShoppingCart, title: 'E-commerce Solutions', desc: 'Build powerful online stores with shopping carts, payment gateways, and inventory management.' },
-  { icon: Code2, title: 'Custom Development', desc: 'Tailored solutions designed specifically for your unique business requirements.' },
-  { icon: Smartphone, title: 'Mobile Responsive', desc: 'Fully responsive designs that look perfect on any device, from desktop to mobile.' },
-  { icon: ServerCog, title: 'Hosting & Maintenance', desc: 'Reliable hosting solutions with regular updates and maintenance included.' },
-  { icon: Search, title: 'SEO Optimized', desc: 'Websites built with SEO best practices to help you rank higher in search results.' },
+  { icon: ShoppingCart, title: 'Ecommerce functionality', desc: 'Product, cart, payment and inventory workflows configured around the way the store operates.' },
+  { icon: Code2, title: 'Custom development', desc: 'Purpose-built functionality when an established platform cannot meet a documented requirement.' },
+  { icon: Smartphone, title: 'Responsive layouts', desc: 'Interfaces planned and tested for mobile, tablet and desktop use.' },
+  { icon: ServerCog, title: 'Hosting and maintenance', desc: 'Deployment, updates and ongoing technical support defined clearly in the project scope.' },
+  { icon: Search, title: 'Search-ready foundations', desc: 'Crawlable structure, useful metadata, performance considerations and editable content foundations.' },
 ];
 
 const BUILDER_CHECKLIST = ['Structured discovery', 'Collaborative design reviews', 'Private staging preview'];
@@ -384,7 +383,7 @@ export const BuilderFeatures = () => (
             </div>
             <h3 className="text-display-sm">Collaborative website build</h3>
             <p className="text-ivory/70 text-sm mt-3 leading-relaxed max-w-sm">
-              We handle implementation while your team reviews structure, design, and content at clear checkpoints.
+              We handle implementation while your team reviews structure, design and content at clear checkpoints.
             </p>
             <ul className="mt-6 space-y-2.5">
               {BUILDER_CHECKLIST.map((t) => (
@@ -449,33 +448,33 @@ export const BuilderFeatures = () => (
 const WHY_US_REASONS = [
   {
     icon: Award,
-    title: 'Proven Track Record of Success',
-    desc: "We've helped businesses across industries achieve higher conversions, increased website traffic, and stronger brand visibility through cutting-edge digital marketing strategies.",
+    title: 'Work tied to a defined objective',
+    desc: 'Each engagement starts with a specific business problem, a documented scope and a clear way to review progress.',
   },
   {
     icon: Search,
-    title: 'Always on the Cutting Edge of SEO',
-    desc: "With 93% of search starting on search engines, it's rank or perish. Our experts employ on-page, off-page, and semantic SEO techniques to get you found for what your users are really searching for.",
+    title: 'SEO built around search intent',
+    desc: 'We connect technical foundations, useful content, internal links and conversion paths to the questions prospective customers actually ask.',
   },
   {
     icon: Globe,
-    title: 'Web Development That Converts',
-    desc: "Your website is not a page — it's your welcoming handshake on the internet. We build blazing-fast, responsive websites for conversions, SEO, and trust.",
+    title: 'Websites that support the sales process',
+    desc: 'A website should explain the offer, establish trust and help the right visitor take the next step on any device.',
   },
   {
     icon: Target,
-    title: 'Campaigns Built Around You',
-    desc: "Whether you require leads, sales, or visibility, we don't subscribe to cookie-cutter solutions. Every campaign is built around audience behavior, market research, and your business objectives.",
+    title: 'Campaigns shaped by the market',
+    desc: 'Audience behavior, search demand, competition, geography, budget and the sales process inform how a campaign is structured.',
   },
   {
     icon: SlidersHorizontal,
-    title: 'Customized Solutions for Your Business',
-    desc: "No one-size-fits-all strategies here. We tailor our services to fit your industry, audience, and goals — whether you're a small startup or an established brand.",
+    title: 'A scope matched to your capacity',
+    desc: 'Recommendations account for what your team can support instead of adding channels that cannot be maintained or followed up properly.',
   },
   {
     icon: LayoutGrid,
-    title: 'Full-Service Digital Marketing Under One Roof',
-    desc: 'From SEO and PPC to social media, content creation, and website development — we handle everything to ensure your business thrives online.',
+    title: 'Connected execution across channels',
+    desc: 'SEO, paid media, social content, websites and analytics can work under one strategy when the customer journey requires it.',
   },
 ];
 
@@ -530,12 +529,11 @@ export const WhyUsTimeline = () => {
             Why MetlifeDM
           </Eyebrow>
           <h2 className="text-display-lg mt-4">
-            Why MetlifeDM is the <span className="text-italic-fraunces text-ultra">best</span> digital marketing
-            agency in America.
+            A practical partner for <span className="text-italic-fraunces text-ultra">complex digital growth.</span>
           </h2>
           <p className="text-slate text-lg mt-6 leading-relaxed">
-            At MetlifeDM, we don&apos;t just market — we drive real, measurable growth. Our data-driven strategies
-            ensure your business stands out in the competitive US market.
+            US businesses need more than isolated tactics. We help connect the offer, acquisition channels,
+            website experience and measurement so teams can make better marketing decisions.
           </p>
         </div>
 

@@ -54,11 +54,11 @@ const PROBLEM_CHAIN = [
 
 /* ---- MetlifeDM Paid Growth System ---- */
 const PAID_GROWTH_SYSTEM = [
-  { num: '01', icon: Search, title: 'Discover', desc: 'Understand demand, search behaviour, customer intent, competitors, offers, and geographic opportunity.' },
-  { num: '02', icon: Compass, title: 'Strategize', desc: 'Build campaign architecture, keyword strategy, audience strategy, budget allocation, offer strategy, and conversion strategy.' },
-  { num: '03', icon: Hammer, title: 'Build', desc: 'Create search campaigns, Performance Max and display/remarketing where appropriate, conversion tracking, landing pages, ad creative, and audience signals.' },
+  { num: '01', icon: Search, title: 'Discover', desc: 'Understand demand, search behaviour, customer intent, competitors, offers and geographic opportunity.' },
+  { num: '02', icon: Compass, title: 'Strategize', desc: 'Build campaign architecture, keyword strategy, audience strategy, budget allocation, offer strategy and conversion strategy.' },
+  { num: '03', icon: Hammer, title: 'Build', desc: 'Create search campaigns, Performance Max and display/remarketing where appropriate, conversion tracking, landing pages, ad creative and audience signals.' },
   { num: '04', icon: Rocket, title: 'Launch', desc: 'Controlled budgets → Clean tracking → Clear objectives.' },
-  { num: '05', icon: BarChart3, title: 'Optimize', desc: 'Continuously examine search terms, CTR, CPC, conversion rate, cost per lead, lead quality, cost per acquisition, and revenue.' },
+  { num: '05', icon: BarChart3, title: 'Optimize', desc: 'Continuously examine search terms, CTR, CPC, conversion rate, cost per lead, lead quality, cost per acquisition and revenue.' },
   { num: '06', icon: TrendingUp, title: 'Scale', desc: "Don't simply increase the budget. Scale what proves it can work." },
 ];
 
@@ -142,7 +142,7 @@ const THE_DIFFERENCE = [
 
 /**
  * One Ads plan card — collapsed feature list (teaser + expand), plus the
- * "Best for", "Focus", and "Recommended ad spend" context specific to
+ * "Best for", "Focus" and "Recommended ad spend" context specific to
  * paid-growth plans (ad spend is always separate from the management fee).
  */
 function AdsPlanCard({ name, price, priceLabel, billingCycle, tagline, features, isPopular, ctaLabel, onAction }) {
@@ -302,7 +302,7 @@ export default function GoogleAdsPricingPage() {
     <>
       <Seo
         title="Google Ads & Paid Growth Services"
-        description="Build accountable Google Ads campaigns, landing-page journeys, conversion tracking, and lead-quality feedback with MetlifeDM's paid-growth system."
+        description="Build accountable Google Ads campaigns, landing-page journeys, conversion tracking and lead-quality feedback with MetlifeDM's paid-growth system."
         keywords="Google Ads agency, PPC management, paid search agency, conversion tracking, landing page optimization, paid media strategy, Miami Google Ads agency"
         jsonLd={
           PUBLIC_PRICING_VISIBLE && plans.length > 0
@@ -342,7 +342,7 @@ export default function GoogleAdsPricingPage() {
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
             Google can put your business in front of thousands of people. But traffic isn&apos;t the goal — the
-            goal is the right person clicking, taking action, and becoming a customer. We don&apos;t simply manage
+            goal is the right person clicking, taking action and becoming a customer. We don&apos;t simply manage
             campaigns. We look at the complete paid-growth journey.
           </p>
 

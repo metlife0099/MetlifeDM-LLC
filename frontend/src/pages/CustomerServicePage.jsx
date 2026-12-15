@@ -46,14 +46,14 @@ export default function CustomerServicePage() {
     <>
       <Seo
         title="Customer Service — Built Around Your Business"
-        description="MetlifeDM designs customer-service operations around WhatsApp, enquiries, follow-up, booking, reviews, retention, CRM, and your real customer journey."
+        description="MetlifeDM designs customer-service operations around WhatsApp, enquiries, follow-up, booking, reviews, retention, CRM and your real customer journey."
         keywords="customer service outsourcing, WhatsApp business management, customer support services, lead follow-up service, CRM management service, customer service agency, outsourced customer support USA"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'Customer Service',
           serviceType: 'Customer service operations',
-          description: 'A custom-built customer service operation covering WhatsApp management, enquiries, follow-up, booking, reviews, retention, and CRM.',
+          description: 'A custom-built customer service operation covering WhatsApp management, enquiries, follow-up, booking, reviews, retention and CRM.',
           provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}

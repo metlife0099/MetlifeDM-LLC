@@ -37,14 +37,14 @@ export default function ProjectsPage() {
     <>
       <Seo
         title="Projects — Build It Once. Build It Right."
-        description="Plan and launch websites, landing pages, brand systems, campaigns, SEO foundations, and custom digital projects through MetlifeDM's structured delivery process."
+        description="Plan and launch websites, landing pages, brand systems, campaigns, SEO foundations and custom digital projects through MetlifeDM's structured delivery process."
         keywords="website development projects, custom web design, landing page design, branding projects, marketing campaign development, custom digital projects, website redesign service"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'Projects',
           serviceType: 'Digital project development',
-          description: 'Custom-scoped digital projects — websites, redesigns, landing pages, SEO setup, branding, marketing strategy, campaigns, and custom technology.',
+          description: 'Custom-scoped digital projects — websites, redesigns, landing pages, SEO setup, branding, marketing strategy, campaigns and custom technology.',
           provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}

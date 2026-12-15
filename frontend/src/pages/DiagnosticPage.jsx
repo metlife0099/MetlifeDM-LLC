@@ -56,14 +56,14 @@ export default function DiagnosticPage() {
     <>
       <Seo
         title="The MetlifeDM Diagnostic"
-        description="Find the issue limiting growth. The MetlifeDM Diagnostic reviews visibility, positioning, website performance, conversion paths, customer journeys, and retention."
+        description="Find the issue limiting growth. The MetlifeDM Diagnostic reviews visibility, positioning, website performance, conversion paths, customer journeys and retention."
         keywords="digital marketing audit, website audit, marketing diagnostic, business growth audit, digital presence audit, SEO audit service, growth bottleneck analysis"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'The MetlifeDM Diagnostic',
           serviceType: 'Digital business diagnostic',
-          description: "Identifies the real growth bottleneck across visibility, positioning, trust, website, conversion, customer journey, and retention before recommending any service.",
+          description: "Identifies the real growth bottleneck across visibility, positioning, trust, website, conversion, customer journey and retention before recommending any service.",
           provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}

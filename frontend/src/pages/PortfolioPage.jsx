@@ -35,7 +35,7 @@ export default function PortfolioPage() {
     <>
       <Seo
         title="Digital Marketing and Web Design Portfolio"
-        description="Explore selected MetlifeDM websites, campaigns, landing pages, and brand systems built to improve clarity, conversion paths, and customer acquisition."
+        description="Explore selected MetlifeDM websites, campaigns, landing pages and brand systems built to improve clarity, conversion paths and customer acquisition."
         keywords="marketing portfolio, web design portfolio, digital marketing case studies, client work examples, website design examples"
       />
 
@@ -51,7 +51,7 @@ export default function PortfolioPage() {
             <span className="text-italic-fraunces text-ultra-soft">worth the receipt.</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            A cross-section of websites, ad creative, and brand systems, with project context and approved outcomes where available.
+            A cross-section of websites, ad creative and brand systems, with project context and approved outcomes where available.
           </p>
         </Container>
       </Section>
@@ -171,7 +171,7 @@ export default function PortfolioPage() {
 
       <CtaBanner
         title="Have a project?"
-        subtitle="From launches to full rebrands — book a call to talk goals, scope, and timelines."
+        subtitle="From launches to full rebrands — book a call to talk goals, scope and timelines."
       />
     </>
   );

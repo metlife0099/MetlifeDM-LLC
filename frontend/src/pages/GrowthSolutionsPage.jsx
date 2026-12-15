@@ -180,7 +180,7 @@ export default function GrowthSolutionsPage() {
     <>
       <Seo
         title="Business Growth Marketing Solutions"
-        description="Diagnosis-led digital growth strategy connecting SEO, paid media, content, websites, and customer journeys around measurable business goals."
+        description="Diagnosis-led digital growth strategy connecting SEO, paid media, content, websites and customer journeys around measurable business goals."
         keywords="growth marketing agency, digital growth strategy, integrated marketing strategy, customer acquisition strategy, conversion optimization, business growth agency"
         jsonLd={
           PUBLIC_PRICING_VISIBLE && plans.length > 0
@@ -547,7 +547,7 @@ export default function GrowthSolutionsPage() {
             </h2>
             <p className="text-ivory/70 text-lg mt-6 leading-relaxed">
               Complete 6 continuous months with MetlifeDM and you&apos;re in — lifetime strategic guidance, priority
-              reactivation, and no starting from zero when you come back. Membership in the relationship, not a
+              reactivation and no starting from zero when you come back. Membership in the relationship, not a
               discount for returning.
             </p>
           </motion.div>
@@ -582,7 +582,7 @@ export default function GrowthSolutionsPage() {
                 <h3 className="text-ivory text-lg font-medium">Lifetime support does not mean unlimited free execution.</h3>
                 <p className="text-ivory/65 text-sm mt-3 leading-relaxed">
                   Hands-on execution, advertising management, SEO implementation, content production, website work,
-                  development, customer-service operations, hosting, and substantial consulting require an active
+                  development, customer-service operations, hosting and substantial consulting require an active
                   engagement or a separate quote.
                 </p>
               </div>

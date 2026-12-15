@@ -33,7 +33,7 @@ export const NAV_MAIN = [
       { label: 'Growth Solutions', href: '/growth-solutions', desc: 'Diagnosis-led growth systems', icon: 'TrendingUp' },
       { label: 'SEO & Search Growth', href: '/seo', desc: 'Organic visibility and qualified demand', icon: 'Search' },
       { label: 'Google Ads & Paid Growth', href: '/google-ads', desc: 'Paid acquisition and conversion strategy', icon: 'Target' },
-      { label: 'Social Growth', href: '/social-growth', desc: 'Audience, content, and demand systems', icon: 'MessageCircle' },
+      { label: 'Social Growth', href: '/social-growth', desc: 'Audience, content and demand systems', icon: 'MessageCircle' },
       { label: 'Miami Digital Marketing', href: '/miami-digital-marketing', desc: 'Growth support for Miami businesses', icon: 'MapPin' },
       { label: 'Customer Service', href: '/customer-service', desc: 'Support systems built around you', icon: 'Headphones' },
       { label: 'Projects', href: '/projects', desc: 'Build it once, build it right', icon: 'Hammer' },
@@ -51,7 +51,7 @@ export const NAV_MAIN = [
     label: 'Work',
     items: [
       { label: 'Portfolio', href: '/portfolio', desc: 'Recent builds', icon: 'LayoutTemplate' },
-      { label: 'Case Studies', href: '/case-studies', desc: 'Real results, in depth', icon: 'FileText' },
+      { label: 'Case Studies', href: '/case-studies', desc: 'Project context and delivered work', icon: 'FileText' },
       { label: 'Industries', href: '/industries', desc: 'Outcomes by vertical', icon: 'Building2' },
     ],
   },

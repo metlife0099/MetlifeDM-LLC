@@ -137,7 +137,7 @@ await Promise.all([
     path.join(DIST_DIR, 'public-shell.html'),
     renderClientShell(template, {
       title: 'MetlifeDM LLC',
-      description: 'Digital marketing services, industry solutions, insights, and client success stories from MetlifeDM LLC.',
+      description: 'Digital marketing services, industry solutions, practical insights and client project stories from MetlifeDM LLC.',
     }),
   ),
   writeFile(

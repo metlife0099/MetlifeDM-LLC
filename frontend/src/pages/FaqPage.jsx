@@ -52,7 +52,7 @@ export default function FaqPage() {
     <>
       <Seo
         title="Digital Marketing Services FAQ"
-        description="Find clear answers about MetlifeDM's digital marketing services, project timelines, delivery process, payments, communication, and ongoing support."
+        description="Find clear answers about MetlifeDM's digital marketing services, project timelines, delivery process, payments, communication and ongoing support."
         keywords="digital marketing FAQ, marketing agency questions, SEO PPC FAQ, marketing agency process questions"
       />
 

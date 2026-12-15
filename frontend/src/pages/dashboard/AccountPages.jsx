@@ -121,7 +121,7 @@ export const NotificationsPage = () => {
       <DashHeader
         eyebrow="Alerts"
         title={<>Your <span className="text-italic-fraunces text-ultra">inbox.</span></>}
-        subtitle="Updates about your orders, tickets, and account."
+        subtitle="Updates about your orders, tickets and account."
         actions={
           items.length > 0 && (
             <Button variant="ghost" size="md" onClick={() => markAllRead.mutate()} disabled={markAllRead.isPending}>
@@ -228,7 +228,7 @@ export const SecurityPage = () => {
       <DashHeader
         eyebrow="Settings / Security"
         title={<>Protect your <span className="text-italic-fraunces text-ultra">account.</span></>}
-        subtitle="Password, two-factor authentication, and session management."
+        subtitle="Password, two-factor authentication and session management."
       />
 
       <div className="space-y-10">
@@ -344,7 +344,7 @@ export const SecurityPage = () => {
           setShowLogoutAllConfirm(false);
         }}
         title="Sign out of all devices?"
-        description="You'll be logged out everywhere, including this device, and will need to sign in again."
+        description="You'll be logged out everywhere, including this device and will need to sign in again."
         confirmLabel="Sign out everywhere"
         variant="ultra"
       />

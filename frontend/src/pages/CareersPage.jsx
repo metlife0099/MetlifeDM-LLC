@@ -46,7 +46,7 @@ export default function CareersPage() {
     <>
       <Seo
         title="Digital Marketing Agency Careers"
-        description="Explore career opportunities with MetlifeDM for strategists, designers, engineers, marketers, and content professionals who care about useful work."
+        description="Explore career opportunities with MetlifeDM for strategists, designers, engineers, marketers and content professionals who care about useful work."
         keywords="marketing agency careers, digital marketing jobs, remote marketing jobs USA, SEO jobs, PPC jobs, marketing agency hiring"
       />
 

@@ -65,20 +65,21 @@ export default function ServicesPage() {
           alt="Live campaign analytics dashboard"
         />
         <Container className="relative z-10">
-          <Eyebrow number="00" light>Services / Not a menu</Eyebrow>
+          <Eyebrow number="00" light>Digital marketing services</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
             Digital Marketing Services That{' '}
             <span className="text-italic-fraunces text-ultra-soft">Drive Business Growth</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            We don&apos;t start with &ldquo;what service do you want?&rdquo; — we start with what&apos;s costing you
-            leads. These are the tools we reach for once we know. Prefer to start with your industry instead?{' '}
+            We begin by understanding the commercial goal, the audience and the point where potential customers are
+            being lost. That may lead to SEO, paid advertising, social media, website development or a coordinated
+            plan across several channels. Prefer to start with your industry instead?{' '}
             <Link to="/industries" className="link-underline text-ivory">See industry playbooks</Link>.
           </p>
           <p className="text-ivory/75 mt-5 max-w-xl leading-relaxed">
             Looking for a digital marketing partner to help your business grow?{' '}
             <Link to="/" className="link-underline text-ivory">Discover MetlifeDM</Link>{' '}
-            and learn how our senior team approaches sustainable digital growth.
+            and learn how our team plans and delivers digital marketing work.
           </p>
         </Container>
       </Section>
@@ -117,7 +118,7 @@ export default function ServicesPage() {
         <Container>
           <div className="mb-12 max-w-3xl">
             <Eyebrow number="01">Capabilities</Eyebrow>
-            <h2 className="text-display-lg mt-4">Services built around measurable business outcomes.</h2>
+            <h2 className="text-display-lg mt-4">Choose the capabilities that address the problem.</h2>
           </div>
           {isLoading ? (
             <div className="flex justify-center py-24"><Spinner size={28} className="text-ultra" /></div>
@@ -154,12 +155,13 @@ export default function ServicesPage() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="max-w-lg"
             >
-              <Eyebrow className="text-ivory/60">Every engagement</Eyebrow>
+              <Eyebrow className="text-ivory/60">Coordinated delivery</Eyebrow>
               <p className="text-ivory text-2xl md:text-4xl mt-6 leading-tight text-italic-fraunces">
-                One team, every channel, one dashboard.
+                Keep strategy, execution and reporting connected.
               </p>
               <p className="text-ivory/70 mt-6 max-w-md leading-relaxed">
-                Mix and match services — most clients run 2-3 in parallel under a single senior strategist.
+                When a project requires more than one discipline, the work is planned around shared priorities and
+                reviewed through one reporting process.
               </p>
             </motion.div>
           </Container>
@@ -167,8 +169,8 @@ export default function ServicesPage() {
       </div>
 
       <CtaBanner
-        title="Not sure which service fits?"
-        subtitle="Book a 30-minute call. We'll audit your funnel and recommend the right starting point — with no obligation."
+        title="Not sure where to start?"
+        subtitle="Book a 30-minute conversation about your goals, current marketing and the most useful next step. There is no obligation to proceed."
       />
     </>
   );

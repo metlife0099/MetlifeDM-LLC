@@ -18,7 +18,7 @@ export default function TestimonialsPage() {
     <>
       <Seo
         title="Client Testimonials and Marketing Results"
-        description="Read client feedback about MetlifeDM's digital strategy, communication, websites, campaigns, and the experience of working with our team."
+        description="Read client feedback about MetlifeDM's digital strategy, communication, websites, campaigns and the experience of working with our team."
         keywords="client testimonials, marketing agency reviews, digital marketing client reviews, MetlifeDM reviews, marketing agency success stories"
       />
 

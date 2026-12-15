@@ -114,7 +114,7 @@ const PROBLEMS = [
   {
     icon: Clock,
     title: 'You win the client — the deadline slips.',
-    desc: 'Your sales team closes the deal. Then delivery takes twice as long as promised, and the client relationship absorbs the damage.',
+    desc: 'Your sales team closes the deal. Then delivery takes twice as long as promised and the client relationship absorbs the damage.',
   },
   {
     icon: ShieldAlert,
@@ -141,19 +141,19 @@ const WORKFLOW = [
     icon: Briefcase,
     step: '01',
     title: 'Agency wins client',
-    desc: 'You handle the relationship, the sale, and the brand. Your client never needs to know who’s behind the build.',
+    desc: 'You handle the relationship, the sale and the brand. Your client never needs to know who’s behind the build.',
   },
   {
     icon: PackageCheck,
     step: '02',
     title: 'MetlifeDM delivers',
-    desc: 'Our senior team builds, ships, and QA’s the work under NDA — websites, SEO, maintenance, and digital solutions — reporting to you, not your client.',
+    desc: 'Our team completes the agreed website, SEO, maintenance or digital work under NDA and reports through your agency.',
   },
   {
     icon: TrendingUp,
     step: '03',
     title: 'Agency grows',
-    desc: 'You take on more clients and bigger scopes without adding headcount, training time, or management overhead.',
+    desc: 'You can accept work that fits the agreed delivery capacity without hiring a permanent team for a temporary need.',
   },
 ];
 
@@ -161,12 +161,12 @@ const WORKFLOW = [
 /* Solution — trust factors                                           */
 /* ------------------------------------------------------------------ */
 const TRUST_FACTORS = [
-  { icon: Tags, title: 'White-Label Delivery', desc: 'Every deliverable, every report, every touchpoint — under your brand, never ours.' },
-  { icon: Lock, title: 'NDA Protection', desc: 'Signed before a single file is shared. Your client relationships stay entirely yours.' },
-  { icon: UserCheck, title: 'Dedicated Project Manager', desc: 'One point of contact who knows your account — not a rotating queue of strangers.' },
-  { icon: MessageSquareText, title: 'Transparent Communication', desc: 'Real-time status, no black boxes. You always know exactly where a project stands.' },
-  { icon: Zap, title: 'Fast Turnaround', desc: 'Built for agency timelines — clear SLAs, not "we’ll get to it eventually."' },
-  { icon: Users, title: 'Scalable Team', desc: 'Take on one project or twenty. Our capacity flexes with your pipeline, not the other way around.' },
+  { icon: Tags, title: 'White-Label Delivery', desc: 'Deliverables and reports can be prepared under your agency brand.' },
+  { icon: Lock, title: 'NDA Protection', desc: 'An NDA can be signed before project files and account information are shared.' },
+  { icon: UserCheck, title: 'Defined Point of Contact', desc: 'One project contact coordinates the brief, questions, reviews and handoff.' },
+  { icon: MessageSquareText, title: 'Clear Communication', desc: 'Agreed status updates make progress, questions and dependencies visible.' },
+  { icon: Zap, title: 'Agreed Timelines', desc: 'Milestones and review windows are documented before delivery begins.' },
+  { icon: Users, title: 'Flexible Capacity', desc: 'Available capacity is confirmed against the scope before a project is accepted.' },
   { icon: BadgeCheck, title: 'Quality Assurance', desc: 'Every project is reviewed by SYSTOLAB™ before handoff — see below.' },
   { icon: Landmark, title: 'US Registered Company', desc: 'MetlifeDM LLC is a registered US business — a real, accountable legal entity, not an offshore unknown.' },
 ];
@@ -175,9 +175,9 @@ const TRUST_FACTORS = [
 /* SYSTOLAB — proprietary QA engine                                   */
 /* ------------------------------------------------------------------ */
 const SYSTOLAB_CHECKS = [
-  { icon: Gauge, title: 'Technical Performance', desc: 'Load speed, Core Web Vitals, and code quality benchmarked before anything ships.' },
-  { icon: Search, title: 'SEO Readiness', desc: 'Technical SEO, metadata, and structured data verified — every page indexable and correctly built.' },
-  { icon: ShieldCheck, title: 'Security', desc: 'Dependency, auth, and vulnerability checks so you never hand your client a liability.' },
+  { icon: Gauge, title: 'Technical Performance', desc: 'Load speed, Core Web Vitals and code quality benchmarked before anything ships.' },
+  { icon: Search, title: 'SEO Readiness', desc: 'Technical SEO, metadata and structured data verified — every page indexable and correctly built.' },
+  { icon: ShieldCheck, title: 'Security', desc: 'Dependency, auth and vulnerability checks so you never hand your client a liability.' },
   { icon: Accessibility, title: 'Accessibility', desc: 'WCAG-aligned checks so the work holds up for every visitor, not just the average one.' },
   { icon: CheckCircle2, title: 'Delivery Quality', desc: 'A final review against the original brief — nothing reaches your client half-finished.' },
 ];
@@ -246,15 +246,15 @@ export default function PartnersPage() {
     <>
       <Seo
         title="White-Label Digital Delivery Partner for Agencies"
-        description="White-label websites, SEO, maintenance, and digital delivery for agencies that need dependable fulfillment under their own brand and client relationships."
+        description="White-label websites, SEO, maintenance and digital delivery for agencies that need dependable fulfillment under their own brand and client relationships."
         keywords="white label web development, white label SEO agency, white label digital marketing partner, agency fulfillment partner, outsourced web development for agencies"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'White-Label Digital Delivery Partnership',
-          serviceType: 'White-label web development, SEO, and digital marketing fulfillment',
+          serviceType: 'White-label web development, SEO and digital marketing fulfillment',
           description:
-            'MetlifeDM delivers websites, SEO, maintenance, and digital solutions under partner agencies’ own brand, backed by NDA, a dedicated project manager, and the SYSTOLAB quality assurance engine.',
+            'MetlifeDM delivers websites, SEO, maintenance and digital solutions under partner agencies’ own brand, backed by NDA, a dedicated project manager and the SYSTOLAB quality assurance engine.',
           provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
           audience: {
@@ -324,7 +324,7 @@ export default function PartnersPage() {
               </h1>
 
               <p className="mt-8 text-lg md:text-xl text-white/70 max-w-xl leading-relaxed">
-                MetlifeDM delivers websites, SEO, maintenance, and digital solutions under <em className="not-italic text-white">your</em> brand
+                MetlifeDM delivers websites, SEO, maintenance and digital solutions under <em className="not-italic text-white">your</em> brand
                 — so you can say yes to more clients without hiring, training, or managing an in-house production team.
               </p>
 
@@ -470,9 +470,9 @@ export default function PartnersPage() {
                 <span className="text-italic-fraunces text-ultra">They&apos;re short on capacity.</span>
               </h2>
               <p className="text-slate text-lg mt-6 leading-relaxed">
-                The pattern shows up the same way across every agency we talk to: pipeline is healthy, sales are
-                closing — and delivery is the constraint. A lean, senior-only team and a defined QA process solve
-                a capacity problem that hiring alone can&apos;t, without the fixed cost of full-time headcount.
+                Agencies often need delivery support when incoming work exceeds the capacity of their permanent team.
+                A defined white-label scope can cover that temporary gap without requiring an immediate full-time
+                hire. Before work begins, we confirm responsibilities, review points and available capacity.
               </p>
             </motion.div>
             <motion.div
@@ -489,12 +489,12 @@ export default function PartnersPage() {
               </p>
               <div className="mt-8 pt-6 border-t border-hairline grid grid-cols-2 gap-6">
                 <div>
-                  <div className="text-display-sm num-plate">2–10</div>
-                  <div className="text-mono text-xs uppercase tracking-widest text-slate mt-1">Senior team, no juniors</div>
+                  <div className="text-display-sm num-plate">NDA</div>
+                  <div className="text-mono text-xs uppercase tracking-widest text-slate mt-1">Available before file access</div>
                 </div>
                 <div>
-                  <div className="text-display-sm num-plate">10+</div>
-                  <div className="text-mono text-xs uppercase tracking-widest text-slate mt-1">Real projects delivered</div>
+                  <div className="text-display-sm num-plate">QA</div>
+                  <div className="text-mono text-xs uppercase tracking-widest text-slate mt-1">Review before handoff</div>
                 </div>
               </div>
             </motion.div>

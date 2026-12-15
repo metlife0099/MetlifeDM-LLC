@@ -9,19 +9,19 @@ const services = [
   {
     icon: Search,
     title: 'Miami SEO and local search',
-    description: 'Technical SEO, service-area content, local intent research, and conversion paths built around how Miami customers search.',
+    description: 'Technical SEO, service-area content, local intent research and conversion paths built around how Miami customers search.',
     href: '/seo',
   },
   {
     icon: Target,
     title: 'Google Ads and paid growth',
-    description: 'Search campaigns, landing pages, measurement, and lead-quality feedback designed to turn local demand into qualified enquiries.',
+    description: 'Search campaigns, landing pages, measurement and lead-quality feedback designed to turn local demand into qualified enquiries.',
     href: '/google-ads',
   },
   {
     icon: Users,
     title: 'Social growth',
-    description: 'Content and campaign systems that help Miami brands build attention, trust, and a clearer path from audience to customer.',
+    description: 'Content and campaign systems that help Miami brands build attention, trust and a clearer path from audience to customer.',
     href: '/social-growth',
   },
   {
@@ -33,7 +33,7 @@ const services = [
   {
     icon: BarChart3,
     title: 'Analytics and conversion',
-    description: 'Consent-aware measurement, lead tracking, and reporting that connect marketing activity to business outcomes.',
+    description: 'Consent-aware measurement, lead tracking and reporting that connect marketing activity to business outcomes.',
     href: '/diagnostic',
   },
 ];
@@ -43,19 +43,19 @@ const areas = ['Miami', 'Miami Beach', 'Brickell', 'Downtown Miami', 'Wynwood', 
 const faqs = [
   {
     question: 'Does MetlifeDM have to be physically located in Miami to support a Miami business?',
-    answer: 'No. MetlifeDM is a US-based, remote-first team. We support businesses serving Miami and South Florida through structured research, collaborative planning, documented delivery, and online reporting.',
+    answer: 'No. MetlifeDM is a US-based, remote-first team. We support businesses serving Miami and South Florida through structured research, collaborative planning, documented delivery and online reporting.',
   },
   {
     question: 'Can you help a Miami business appear in local search?',
-    answer: 'We can improve the technical site foundation, local service content, internal linking, conversion experience, and measurement. Map visibility also depends on an eligible and accurately maintained Google Business Profile, proximity, relevance, prominence, and market competition.',
+    answer: 'We can improve the technical site foundation, local service content, internal linking, conversion experience and measurement. Map visibility also depends on an eligible and accurately maintained Google Business Profile, proximity, relevance, prominence and market competition.',
   },
   {
     question: 'Which Miami industries do you work with?',
-    answer: 'Our approach can support professional services, hospitality, real estate, construction, healthcare, home services, ecommerce, and other businesses with a clear offer and a measurable customer journey.',
+    answer: 'Our approach can support professional services, hospitality, real estate, construction, healthcare, home services, ecommerce and other businesses with a clear offer and a measurable customer journey.',
   },
   {
     question: 'How does a Miami digital marketing engagement begin?',
-    answer: 'It starts with your goals, current funnel, target customers, service area, and available evidence. We then identify the highest-impact bottlenecks and propose a focused scope before any execution begins.',
+    answer: 'It starts with your goals, current funnel, target customers, service area and available evidence. We then identify the highest-impact bottlenecks and propose a focused scope before any execution begins.',
   },
 ];
 
@@ -64,7 +64,7 @@ export default function MiamiDigitalMarketingPage() {
     <>
       <Seo
         title="Miami Digital Marketing Agency"
-        description="SEO, Google Ads, social media, web development, and conversion strategy for businesses serving Miami and South Florida. Start with a focused growth consultation."
+        description="SEO, Google Ads, social media, web development and conversion strategy for businesses serving Miami and South Florida. Start with a focused growth consultation."
         keywords="Miami digital marketing agency, digital marketing Miami, Miami SEO agency, Miami Google Ads agency, Miami social media marketing, Miami web development, South Florida digital marketing"
         canonical="/miami-digital-marketing"
         jsonLd={[
@@ -74,7 +74,7 @@ export default function MiamiDigitalMarketingPage() {
             '@id': 'https://www.metlifedm.com/miami-digital-marketing#service',
             name: 'Digital Marketing Services for Miami Businesses',
             serviceType: 'Digital marketing strategy and execution',
-            description: 'SEO, paid media, social growth, web development, analytics, and conversion support for businesses serving Miami and South Florida.',
+            description: 'SEO, paid media, social growth, web development, analytics and conversion support for businesses serving Miami and South Florida.',
             url: 'https://www.metlifedm.com/miami-digital-marketing',
             provider: { '@id': 'https://www.metlifedm.com/#organization' },
             areaServed: [
@@ -114,11 +114,11 @@ export default function MiamiDigitalMarketingPage() {
                 className="text-display-hero mt-8 text-ivory"
               >
                 Digital marketing for Miami businesses that need
-                <span className="text-italic-fraunces text-ultra-soft"> measurable growth.</span>
+                <span className="text-italic-fraunces text-ultra-soft"> a clearer growth plan.</span>
               </motion.h1>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ivory/75">
                 MetlifeDM helps businesses serving Miami and South Florida improve search visibility, paid acquisition,
-                content, websites, and lead measurement—starting with the bottleneck that matters most.
+                content, websites and lead measurement—starting with the bottleneck that matters most.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button to="/consultation" size="lg" variant="inverse">
@@ -133,7 +133,7 @@ export default function MiamiDigitalMarketingPage() {
               <MapPin size={22} strokeWidth={1.5} className="text-ultra-soft" />
               <h2 className="mt-5 text-display-sm">Built around your market</h2>
               <p className="mt-4 text-sm leading-relaxed text-ivory/65">
-                Miami is multilingual, mobile, competitive, and neighborhood-driven. Strategy must reflect the real
+                Miami is multilingual, mobile, competitive and neighborhood-driven. Strategy must reflect the real
                 customer journey—not generic national assumptions.
               </p>
             </aside>
@@ -149,7 +149,7 @@ export default function MiamiDigitalMarketingPage() {
               One growth system, <span className="text-italic-fraunces text-ultra">not disconnected tactics.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-slate">
-              We connect discovery, the website experience, conversion, and follow-up so each channel supports a
+              We connect discovery, the website experience, conversion and follow-up so each channel supports a
               measurable business objective.
             </p>
           </div>
@@ -177,7 +177,7 @@ export default function MiamiDigitalMarketingPage() {
                 Strategy for the way <span className="text-italic-fraunces text-ultra-soft">Miami buys.</span>
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-ivory/70">
-                We research the audience, search intent, competition, and conversion path relevant to your offer.
+                We research the audience, search intent, competition and conversion path relevant to your offer.
                 Location terms are used only where they help real customers understand where you operate.
               </p>
             </div>

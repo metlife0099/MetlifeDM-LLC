@@ -55,7 +55,7 @@ export default function ControlPage() {
     <>
       <Seo
         title="Control — Digital Asset Intelligence"
-        description="Control maps the digital assets your business owns, who can access them, and where operational dependencies create risk before an emergency occurs."
+        description="Control maps the digital assets your business owns, who can access them and where operational dependencies create risk before an emergency occurs."
         keywords="digital asset management, website ownership audit, digital asset intelligence, business digital ownership, domain and account ownership audit"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -218,7 +218,7 @@ export default function ControlPage() {
               <span className="text-italic-fraunces text-ultra-soft">Digital Passport&trade;</span>
             </h2>
             <p className="text-ivory/65 text-lg mt-6 max-w-lg mx-auto leading-relaxed">
-              A single, portable record of everything your business owns and controls — where it lives today, and
+              A single, portable record of everything your business owns and controls — where it lives today and
               where it&apos;s going next.
             </p>
           </motion.div>

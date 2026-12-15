@@ -70,7 +70,7 @@ const ENGAGEMENTS = [
   {
     name: 'PASCO Assessment',
     scope: 'Fixed scope',
-    desc: 'Know exactly what’s broken, who controls what, and what it will take to fix it.',
+    desc: 'Know exactly what’s broken, who controls what and what it will take to fix it.',
   },
   {
     name: 'PASCO Recovery',
@@ -80,7 +80,7 @@ const ENGAGEMENTS = [
   {
     name: 'PASCO Transition',
     scope: 'Custom',
-    desc: 'A full handoff — stabilized, rebuilt, and transferred on your terms.',
+    desc: 'A full handoff — stabilized, rebuilt and transferred on your terms.',
   },
 ];
 
@@ -89,14 +89,14 @@ export default function PascoPage() {
     <>
       <Seo
         title="PASCO — Business Digital Continuity & Recovery"
-        description="PASCO helps businesses recover websites, accounts, domains, and digital operations after access loss, provider failure, security incidents, or technical breakdowns."
+        description="PASCO helps businesses recover websites, accounts, domains and digital operations after access loss, provider failure, security incidents, or technical breakdowns."
         keywords="business continuity recovery, digital asset recovery, website recovery service, agency exit recovery, digital continuity planning, hacked website recovery, lost website access recovery"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'PASCO — Business Digital Continuity & Recovery',
           serviceType: 'Digital business continuity and recovery',
-          description: 'A structured framework to secure, audit, recover, stabilize, rebuild, and transition digital business assets after a loss of control.',
+          description: 'A structured framework to secure, audit, recover, stabilize, rebuild and transition digital business assets after a loss of control.',
           provider: { '@type': 'Organization', name: 'MetlifeDM LLC', url: 'https://www.metlifedm.com' },
           areaServed: 'US',
         }}
@@ -279,7 +279,7 @@ export default function PascoPage() {
                 One document. <span className="text-italic-fraunces text-ultra-soft">The full picture.</span>
               </h2>
               <p className="text-ivory/70 text-lg mt-6 leading-relaxed">
-                Every PASCO engagement ends with a single report — what you have, what you&apos;re missing, and
+                Every PASCO engagement ends with a single report — what you have, what you&apos;re missing and
                 exactly what to do next.
               </p>
             </motion.div>

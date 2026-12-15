@@ -84,7 +84,7 @@ export default function HomePage() {
                 transition={{ duration: 1, delay: 0.2 }}
                 className="mt-6 text-sm uppercase tracking-[0.2em] font-medium text-ultra-soft"
               >
-                Diagnose first. Optimize second. Measure always.
+                Understand the problem. Prioritize the work. Measure what changes.
               </motion.div>
               <motion.p
                 initial={{ opacity: 0 }}
@@ -92,9 +92,9 @@ export default function HomePage() {
                 transition={{ duration: 1, delay: 0.3 }}
                 className="mt-8 max-w-xl text-lg text-ivory/75 leading-relaxed"
               >
-                MetlifeDM is a lean, senior-only team that diagnoses what&apos;s actually stopping a business from
-                growing — then builds the exact SEO, paid media, content, or AI-powered systems needed to fix it.
-                No generic packages, no guesswork.
+                MetlifeDM helps Miami and US businesses identify where their digital customer journey is breaking
+                down. We then prioritize the SEO, paid media, content, website or operational work most likely to
+                address that problem.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -168,8 +168,8 @@ export default function HomePage() {
             <div>
               <Eyebrow number="04">Services</Eyebrow>
               <h2 className="text-display-lg mt-4 max-w-3xl">
-                Full-stack marketing<br />
-                built for <span className="text-italic-fraunces text-ultra">compounding.</span>
+                Digital marketing services<br />
+                connected to <span className="text-italic-fraunces text-ultra">a clear business goal.</span>
               </h2>
             </div>
             <Button to="/services" variant="underline" size="md">
@@ -211,7 +211,7 @@ export default function HomePage() {
           viewport={{ once: true }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
           src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80&auto=format&fit=crop"
-          alt="A client and strategist celebrating a campaign win"
+          alt="A business owner and strategist reviewing work together"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-ink/80 via-ink/20 to-transparent" />
@@ -224,12 +224,13 @@ export default function HomePage() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="max-w-lg"
             >
-              <Eyebrow className="text-ivory/60">Real results</Eyebrow>
+              <Eyebrow className="text-ivory/60">Working relationship</Eyebrow>
               <p className="text-ivory text-2xl md:text-4xl mt-6 leading-tight text-italic-fraunces">
-                Clients don&apos;t hire us twice by accident.
+                Good marketing work should be understandable.
               </p>
               <p className="text-ivory/70 mt-6 max-w-md leading-relaxed">
-                Long-term partnerships are earned through clear scopes, visible work, and honest reporting.
+                Clients receive a defined scope, regular progress updates and reporting that connects activity to the
+                objective agreed at the start.
               </p>
             </motion.div>
           </Container>

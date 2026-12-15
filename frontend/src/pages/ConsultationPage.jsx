@@ -153,7 +153,7 @@ export default function ConsultationPage() {
     <>
       <Seo
         title="Book a Digital Marketing Consultation"
-        description="Request a 30-minute consultation with MetlifeDM to discuss your business goals, current marketing constraints, preferred schedule, and useful next steps."
+        description="Request a 30-minute consultation with MetlifeDM to discuss your business goals, current marketing constraints, preferred schedule and useful next steps."
         keywords="free marketing consultation, book a growth strategy call, marketing audit consultation, free SEO consultation, digital marketing strategy call"
       />
 
@@ -178,7 +178,7 @@ export default function ConsultationPage() {
               { icon: '01', title: 'Send brief', body: 'Fill out the form. Takes 2 minutes.' },
               { icon: '02', title: 'Availability review', body: 'We check your preferred date and time.' },
               { icon: '03', title: 'Get confirmation', body: 'We email the final time and meeting details.' },
-              { icon: '04', title: 'Have the call', body: 'Discuss goals, constraints, and useful next steps.' },
+              { icon: '04', title: 'Have the call', body: 'Discuss goals, constraints and useful next steps.' },
             ].map((s) => (
               <div key={s.icon} className="bg-ivory p-6">
                 <div className="num-plate text-slate text-xs mb-3">{s.icon}</div>

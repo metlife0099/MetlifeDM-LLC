@@ -18,7 +18,7 @@ export default function IndustriesPage() {
     <>
       <Seo
         title="Industry-Specific Digital Marketing Solutions"
-        description="Specialized digital marketing for construction, real estate, healthcare, law firms, education, hospitality, and ecommerce — outcome-focused, not one-size-fits-all."
+        description="Specialized digital marketing for construction, real estate, healthcare, law firms, education, hospitality and ecommerce — outcome-focused, not one-size-fits-all."
         keywords="marketing by industry, industry specific marketing, construction marketing agency, healthcare marketing agency, real estate marketing agency, law firm marketing, ecommerce marketing agency"
       />
 

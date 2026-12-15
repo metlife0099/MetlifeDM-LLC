@@ -47,7 +47,7 @@ export default function CaseStudiesPage() {
     <>
       <Seo
         title="Digital Marketing Case Studies and Results"
-        description="Explore MetlifeDM case studies covering SEO, paid media, websites, content, and digital strategy for US businesses with specific growth challenges."
+        description="Explore MetlifeDM case studies covering SEO, paid media, websites, content and digital strategy for US businesses with specific growth challenges."
         keywords="marketing case studies, SEO case studies, PPC case studies, digital marketing results, client success stories, marketing ROI examples"
       />
 
@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
             <span className="text-italic-fraunces text-ultra-soft">Numbered.</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            Published engagement summaries with the brief, strategy, work delivered, and client-approved results where available.
+            Published engagement summaries with the brief, strategy, work delivered and client-approved results where available.
           </p>
         </Container>
       </Section>

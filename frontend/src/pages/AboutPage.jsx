@@ -11,9 +11,9 @@ import { contentApi } from '@/api/index.js';
 const TIMELINE = [
   { year: '2024', event: 'Founded in Miami as a lean, senior-only strategist team' },
   { year: '2024', event: 'Expanded into paid media and content marketing' },
-  { year: '2025', event: 'Opened branding practice; delivered real results across a range of industries' },
-  { year: '2025', event: 'Launched AI-marketing solutions' },
-  { year: '2026', event: '10+ real projects completed, from hungry startups to established brands' },
+  { year: '2025', event: 'Added branding and broader cross-channel delivery capabilities' },
+  { year: '2025', event: 'Introduced carefully scoped AI-assisted marketing workflows' },
+  { year: '2026', event: 'Continued expanding project delivery for startups and established businesses' },
 ];
 
 export default function AboutPage() {
@@ -25,7 +25,7 @@ export default function AboutPage() {
     <>
       <Seo
         title="About Our US Digital Marketing Agency"
-        description="Learn how MetlifeDM combines senior strategy, SEO, paid media, content, web development, and customer operations to help US businesses grow."
+        description="Learn how MetlifeDM combines senior strategy, SEO, paid media, content, web development and customer operations to help US businesses grow."
         keywords="about MetlifeDM, digital marketing team, marketing agency USA, senior marketing strategists, digital marketing company history"
       />
 
@@ -43,8 +43,8 @@ export default function AboutPage() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="text-display-hero mt-8 max-w-4xl text-ivory"
           >
-            Your business<br />
-            <span className="text-italic-fraunces text-ultra-soft">growth machine.</span>
+            Senior digital strategy<br />
+            <span className="text-italic-fraunces text-ultra-soft">with a practical point of view.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -52,8 +52,8 @@ export default function AboutPage() {
             transition={{ duration: 1, delay: 0.3 }}
             className="mt-8 max-w-xl text-lg text-ivory/75 leading-relaxed"
           >
-            MetlifeDM fuses bold digital strategies with killer results, turning your brand into a powerhouse of
-            clicks and cash.
+            MetlifeDM helps businesses make better decisions about SEO, paid media, content, websites and customer
+            journeys. We diagnose the problem first so the work has a clear purpose.
           </motion.p>
           <motion.div
             initial={{ opacity: 0 }}
@@ -62,7 +62,7 @@ export default function AboutPage() {
             className="mt-12"
           >
             <Button to="/consultation" size="lg" variant="inverse">
-              Get started <ArrowUpRight size={16} strokeWidth={1.5} />
+              Discuss your goals <ArrowUpRight size={16} strokeWidth={1.5} />
             </Button>
           </motion.div>
         </Container>
@@ -102,8 +102,8 @@ export default function AboutPage() {
 
       {testimonials.length > 0 && <TestimonialsCarousel testimonials={testimonials} />}
       <CtaBanner
-        title="Work with us?"
-        subtitle="We take on roughly 15 clients a year. If we're not the right fit, we'll tell you upfront."
+        title="Is MetlifeDM the right fit?"
+        subtitle="Tell us what you are trying to improve. We will ask practical questions, explain where we can help and say so clearly if another approach makes more sense."
       />
     </>
   );

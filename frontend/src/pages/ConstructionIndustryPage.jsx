@@ -16,7 +16,7 @@ const CHALLENGES = [
   },
   {
     title: 'An outdated construction website',
-    description: 'A slow or unclear website can make strong work look less credible and leave visitors unsure about capabilities, service areas, and the next step.',
+    description: 'A slow or unclear website can make strong work look less credible and leave visitors unsure about capabilities, service areas and the next step.',
   },
   {
     title: 'Inconsistent lead flow',
@@ -33,61 +33,61 @@ const SOLUTIONS = [
   },
   {
     title: 'Google Ads and PPC management',
-    description: 'Reach people actively searching for construction services while controlling locations, search terms, landing pages, and conversion measurement.',
+    description: 'Reach people actively searching for construction services while controlling locations, search terms, landing pages and conversion measurement.',
     label: 'See Google Ads and PPC management',
     href: '/services/pay-per-click-ppc-advertising',
   },
   {
     title: 'Construction website development',
-    description: 'Present capabilities, completed projects, service areas, and enquiry options through a fast, mobile-friendly professional website.',
+    description: 'Present capabilities, completed projects, service areas and enquiry options through a fast, mobile-friendly professional website.',
     label: 'View professional website development services',
     href: '/services/professional-website-development-services',
   },
   {
     title: 'Local SEO',
-    description: 'Improve the consistency of location signals, service-area content, and local business information that support relevant regional discovery.',
+    description: 'Improve the consistency of location signals, service-area content and local business information that support relevant regional discovery.',
     label: 'Review all digital marketing services',
     href: '/services',
   },
   {
     title: 'Lead generation journeys',
-    description: 'Connect campaigns and organic visibility to focused pages, clear calls to action, and enquiry forms that collect useful project details.',
+    description: 'Connect campaigns and organic visibility to focused pages, clear calls to action and enquiry forms that collect useful project details.',
     label: 'Discuss a construction lead generation strategy',
     href: '/consultation',
   },
 ];
 
 const PROCESS = [
-  ['Understand the business', 'We learn your project types, service areas, capacity, ideal clients, sales process, and current sources of work.'],
-  ['Identify growth opportunities', 'We review search visibility, campaigns, competitors, website journeys, tracking, and the quality of current enquiries.'],
+  ['Understand the business', 'We learn your project types, service areas, capacity, ideal clients, sales process and current sources of work.'],
+  ['Identify growth opportunities', 'We review search visibility, campaigns, competitors, website journeys, tracking and the quality of current enquiries.'],
   ['Build a focused strategy', 'We prioritize the channels and improvements most relevant to your goals instead of prescribing a generic package.'],
-  ['Implement the plan', 'Our team creates the agreed campaigns, content, landing pages, website improvements, and measurement foundations.'],
-  ['Measure and improve', 'We review visibility, enquiry quality, conversion activity, and sales feedback to guide practical refinements.'],
+  ['Implement the plan', 'Our team creates the agreed campaigns, content, landing pages, website improvements and measurement foundations.'],
+  ['Measure and improve', 'We review visibility, enquiry quality, conversion activity and sales feedback to guide practical refinements.'],
 ];
 
 const COMPANY_TYPES = [
   ['General contractors', 'Clarify commercial or residential capabilities and make it easier for suitable prospects to start a project conversation.'],
-  ['Home builders', 'Showcase communities, custom-build expertise, completed work, and the process prospective homeowners can expect.'],
+  ['Home builders', 'Showcase communities, custom-build expertise, completed work and the process prospective homeowners can expect.'],
   ['Remodeling companies', 'Build visibility for high-intent renovation services and present project evidence that supports trust.'],
-  ['Specialist construction firms', 'Explain technical capabilities clearly for the industries, project types, and geographic markets you serve.'],
+  ['Specialist construction firms', 'Explain technical capabilities clearly for the industries, project types and geographic markets you serve.'],
 ];
 
 const FAQS = [
   {
     question: 'How can SEO help a construction company generate enquiries?',
-    answer: 'Construction SEO helps search engines and prospective clients understand your services, locations, expertise, and completed work. A useful strategy combines technical foundations, focused service pages, local visibility, project content, and clear enquiry paths.',
+    answer: 'Construction SEO helps search engines and prospective clients understand your services, locations, expertise and completed work. A useful strategy combines technical foundations, focused service pages, local visibility, project content and clear enquiry paths.',
   },
   {
     question: 'Do Google Ads work for contractors and construction firms?',
-    answer: 'Google Ads can support construction lead generation when campaigns target relevant services and locations, exclude unsuitable searches, use focused landing pages, and measure meaningful enquiries. Results depend on the market, budget, offer, website, and sales follow-up.',
+    answer: 'Google Ads can support construction lead generation when campaigns target relevant services and locations, exclude unsuitable searches, use focused landing pages and measure meaningful enquiries. Results depend on the market, budget, offer, website and sales follow-up.',
   },
   {
     question: 'What should a construction company website include?',
-    answer: 'A strong construction website should explain services and service areas, show genuine project examples, establish credibility, work well on mobile devices, load quickly, and provide a clear way for prospective clients to share project requirements.',
+    answer: 'A strong construction website should explain services and service areas, show genuine project examples, establish credibility, work well on mobile devices, load quickly and provide a clear way for prospective clients to share project requirements.',
   },
   {
     question: 'How much does construction digital marketing cost?',
-    answer: 'Cost depends on the selected channels, geographic reach, competition, website condition, content requirements, advertising budget, and implementation scope. MetlifeDM recommends priorities after understanding the business rather than publishing a one-size-fits-all package.',
+    answer: 'Cost depends on the selected channels, geographic reach, competition, website condition, content requirements, advertising budget and implementation scope. MetlifeDM recommends priorities after understanding the business rather than publishing a one-size-fits-all package.',
   },
   {
     question: 'How quickly can construction marketing produce results?',
@@ -180,7 +180,7 @@ export default function ConstructionIndustryPage({ industry }) {
         <Container>
           <motion.div {...fadeUp} className="max-w-3xl mb-14">
             <div className="text-eyebrow text-ivory/50">02 / Construction marketing solutions</div>
-            <h2 className="text-display-lg text-ivory mt-4">Services designed around visibility, trust, and qualified project enquiries.</h2>
+            <h2 className="text-display-lg text-ivory mt-4">Services designed around visibility, trust and qualified project enquiries.</h2>
           </motion.div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SOLUTIONS.map((solution) => (
@@ -281,7 +281,7 @@ export default function ConstructionIndustryPage({ industry }) {
             <Eyebrow className="justify-center">Construction business growth consultation</Eyebrow>
             <h2 className="text-display-lg mt-4">Build a clearer path to qualified construction enquiries.</h2>
             <p className="text-slate mt-6 max-w-2xl mx-auto leading-relaxed">
-              Tell us about your services, locations, current marketing, and the kinds of projects you want to pursue. We will help identify a practical starting point.
+              Tell us about your services, locations, current marketing and the kinds of projects you want to pursue. We will help identify a practical starting point.
             </p>
             <Button to="/consultation" size="lg" className="mt-9">
               Request a construction business growth consultation <ArrowUpRight size={16} strokeWidth={1.5} />

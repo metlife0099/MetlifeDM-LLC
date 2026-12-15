@@ -50,7 +50,7 @@ const DIAGNOSTIC_FOR = {
 };
 const DIAGNOSTIC_SLUGS = new Set(Object.values(DIAGNOSTIC_FOR));
 
-/* Customer Service, Projects, the Diagnostic, and White Label each have
+/* Customer Service, Projects, the Diagnostic and White Label each have
  * their own dedicated page now (/customer-service, /projects, /diagnostic,
  * /partners) — this page stays focused on pricing itself, so it only keeps
  * a compact, linked-out entry point for anything not directly priced here. */
@@ -204,7 +204,7 @@ export default function PricingPage() {
     <>
       <Seo
         title="Pricing"
-        description="Transparent, itemized pricing across every MetlifeDM service — filter by category, compare plans, and see exactly what each dollar buys."
+        description="Transparent, itemized pricing across every MetlifeDM service — filter by category, compare plans and see exactly what each dollar buys."
         keywords="digital marketing pricing, marketing agency pricing, SEO and PPC pricing, transparent marketing pricing, digital marketing packages USA, marketing agency cost, monthly marketing plans"
         jsonLd={
           services.length > 0
