@@ -111,6 +111,33 @@ const DONT_PROMISE = [
   "“We’ll double your sales in 30 days”", 'Unlimited campaigns for the sake of looking busy',
 ];
 
+const GOOGLE_ADS_FAQS = [
+  {
+    question: 'What is included in Google Ads management services?',
+    answer: 'The agreed scope can include account structure, keyword and audience research, ad creation, conversion tracking, landing-page review, search-term analysis, budget monitoring and reporting tied to lead quality.',
+  },
+  {
+    question: 'How much should a small business spend on Google Ads?',
+    answer: 'The media budget depends on search demand, click costs, geography, competition, sales value and the amount of data needed to evaluate performance. Ad spend is paid directly to Google and is separate from the management fee.',
+  },
+  {
+    question: 'How much does Google Ads management cost?',
+    answer: 'Management cost depends on campaign count, markets, tracking complexity, landing-page needs and reporting requirements. MetlifeDM provides a written fee and scope after reviewing the account or planned campaign.',
+  },
+  {
+    question: 'Can you guarantee leads or return on ad spend?',
+    answer: 'No. Results depend on market demand, competition, budget, offer, website, sales follow-up and other factors outside the advertising account. We document the work and measurement process without guaranteeing leads or revenue.',
+  },
+  {
+    question: 'Do I need conversion tracking before launching ads?',
+    answer: 'Reliable tracking should be planned before meaningful optimization begins. Depending on the business, that may include forms, calls, purchases, booked appointments or qualified offline outcomes.',
+  },
+  {
+    question: 'Can you work with an existing Google Ads account?',
+    answer: 'Yes. We can review an existing account, identify structural and measurement issues and propose a prioritized scope. Historical data remains useful when access and tracking are reliable.',
+  },
+];
+
 /* ---- Google Ads + SYSTOLAB ---- */
 const SYSTOLAB_ADS_CHAIN = [
   { icon: Megaphone, label: 'Ad' },
@@ -301,12 +328,31 @@ export default function GoogleAdsPricingPage() {
   return (
     <>
       <Seo
-        title="Google Ads & Paid Growth Services"
-        description="Build accountable Google Ads campaigns, landing-page journeys, conversion tracking and lead-quality feedback with MetlifeDM's paid-growth system."
-        keywords="Google Ads agency, PPC management, paid search agency, conversion tracking, landing page optimization, paid media strategy, Miami Google Ads agency"
-        jsonLd={
-          PUBLIC_PRICING_VISIBLE && plans.length > 0
-            ? {
+        title="Google Ads Management Services"
+        absoluteTitle="Google Ads Management Services | MetlifeDM"
+        description="Google Ads management services for US small businesses, including campaign structure, conversion tracking, landing-page review and lead-quality analysis."
+        canonical="/services/google-ads-analytics-management"
+        keywords="Google Ads management services, PPC management for small business, paid search management, conversion tracking, Google Ads analytics"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'Google Ads Management Services',
+            url: 'https://www.metlifedm.com/services/google-ads-analytics-management',
+            provider: { '@id': 'https://www.metlifedm.com/#organization' },
+            areaServed: { '@type': 'Country', name: 'United States' },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: GOOGLE_ADS_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+          ...(PUBLIC_PRICING_VISIBLE && plans.length > 0
+            ? [{
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
                 itemListElement: plans.map((plan, i) => ({
@@ -320,9 +366,9 @@ export default function GoogleAdsPricingPage() {
                     offers: { '@type': 'Offer', price: plan.price, priceCurrency: plan.currency || 'USD' },
                   },
                 })),
-              }
-            : undefined
-        }
+              }]
+            : []),
+        ]}
       />
 
       {/* ============================================================ */}
@@ -331,19 +377,17 @@ export default function GoogleAdsPricingPage() {
       <Section tone="ink" spacing="lg" divider={false} className="relative">
         <HeroImage
           src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&q=80&auto=format&fit=crop"
-          alt="A paid-growth campaign taking shape"
+          alt="Google Ads management services dashboard showing campaign and conversion data"
         />
         <Container className="relative z-10">
           <Eyebrow number="00" light>Google Ads / Paid Growth</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            Don&apos;t buy clicks.
-            <br />
-            <span className="text-italic-fraunces text-ultra-soft">Buy better customer opportunities.</span>
+            Google Ads Management Services That <span className="text-italic-fraunces text-ultra-soft">Track Every Dollar</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            Google can put your business in front of thousands of people. But traffic isn&apos;t the goal — the
-            goal is the right person clicking, taking action and becoming a customer. We don&apos;t simply manage
-            campaigns. We look at the complete paid-growth journey.
+            Google Ads management services should connect search terms, ads, landing pages and conversion tracking to
+            a real business objective. We build and review that complete path so spend can be evaluated against lead
+            quality and sales feedback instead of clicks alone.
           </p>
 
           <motion.div
@@ -387,7 +431,7 @@ export default function GoogleAdsPricingPage() {
           >
             <Eyebrow className="justify-center">The problem with traditional Google Ads</Eyebrow>
             <h2 className="text-display-lg mt-4">
-              &ldquo;How much business <span className="text-italic-fraunces text-ultra">did this generate?&rdquo;</span>
+              Google Ads reporting should answer <span className="text-italic-fraunces text-ultra">a business question.</span>
             </h2>
             <p className="text-slate text-lg mt-6 leading-relaxed">
               Most agencies talk about clicks, impressions, CTR and CPC. But you can have cheap clicks and expensive
@@ -929,6 +973,28 @@ export default function GoogleAdsPricingPage() {
         </Container>
       </Section>
       )}
+
+      <Section tone="ivorySoft" spacing="lg">
+        <Container>
+          <div className="mx-auto max-w-4xl">
+            <Eyebrow>Google Ads pricing and questions</Eyebrow>
+            <h2 className="text-display-lg mt-4">What small businesses should understand before paying for clicks.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              Google Ads has two separate costs: the media budget paid to Google and the management fee paid for
+              strategy, setup, monitoring and reporting. Search demand, geography, competition, tracking and landing
+              pages all affect the final recommendation. We provide both figures clearly before work begins.
+            </p>
+            <div className="mt-12 divide-y divide-hairline border-y border-hairline">
+              {GOOGLE_ADS_FAQS.map((faq) => (
+                <article key={faq.question} className="py-7">
+                  <h3 className="text-xl font-medium">{faq.question}</h3>
+                  <p className="mt-3 leading-relaxed text-slate">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       {/* ============================================================ */}
       {/* FINAL CTA                                                     */}

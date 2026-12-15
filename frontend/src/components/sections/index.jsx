@@ -276,6 +276,10 @@ export const FaqAccordion = ({
 };
 
 /* ================== SERVICES GRID ================== */
+const serviceHref = (slug) => slug === 'pay-per-click-ppc-advertising'
+  ? '/services/google-ads-analytics-management'
+  : `/services/${slug}`;
+
 export const ServicesGrid = ({ services = [], showAll = true }) => {
   return (
   <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -289,7 +293,7 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
         transition={{ duration: 0.6, delay: (i % 6) * 0.08, ease: [0.22, 1, 0.36, 1] }}
         className="group relative bg-ivory border border-hairline hover-lift hover:border-ink transition-colors duration-500 flex flex-col"
       >
-        <Link to={`/services/${s.slug}`} className="block img-zoom relative aspect-16/10 bg-sand overflow-hidden">
+        <Link to={serviceHref(s.slug)} className="block img-zoom relative aspect-16/10 bg-sand overflow-hidden">
           {s.heroImage?.url ? (
             <img src={s.heroImage.url} alt={s.title} className="h-full w-full object-cover" loading="lazy" />
           ) : (
@@ -309,7 +313,7 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
           {s.category && (
             <div className="text-eyebrow mb-3">{s.category.replace(/_/g, ' ')}</div>
           )}
-          <Link to={`/services/${s.slug}`}>
+          <Link to={serviceHref(s.slug)}>
             <h3 className="text-display-sm group-hover:text-ultra transition-colors flex items-center gap-2">
               {s.icon && <span className="text-xl">{s.icon}</span>}
               {s.title}
@@ -319,7 +323,7 @@ export const ServicesGrid = ({ services = [], showAll = true }) => {
             {s.shortDescription}
           </p>
           <div className="mt-6">
-            <Button to={`/services/${s.slug}`} size="sm" className="w-full">
+            <Button to={serviceHref(s.slug)} size="sm" className="w-full">
               Read more
               <ArrowUpRight size={14} strokeWidth={1.5} />
             </Button>

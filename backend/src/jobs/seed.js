@@ -3,7 +3,7 @@ import { config } from '../config/index.js';
 import connectDatabase, { disconnectDatabase } from '../config/database.js';
 import logger from '../config/logger.js';
 import {
-  User, Service, Settings, FAQ, Testimonial, Industry, Portfolio, CaseStudy, EmailTemplate, BlogCategory,
+  User, Service, Settings, FAQ, Industry, Portfolio, CaseStudy, EmailTemplate, BlogCategory,
 } from '../models/index.js';
 import { USER_ROLES, USER_STATUS } from '../utils/constants.js';
 
@@ -50,7 +50,7 @@ const seedSettings = async () =>
     site: {
       name: 'MetlifeDM LLC',
       tagline: 'Enterprise Digital Marketing for USA Businesses',
-      description: 'Full-service digital marketing agency helping US brands scale through SEO, PPC, content, and AI.',
+      description: 'US-based digital marketing agency providing SEO, paid media, content and website support for small businesses.',
     },
     contact: {
       // No phone line — every contact channel is this one inbox.
@@ -63,16 +63,11 @@ const seedSettings = async () =>
       hero: {
         eyebrow: 'Digital Marketing Excellence',
         title: 'Scale Your Business with Data-Driven Growth',
-        subtitle: 'A lean, senior-only team delivering measurable ROI across a range of industries through SEO, paid media, and AI-powered marketing.',
-        ctaPrimary: { label: 'Get Free Audit', url: '/consultation' },
+        subtitle: 'Practical SEO, paid media, content and website support for small businesses across the United States.',
+        ctaPrimary: { label: 'Discuss Your Goals', url: '/consultation' },
         ctaSecondary: { label: 'View Case Studies', url: '/case-studies' },
       },
-      stats: [
-        { label: 'Real projects completed', value: '10', suffix: '+' },
-        { label: 'Avg ROI increase', value: '312', suffix: '%' },
-        { label: 'Team members', value: '2-10', suffix: '' },
-        { label: 'Founded', value: '2024', suffix: '' },
-      ],
+      stats: [{ label: 'Founded', value: '2024', suffix: '' }],
     },
   });
 
@@ -80,8 +75,8 @@ const seedServices = async () => {
   const services = [
     {
       title: 'Enterprise SEO',
-      shortDescription: 'Dominate Google with data-driven SEO strategies designed for US businesses.',
-      description: 'Full-funnel SEO covering technical audits, content strategy, link building, and CRO — engineered for measurable ranking growth in competitive US markets.',
+      shortDescription: 'Technical SEO, useful content and search planning for US businesses.',
+      description: 'A scoped SEO service covering technical priorities, search intent, content, internal linking and conversion measurement.',
       category: 'seo',
       startingPrice: 2500,
       icon: '🚀',
@@ -95,8 +90,8 @@ const seedServices = async () => {
     },
     {
       title: 'Google Ads Management',
-      shortDescription: 'Data-driven PPC campaigns that turn ad spend into revenue.',
-      description: 'Full-funnel Google Ads management: search, display, shopping, YouTube, Performance Max — with dedicated strategists optimizing daily for ROAS.',
+      shortDescription: 'Google Ads campaign management connected to conversion tracking and lead-quality review.',
+      description: 'Google Ads planning and management covering account structure, search terms, ads, landing-page review, conversion tracking and practical reporting.',
       category: 'ppc',
       startingPrice: 1500,
       icon: '💰',
@@ -105,8 +100,8 @@ const seedServices = async () => {
     },
     {
       title: 'Social Media Marketing',
-      shortDescription: 'Grow your brand on Instagram, TikTok, LinkedIn, and Facebook.',
-      description: 'End-to-end social media management with content creation, community engagement, paid social, and influencer partnerships.',
+      shortDescription: 'Social media planning and campaign support tied to the customer journey.',
+      description: 'Social media support covering audience research, content planning, publishing workflows, paid campaigns where appropriate and measurement.',
       category: 'social_media',
       startingPrice: 1800,
       icon: '📱',
@@ -114,8 +109,8 @@ const seedServices = async () => {
     },
     {
       title: 'Custom Web Development',
-      shortDescription: 'High-performance websites built with React, Next.js, and modern stacks.',
-      description: 'Fast, accessible, SEO-optimized websites and web applications with modern React/Next.js stacks — designed for conversions.',
+      shortDescription: 'Responsive websites structured around clear services, useful content and simple conversion paths.',
+      description: 'Website planning, design and development with search-friendly structure, responsive layouts, accessible navigation and documented launch checks.',
       category: 'web_development',
       startingPrice: 8000,
       icon: '💻',
@@ -123,8 +118,8 @@ const seedServices = async () => {
     },
     {
       title: 'AI Marketing Solutions',
-      shortDescription: 'Deploy AI-powered chatbots, personalization, and predictive analytics.',
-      description: 'Leverage AI to automate customer engagement, personalize journeys, and predict buying behavior.',
+      shortDescription: 'Carefully scoped automation support for repetitive marketing and customer-service workflows.',
+      description: 'A practical review of workflow automation opportunities with documented safeguards and human oversight.',
       category: 'ai_solutions',
       startingPrice: 3500,
       icon: '🤖',
@@ -140,11 +135,11 @@ const seedServices = async () => {
 
 const seedIndustries = async () => {
   const industries = [
-    { name: 'E-Commerce', shortDescription: 'Scale online stores with SEO, PPC, and CRO built for D2C brands.', icon: '🛒' },
-    { name: 'SaaS', shortDescription: 'Growth marketing for SaaS: content, SEO, product-led growth, and paid.', icon: '☁️' },
-    { name: 'Healthcare', shortDescription: 'HIPAA-aware marketing for clinics, telehealth, and health brands.', icon: '⚕️' },
-    { name: 'Real Estate', shortDescription: 'Local SEO, IDX websites, and lead-gen for realtors and brokerages.', icon: '🏡' },
-    { name: 'Legal Services', shortDescription: 'Ethical marketing for law firms — SEO, content, and PPC.', icon: '⚖️' },
+    { name: 'E-Commerce', shortDescription: 'Search, paid media and conversion support for online stores.', icon: '🛒' },
+    { name: 'SaaS', shortDescription: 'Content, search and paid acquisition support for software businesses.', icon: '☁️' },
+    { name: 'Healthcare', shortDescription: 'Clear digital journeys for clinics, telehealth providers and health businesses.', icon: '⚕️' },
+    { name: 'Real Estate', shortDescription: 'Local search, website and enquiry support for real estate businesses.', icon: '🏡' },
+    { name: 'Legal Services', shortDescription: 'Search, content and paid media support for law firms.', icon: '⚖️' },
     { name: 'Financial Services', shortDescription: 'Compliance-friendly marketing for fintech and financial advisors.', icon: '💵' },
   ];
   for (const i of industries) await upsert(Industry, { name: i.name }, { ...i, isPublished: true });
@@ -152,72 +147,52 @@ const seedIndustries = async () => {
 
 const seedFAQs = async () => {
   const faqs = [
-    { question: 'How long until I see results?', answer: 'SEO typically shows results in 3-6 months; paid ads can deliver same-week traffic and leads.', category: 'general', order: 20 },
-    { question: 'Do you sign contracts?', answer: 'We offer month-to-month agreements as well as 6/12-month options with discounted rates.', category: 'payment', order: 21 },
-    { question: 'Are you based in the USA?', answer: 'Yes! MetlifeDM LLC is a US-registered agency with team members across North America.', category: 'general', order: 22 },
-    { question: 'Do you offer white-label services?', answer: 'Yes, we partner with agencies looking to white-label our SEO, PPC, and content services.', category: 'services', order: 23 },
-    { question: 'What industries do you specialize in?', answer: 'E-commerce, SaaS, healthcare, real estate, legal, and financial services — but we work across most B2B and B2C niches.', category: 'services', order: 24 },
+    { question: 'How long does digital marketing take to show useful results?', answer: 'The timeline depends on the channel, starting point, competition, budget and sales cycle. We define review points without guaranteeing leads or revenue.', category: 'general', order: 20 },
+    { question: 'How are agreements structured?', answer: 'The agreement may be a defined project or an ongoing service with documented deliverables, timing, responsibilities and payment terms.', category: 'payment', order: 21 },
+    { question: 'Does MetlifeDM serve businesses across the United States?', answer: 'Yes. MetlifeDM LLC is a US-registered remote-first agency that supports businesses in multiple US markets through online planning, delivery and reporting.', category: 'general', order: 22 },
+    { question: 'Do you offer white-label services?', answer: 'Yes. Agency partnerships can include scoped website, SEO, paid media, maintenance or content work under an agreed white-label process.', category: 'services', order: 23 },
+    { question: 'Which industries do you support?', answer: 'We assess each business based on its market, customer journey, compliance needs and internal capacity. Current industry pages describe the areas where we have defined service approaches.', category: 'services', order: 24 },
     {
-      question: "What's the Big Deal with Digital Marketing in 2025?",
-      answer: "Buckle up—digital marketing is your ticket to explosive growth! In today's fast-paced, screen-obsessed world, it's how you connect with millions, skyrocket your brand, and turn clicks into cash. From social media dominance to SEO wizardry, we've got the tools to make your business unstoppable!",
+      question: 'Why does digital marketing matter to a small business?',
+      answer: 'Customers often use search, websites, reviews, ads and social channels before contacting a business. Digital marketing helps the company provide accurate information at those decision points and measure which activity leads to useful enquiries.',
       category: 'general', isFeatured: true, order: 1,
     },
     {
-      question: 'Why Should I Choose Your Agency Over the Competition?',
-      answer: "Because we're not just marketers—we're growth hackers on a mission! Based right here in the USA, we live and breathe the latest trends, cutting-edge tech, and bold strategies that deliver jaw-dropping results. No fluff, no excuses—just pure, high-octane success tailored to YOU!",
+      question: 'How should I evaluate a digital marketing agency?',
+      answer: 'Ask how the agency defines the business problem, chooses priorities, documents scope and measures progress. The proposed work should match your market, budget, sales process and ability to follow up with customers.',
       category: 'general', isFeatured: true, order: 2,
     },
     {
-      question: 'How Fast Can I See Results from Digital Marketing?',
-      answer: "Hold onto your hat—results can start rolling in FAST! With PPC ads, you could see clicks in hours. SEO and content? Think weeks to months for that sweet, long-term dominance. We hustle hard to get you ROI at lightning speed—let's talk timelines!",
+      question: 'When should I expect a digital marketing review?',
+      answer: 'Every proposal should identify implementation milestones and review points. The timing depends on how much data the channel needs and how long the customer usually takes to make a decision.',
       category: 'process', isFeatured: true, order: 3,
     },
     {
-      question: 'What Services Do You Offer to Crush It Online?',
-      answer: "We're your one-stop shop for digital dominance! SEO that climbs the ranks, PPC that packs a punch, social media that stops the scroll, content that converts, and web design that wows. Ready to unleash the full arsenal? Let's do this!",
+      question: 'Which digital marketing services does MetlifeDM offer?',
+      answer: 'MetlifeDM provides SEO, Google Ads management, social media marketing, website design, content and related measurement support. The recommended mix depends on the problem identified during discovery.',
       category: 'services', isFeatured: true, order: 4,
     },
     {
-      question: 'How Much Does Digital Marketing Cost?',
-      answer: "No cookie-cutter pricing here—we customize the firepower to fit your goals! Whether you're a small biz ready to rumble or a big player aiming to reign supreme, we've got plans from budget-friendly to all-out blitz. Hit us up for a free quote and let's ignite your budget!",
+      question: 'How much does digital marketing cost?',
+      answer: 'Cost depends on the channels, current assets, competition, content needs and implementation workload. We provide a written scope and fee after reviewing the business instead of publishing a range that may not apply.',
       category: 'pricing', isFeatured: true, order: 5,
     },
     {
-      question: "Can You Guarantee I'll Hit #1 on Google?",
-      answer: 'We\'re bold, not magicians! Google\'s a wild beast, but we\'ve got the skills to tame it with killer SEO, epic content, and relentless optimization—we\'ll push you to the top faster than you can say "search engine supremacy." Let\'s get climbing!',
+      question: 'Can an agency guarantee a number-one Google ranking?',
+      answer: 'No. Search positions depend on relevance, competition, authority, location and systems outside an agency’s control. MetlifeDM documents the work and review process without guaranteeing rankings, leads or revenue.',
       category: 'seo', isFeatured: true, order: 6,
     },
     {
-      question: 'How Do You Keep Up with Crazy Digital Trends?',
-      answer: "We're trendsetters, not followers! Our team's plugged into the pulse of the world wide digital scene—think AI-powered ads, TikTok takeovers, and algorithm updates. We don't just keep up; we stay ahead so your brand's always the one to watch!",
-      category: 'general', order: 25,
-    },
-    {
-      question: 'Will Social Media Really Boost My Business?',
-      answer: "Heck yes! Social's where the party's at—billions of users, endless opportunities. We'll craft scroll-stopping posts, viral campaigns, and targeted ads that turn likes into loyal customers. Ready to blow up your follower count? Let's roll!",
-      category: 'services', order: 26,
-    },
-    {
-      question: "What's the Secret Sauce to Winning at Digital Marketing?",
-      answer: "It's no secret—it's strategy, grit, and a dash of creativity! We mix data-driven insights with bold ideas to create campaigns that hit hard and stick. Your success? That's our obsession—let's cook up something legendary!",
-      category: 'general', order: 27,
-    },
-    {
-      question: 'How Do I Get Started with You Rockstars?',
-      answer: "Easy—let's kick things into high gear! Drop us a line, grab a free consultation, and watch us turn your vision into a digital powerhouse. No delays, no excuses—just pure marketing adrenaline. Ready?",
-      category: 'support', order: 28,
+      question: 'How do I start a conversation with MetlifeDM?',
+      answer: 'Use the consultation form to describe the business, market, current marketing and main problem. We use the first conversation to determine whether there is a practical fit.',
+      category: 'support', order: 25,
     },
   ];
   for (const f of faqs) await upsert(FAQ, { question: f.question }, { ...f, isPublished: true });
 };
 
 const seedTestimonials = async () => {
-  const testimonials = [
-    { authorName: 'Sarah Mitchell', authorTitle: 'CEO', authorCompany: 'Wellness Co', rating: 5, quote: 'MetlifeDM tripled our organic traffic in 8 months. Their SEO team is world-class.', isFeatured: true, isPublished: true },
-    { authorName: 'David Chen', authorTitle: 'Marketing Director', authorCompany: 'ShopTrend', rating: 5, quote: 'Our ROAS jumped from 2.1x to 6.4x within 3 months. Best PPC partner we\'ve ever hired.', isFeatured: true, isPublished: true },
-    { authorName: 'Amanda Rodriguez', authorTitle: 'Founder', authorCompany: 'FinPath Advisors', rating: 5, quote: 'Their content strategy positioned us as thought leaders in fintech. Lead quality is off the charts.', isFeatured: true, isPublished: true },
-  ];
-  for (const t of testimonials) await upsert(Testimonial, { authorName: t.authorName, authorCompany: t.authorCompany }, t);
+  // Testimonials must come from verified clients and must never be fabricated by a seed job.
 };
 
 const seedBlogCategories = async () => {

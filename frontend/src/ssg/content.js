@@ -23,7 +23,7 @@ export const FALLBACK_SERVICES = [
   {
     _id: 'static-paid-growth',
     title: 'Google Ads & Paid Growth',
-    slug: 'pay-per-click-ppc-advertising',
+    slug: 'google-ads-analytics-management',
     category: 'paid_media',
     icon: '↗',
     shortDescription: 'Accountable paid-search campaigns, focused landing pages and measurement systems built around lead quality.',
@@ -283,7 +283,12 @@ export const getPrerenderedDetailRoutes = async () => {
     ['/blog', content.posts?.value || []],
     ['/careers', content.careers?.value || []],
   ];
+  const retiredServiceSlugs = new Set(['pay-per-click-ppc-advertising']);
   return collections.flatMap(([base, items]) => items
-    .filter((item) => typeof item?.slug === 'string' && item.slug.trim())
+    .filter((item) => (
+      typeof item?.slug === 'string'
+      && item.slug.trim()
+      && !(base === '/services' && retiredServiceSlugs.has(item.slug))
+    ))
     .map((item) => `${base}/${item.slug}`));
 };

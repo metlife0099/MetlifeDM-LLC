@@ -30,21 +30,20 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Services in Miami"
-        absoluteTitle="Digital Marketing Services in Miami | MetlifeDM"
-        description="Explore digital marketing services in Miami, including SEO, PPC, Google Ads, social media marketing and website development. Get a strategy built for your business."
-        keywords="Digital Marketing Services in Miami, SEO Services Miami, Local SEO Miami, PPC Management Miami, Google Ads Management Miami, Social Media Marketing Miami, Website Development Miami, Web Design Miami, Lead Generation Services Miami"
+        title="Small Business Digital Marketing Services"
+        absoluteTitle="Small Business Digital Marketing Services | MetlifeDM"
+        description="Explore practical digital marketing services for US small businesses, including SEO, Google Ads, social media, website design and conversion measurement."
+        keywords="small business digital marketing services, SEO services for small business, Google Ads management services, social media marketing, website design and SEO services"
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
             '@id': 'https://www.metlifedm.com/services#service',
-            name: 'Digital Marketing Services in Miami',
+            name: 'Small Business Digital Marketing Services',
             serviceType: 'Digital marketing strategy and execution',
             url: 'https://www.metlifedm.com/services',
             provider: { '@id': 'https://www.metlifedm.com/#organization' },
             areaServed: [
-              { '@type': 'City', name: 'Miami' },
               { '@type': 'Country', name: 'United States' },
             ],
           },
@@ -67,11 +66,12 @@ export default function ServicesPage() {
         <Container className="relative z-10">
           <Eyebrow number="00" light>Digital marketing services</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            Digital Marketing Services That{' '}
-            <span className="text-italic-fraunces text-ultra-soft">Drive Business Growth</span>
+            Digital Marketing Services Built for{' '}
+            <span className="text-italic-fraunces text-ultra-soft">Small Business Growth</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            We begin by understanding the commercial goal, the audience and the point where potential customers are
+            Our digital marketing services help small businesses across the US improve how customers discover,
+            evaluate and contact them. We begin by understanding the commercial goal, the audience and the point where potential customers are
             being lost. That may lead to SEO, paid advertising, social media, website development or a coordinated
             plan across several channels. Prefer to start with your industry instead?{' '}
             <Link to="/industries" className="link-underline text-ivory">See industry playbooks</Link>.

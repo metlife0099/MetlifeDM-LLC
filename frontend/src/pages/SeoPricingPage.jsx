@@ -112,6 +112,33 @@ const GUARANTEE_CHAIN = [
   { icon: RefreshCw, label: 'Improve' },
 ];
 
+const SEO_FAQS = [
+  {
+    question: 'What do SEO services for a small business include?',
+    answer: 'The scope can include technical corrections, keyword and intent research, on-page work, content planning, internal links, local search improvements and conversion measurement. We confirm the priorities after reviewing the website and market.',
+  },
+  {
+    question: 'How long does small business SEO take?',
+    answer: 'Technical fixes can be completed quickly but search visibility usually develops over several months. Timing depends on the current website, competition, content, authority and how consistently the agreed work is implemented.',
+  },
+  {
+    question: 'How much do SEO services cost?',
+    answer: 'Cost depends on website size, competition, technical condition, content needs, target markets and the level of implementation required. MetlifeDM provides a written scope and fee after the diagnostic instead of quoting a universal range that may not fit.',
+  },
+  {
+    question: 'Do you provide monthly SEO reporting?',
+    answer: 'Ongoing SEO scopes include an agreed review and reporting schedule. Reporting focuses on completed work, visibility, relevant traffic, conversion activity and the next priorities. One-time projects use a defined completion report instead.',
+  },
+  {
+    question: 'Can you guarantee first-page rankings?',
+    answer: 'No. Search results depend on competition, relevance, authority, location and search-engine systems outside any agency’s control. We guarantee only the documented process and agreed deliverables.',
+  },
+  {
+    question: 'Is local SEO part of this service?',
+    answer: 'It can be. Businesses that depend on customers in specific cities or service areas can use a focused local SEO scope covering the website, location content, business profile guidance and enquiry measurement.',
+  },
+];
+
 /* ---- SEO Agency vs MetlifeDM ---- */
 const AGENCY_COMPARISON = [
   { them: 'How many keywords?', us: 'What search opportunity are we missing?' },
@@ -258,12 +285,31 @@ export default function SeoPricingPage() {
   return (
     <>
       <Seo
-        title="SEO & Search Growth Services"
-        description="Build stronger organic visibility, qualified traffic, local search presence and conversion paths with MetlifeDM's diagnosis-led SEO system."
-        keywords="SEO services, search growth agency, technical SEO, local SEO, content strategy, organic traffic growth, SEO audit, Miami SEO agency"
-        jsonLd={
-          PUBLIC_PRICING_VISIBLE && plans.length > 0
-            ? {
+        title="SEO Services for Small Business"
+        absoluteTitle="SEO Services for Small Business | MetlifeDM"
+        description="Practical SEO services for small business: technical fixes, content and link building tied to leads, with a clear scope and monthly reporting."
+        canonical="/services/search-engine-optimization-seo"
+        keywords="SEO services for small business, small business SEO services, technical SEO, local SEO services, SEO content strategy, SEO diagnostic"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'SEO Services for Small Business',
+            url: 'https://www.metlifedm.com/services/search-engine-optimization-seo',
+            provider: { '@id': 'https://www.metlifedm.com/#organization' },
+            areaServed: { '@type': 'Country', name: 'United States' },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: SEO_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+          ...(PUBLIC_PRICING_VISIBLE && plans.length > 0
+            ? [{
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
                 itemListElement: plans.map((plan, i) => ({
@@ -277,9 +323,9 @@ export default function SeoPricingPage() {
                     offers: { '@type': 'Offer', price: plan.price, priceCurrency: plan.currency || 'USD' },
                   },
                 })),
-              }
-            : undefined
-        }
+              }]
+            : []),
+        ]}
       />
 
       {/* ============================================================ */}
@@ -288,15 +334,17 @@ export default function SeoPricingPage() {
       <Section tone="ink" spacing="lg" divider={false} className="relative">
         <HeroImage
           src="https://images.unsplash.com/photo-1571677208775-fd071cdba9a8?w=1920&q=80&auto=format&fit=crop"
-          alt="A search-growth strategy taking shape"
+          alt="SEO services for a small business being reviewed by a search strategist"
         />
         <Container className="relative z-10">
-          <Eyebrow number="00" light>SEO / Search Growth</Eyebrow>
+          <Eyebrow number="00" light>SEO services / Small business</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-3xl text-ivory">
-            SEO isn&apos;t a monthly checklist.
+            SEO Services for Small Business That Turn Searches into Leads
           </h1>
-          <p className="text-2xl md:text-3xl mt-4 max-w-2xl text-italic-fraunces text-ultra-soft leading-snug">
-            It&apos;s a search-growth system that gets smarter over time.
+          <p className="text-lg mt-6 max-w-2xl text-ivory/75 leading-relaxed">
+            Our SEO services for small businesses combine technical corrections, useful content, internal linking,
+            local search work and measurement. The scope starts with the searches your customers make and the actions
+            that matter after they reach the website.
           </p>
           <div className="mt-6 text-sm uppercase tracking-[0.2em] font-medium text-ivory/60">
             Diagnose first. Optimize second. Measure always.
@@ -322,7 +370,7 @@ export default function SeoPricingPage() {
           >
             <Eyebrow className="justify-center">Search growth plans</Eyebrow>
             <h2 className="text-display-lg mt-4">
-              Four levels of <span className="text-italic-fraunces text-ultra">search intelligence.</span>
+              SEO service options for <span className="text-italic-fraunces text-ultra">different starting points.</span>
             </h2>
             <Button variant="outline" size="md" onClick={() => setEnquiryOpen(true)} className="mt-6">
               Not sure which plan? Enquire About Pricing
@@ -827,6 +875,52 @@ export default function SeoPricingPage() {
               Find My Search Bottleneck <ArrowUpRight size={16} strokeWidth={1.5} />
             </Button>
           </motion.div>
+        </Container>
+      </Section>
+
+      <Section tone="ivory" spacing="lg">
+        <Container>
+          <div className="mx-auto max-w-4xl">
+            <Eyebrow>Website foundation</Eyebrow>
+            <h2 className="text-display-lg mt-4">SEO works better when the website explains the business clearly.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              Search work cannot compensate indefinitely for unclear services, difficult navigation or a weak enquiry
+              path. Buildcare Interiors began with referral-led visibility and needed a responsive website that
+              explained its construction services and provided an online contact route. The documented project created
+              that foundation. It does not include verified ranking, traffic or lead percentages, so we do not attach
+              invented numbers to it. For a small business, this is an important SEO lesson: useful pages, accessible
+              navigation and a clear next step must exist before additional visibility can create meaningful value.
+            </p>
+            <a
+              href="/case-studies/building-a-digital-presence-that-generates-qualified-construction-leads"
+              className="mt-7 inline-block link-underline text-ink"
+            >
+              Read the Buildcare Interiors website case study
+            </a>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="ivorySoft" spacing="lg">
+        <Container>
+          <div className="mx-auto max-w-4xl">
+            <Eyebrow>SEO pricing and questions</Eyebrow>
+            <h2 className="text-display-lg mt-4">What small businesses should know before choosing SEO services.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              SEO pricing changes with website size, competition, technical condition, content needs and the markets
+              being targeted. After a diagnostic, we provide a written scope that separates one-time corrections from
+              ongoing work. Businesses focused on a defined service area can also review our{' '}
+              <a href="/local-seo-services-for-small-business" className="link-underline text-ink">local SEO services for small business</a>.
+            </p>
+            <div className="mt-12 divide-y divide-hairline border-y border-hairline">
+              {SEO_FAQS.map((faq) => (
+                <article key={faq.question} className="py-7">
+                  <h3 className="text-xl font-medium">{faq.question}</h3>
+                  <p className="mt-3 leading-relaxed text-slate">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </Container>
       </Section>
 

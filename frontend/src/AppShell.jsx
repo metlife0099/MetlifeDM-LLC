@@ -10,7 +10,7 @@ import SmoothScrollProvider from '@/providers/SmoothScrollProvider.jsx';
 import ErrorBoundary from '@/components/ui/ErrorBoundary.jsx';
 import ClientOnly from '@/components/utils/ClientOnly.jsx';
 
-export default function AppShell({ RouterComponent, routerProps, queryClient, dehydratedState, helmetContext }) {
+export default function AppShell({ RouterComponent, routerProps, queryClient, dehydratedState, helmetContext, AppComponent = App }) {
   const Router = RouterComponent;
 
   return (
@@ -22,7 +22,7 @@ export default function AppShell({ RouterComponent, routerProps, queryClient, de
               <Router {...routerProps}>
                 <a href="#main-content" className="skip-link">Skip to main content</a>
                 <SmoothScrollProvider>
-                  <App />
+                  <AppComponent />
                   <ClientOnly>
                     <Toaster
                     position="bottom-center"

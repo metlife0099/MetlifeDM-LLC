@@ -16,7 +16,7 @@ import HomePage from '@/pages/HomePage.jsx';
 const AboutPage = lazy(() => import('@/pages/AboutPage.jsx'));
 const ServicesPage = lazy(() => import('@/pages/ServicesPage.jsx'));
 const ServiceDetailsPage = lazy(() => import('@/pages/ServiceDetailsPage.jsx'));
-const GrowthSolutionsPage = lazy(() => import('@/pages/GrowthSolutionsPage.jsx'));
+const WebsiteDesignSeoPage = lazy(() => import('@/pages/WebsiteDesignSeoPage.jsx'));
 const MiamiDigitalMarketingPage = lazy(() => import('@/pages/MiamiDigitalMarketingPage.jsx'));
 const DiagnosticPage = lazy(() => import('@/pages/DiagnosticPage.jsx'));
 const PascoPage = lazy(() => import('@/pages/PascoPage.jsx'));
@@ -26,6 +26,7 @@ const ProjectsPage = lazy(() => import('@/pages/ProjectsPage.jsx'));
 const SeoPricingPage = lazy(() => import('@/pages/SeoPricingPage.jsx'));
 const GoogleAdsPricingPage = lazy(() => import('@/pages/GoogleAdsPricingPage.jsx'));
 const SocialGrowthPage = lazy(() => import('@/pages/SocialGrowthPage.jsx'));
+const LocalSeoServicesPage = lazy(() => import('@/pages/LocalSeoServicesPage.jsx'));
 const PortfolioPage = lazy(() => import('@/pages/PortfolioPage.jsx'));
 const PortfolioDetailsPage = lazy(() => import('@/pages/PortfolioDetailsPage.jsx'));
 const CaseStudiesPage = lazy(() => import('@/pages/CaseStudiesPage.jsx'));
@@ -96,15 +97,12 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage.jsx'));
 const ForbiddenPage = lazy(() => import('@/pages/ForbiddenPage.jsx'));
 
 /* Helper: wrap lazy route in Suspense */
-const withSuspense = (Component, label) => (
-  <Suspense fallback={<PageLoader label={label} />}>
-    <Component />
-  </Suspense>
-);
+const withSuspense = (Component) => <Component />;
 
 export default function App() {
   return (
     <>
+    <Suspense fallback={<PageLoader label="Page" />}>
     <Routes>
       {/* ==================== PUBLIC ==================== */}
       <Route element={<Layout />}>
@@ -116,18 +114,24 @@ export default function App() {
 
         {/* Services + Solutions */}
         <Route path="services" element={withSuspense(ServicesPage, 'Services')} />
+        <Route path="services/search-engine-optimization-seo" element={withSuspense(SeoPricingPage, 'SEO Services')} />
+        <Route path="services/google-ads-analytics-management" element={withSuspense(GoogleAdsPricingPage, 'Google Ads Management')} />
+        <Route path="services/pay-per-click-ppc-advertising" element={<Navigate to="/services/google-ads-analytics-management" replace />} />
+        <Route path="services/professional-website-development-services" element={withSuspense(WebsiteDesignSeoPage, 'Website Design and SEO')} />
+        <Route path="services/social-media-marketing-advertising" element={withSuspense(SocialGrowthPage, 'Social Media Marketing')} />
         <Route path="services/:slug" element={withSuspense(ServiceDetailsPage, 'Service')} />
+        <Route path="local-seo-services-for-small-business" element={withSuspense(LocalSeoServicesPage, 'Local SEO Services')} />
         <Route path="pricing" element={<Navigate to="/services" replace />} />
-        <Route path="growth-solutions" element={withSuspense(GrowthSolutionsPage, 'Growth Solutions')} />
+        <Route path="growth-solutions" element={<Navigate to="/services/professional-website-development-services" replace />} />
         <Route path="miami-digital-marketing" element={withSuspense(MiamiDigitalMarketingPage, 'Miami Digital Marketing')} />
         <Route path="diagnostic" element={withSuspense(DiagnosticPage, 'Diagnostic')} />
         <Route path="pasco" element={withSuspense(PascoPage, 'PASCO')} />
         <Route path="control" element={withSuspense(ControlPage, 'Control')} />
         <Route path="customer-service" element={withSuspense(CustomerServicePage, 'Customer Service')} />
         <Route path="projects" element={withSuspense(ProjectsPage, 'Projects')} />
-        <Route path="seo" element={withSuspense(SeoPricingPage, 'SEO & Search Growth')} />
-        <Route path="google-ads" element={withSuspense(GoogleAdsPricingPage, 'Google Ads & Paid Growth')} />
-        <Route path="social-growth" element={withSuspense(SocialGrowthPage, 'Social Growth')} />
+        <Route path="seo" element={<Navigate to="/services/search-engine-optimization-seo" replace />} />
+        <Route path="google-ads" element={<Navigate to="/services/google-ads-analytics-management" replace />} />
+        <Route path="social-growth" element={<Navigate to="/services/social-media-marketing-advertising" replace />} />
 
         {/* Work */}
         <Route path="portfolio" element={withSuspense(PortfolioPage, 'Portfolio')} />
@@ -200,6 +204,7 @@ export default function App() {
         <Route path="security" element={withSuspense(SecurityPage, 'Security')} />
       </Route>
     </Routes>
+    </Suspense>
     <AnalyticsConsent />
     <ClientOnly>
       <CookieBanner />

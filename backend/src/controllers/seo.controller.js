@@ -18,6 +18,7 @@ const urlEntry = (loc, lastmod, changefreq = 'weekly', priority = 0.8) => `
 /* GET /sitemap.xml */
 export const sitemap = asyncHandler(async (req, res) => {
   const base = config.urls.client.replace(/\/+$/, '');
+  const retiredPageSlugs = new Set(['seo', 'google-ads', 'social-growth', 'growth-solutions']);
   const staticUrls = [
     { path: '/', priority: 1.0, changefreq: 'daily' },
     { path: '/about', priority: 0.7 },
@@ -28,14 +29,15 @@ export const sitemap = asyncHandler(async (req, res) => {
     { path: '/partners', priority: 0.8 },
     { path: '/blog', priority: 0.9, changefreq: 'daily' },
     { path: '/miami-digital-marketing', priority: 0.9, changefreq: 'weekly' },
+    { path: '/local-seo-services-for-small-business', priority: 0.9, changefreq: 'weekly' },
+    { path: '/services/search-engine-optimization-seo', priority: 0.9, changefreq: 'weekly' },
+    { path: '/services/google-ads-analytics-management', priority: 0.9, changefreq: 'weekly' },
+    { path: '/services/professional-website-development-services', priority: 0.9, changefreq: 'weekly' },
+    { path: '/services/social-media-marketing-advertising', priority: 0.9, changefreq: 'weekly' },
     { path: '/contact', priority: 0.7 },
     { path: '/consultation', priority: 0.7 },
     { path: '/careers', priority: 0.5 },
-    // Flagship growth and service pages
-    { path: '/growth-solutions', priority: 0.9, changefreq: 'weekly' },
-    { path: '/seo', priority: 0.9, changefreq: 'weekly' },
-    { path: '/google-ads', priority: 0.9, changefreq: 'weekly' },
-    { path: '/social-growth', priority: 0.9, changefreq: 'weekly' },
+    // Supporting product and diagnostic pages
     { path: '/customer-service', priority: 0.8, changefreq: 'weekly' },
     { path: '/projects', priority: 0.8, changefreq: 'weekly' },
     { path: '/diagnostic', priority: 0.8, changefreq: 'weekly' },
@@ -57,12 +59,19 @@ export const sitemap = asyncHandler(async (req, res) => {
 
   const entries = [
     ...staticUrls.map((u) => ({ loc: `${base}${u.path}`, changefreq: u.changefreq || 'weekly', priority: u.priority })),
-    ...services.map((item) => ({ loc: `${base}/services/${item.slug}`, lastmod: item.updatedAt, priority: 0.8 })),
+    ...services.map((item) => {
+      const canonicalSlug = item.slug === 'pay-per-click-ppc-advertising'
+        ? 'google-ads-analytics-management'
+        : item.slug;
+      return { loc: `${base}/services/${canonicalSlug}`, lastmod: item.updatedAt, priority: 0.8 };
+    }),
     ...blogs.map((item) => ({ loc: `${base}/blog/${item.slug}`, lastmod: item.updatedAt, priority: 0.7 })),
     ...portfolios.map((item) => ({ loc: `${base}/portfolio/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.6 })),
     ...caseStudies.map((item) => ({ loc: `${base}/case-studies/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.7 })),
     ...industries.map((item) => ({ loc: `${base}/industries/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.6 })),
-    ...pages.map((item) => ({ loc: `${base}/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.5 })),
+    ...pages
+      .filter((item) => !retiredPageSlugs.has(item.slug))
+      .map((item) => ({ loc: `${base}/${item.slug}`, lastmod: item.updatedAt, changefreq: 'monthly', priority: 0.5 })),
   ];
   const uniqueEntries = [...new Map(entries.map((entry) => [entry.loc, entry])).values()];
 

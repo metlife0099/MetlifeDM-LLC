@@ -7,6 +7,23 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     routes:
+      # Permanent URL consolidation. Keep redirects before every rewrite.
+      - type: redirect
+        source: /seo
+        destination: /services/search-engine-optimization-seo
+      - type: redirect
+        source: /google-ads
+        destination: /services/google-ads-analytics-management
+      - type: redirect
+        source: /services/pay-per-click-ppc-advertising
+        destination: /services/google-ads-analytics-management
+      - type: redirect
+        source: /social-growth
+        destination: /services/social-media-marketing-advertising
+      - type: redirect
+        source: /growth-solutions
+        destination: /services/professional-website-development-services
+
       # Proxy browser API requests before applying any HTML route mapping.
       - type: rewrite
         source: /api/*
@@ -27,11 +44,23 @@ services:
         source: /services
         destination: /services.html
       - type: rewrite
+        source: /services/search-engine-optimization-seo
+        destination: /services/search-engine-optimization-seo.html
+      - type: rewrite
+        source: /services/google-ads-analytics-management
+        destination: /services/google-ads-analytics-management.html
+      - type: rewrite
+        source: /services/professional-website-development-services
+        destination: /services/professional-website-development-services.html
+      - type: rewrite
+        source: /services/social-media-marketing-advertising
+        destination: /services/social-media-marketing-advertising.html
+      - type: rewrite
+        source: /local-seo-services-for-small-business
+        destination: /local-seo-services-for-small-business.html
+      - type: rewrite
         source: /miami-digital-marketing
         destination: /miami-digital-marketing.html
-      - type: rewrite
-        source: /growth-solutions
-        destination: /growth-solutions.html
       - type: rewrite
         source: /diagnostic
         destination: /diagnostic.html
@@ -47,15 +76,6 @@ services:
       - type: rewrite
         source: /projects
         destination: /projects.html
-      - type: rewrite
-        source: /seo
-        destination: /seo.html
-      - type: rewrite
-        source: /google-ads
-        destination: /google-ads.html
-      - type: rewrite
-        source: /social-growth
-        destination: /social-growth.html
       - type: rewrite
         source: /portfolio
         destination: /portfolio.html

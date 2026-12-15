@@ -31,7 +31,7 @@ const titleContext = (pathname) => {
 };
 
 const detailQualifier = (pathname) => {
-  if (pathname.startsWith('/services/')) return ' | Miami';
+  if (pathname.startsWith('/services/')) return ' | USA';
   if (pathname.startsWith('/industries/')) return ' | Industry';
   if (pathname.startsWith('/portfolio/')) return ' | Project';
   if (pathname.startsWith('/case-studies/')) return ' | Case Study';

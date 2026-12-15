@@ -136,6 +136,29 @@ const DONT_PROMISE = [
   'Posting just to “stay active”', 'Random trends that damage brand positioning',
 ];
 
+const SOCIAL_MEDIA_FAQS = [
+  {
+    question: 'What does social media marketing for a small business include?',
+    answer: 'A scope can include audience research, channel planning, content themes, production support, publishing, community guidance, paid campaign coordination and reporting. The mix depends on the business goal and internal capacity.',
+  },
+  {
+    question: 'Which social platforms should my business use?',
+    answer: 'The right platforms depend on where customers spend time and how they evaluate the offer. A business does not need to publish everywhere. We prioritize the channels the team can support with useful content and appropriate follow-up.',
+  },
+  {
+    question: 'How much does social media marketing cost?',
+    answer: 'Cost depends on platform count, publishing frequency, creative requirements, paid campaigns, community support and approval workflow. We provide a written scope after confirming who creates assets and who manages responses.',
+  },
+  {
+    question: 'Can you guarantee followers or viral posts?',
+    answer: 'No. Audience behavior and platform distribution cannot be guaranteed. We focus on consistent positioning, useful content, qualified engagement and measurable actions instead of purchased followers or unsupported promises.',
+  },
+  {
+    question: 'Do social media ads require a separate budget?',
+    answer: 'Yes. Media spend paid to the platform is separate from strategy, creative and management fees. The proposal identifies both costs when paid campaigns are included.',
+  },
+];
+
 /**
  * One Social Growth plan card — collapsed feature list (teaser + expand),
  * plus the "Best for" and "Focus" context this page's plans need.
@@ -288,12 +311,31 @@ export default function SocialGrowthPage() {
   return (
     <>
       <Seo
-        title="Social Media Growth Services"
-        description="Build an audience that moves with social strategy, content systems, campaign integration, customer journeys and measurement from MetlifeDM."
-        keywords="social media marketing agency, social media strategy, content marketing, audience growth, Instagram marketing agency, social media lead generation, Miami social media agency"
-        jsonLd={
-          PUBLIC_PRICING_VISIBLE && plans.length > 0
-            ? {
+        title="Social Media Marketing for Small Business"
+        absoluteTitle="Social Media Marketing for Small Business | MetlifeDM"
+        description="Social media marketing for US small businesses, with practical content planning, campaign support and measurement connected to customer journeys."
+        canonical="/services/social-media-marketing-advertising"
+        keywords="social media marketing for small business, social media strategy, content planning, paid social campaigns, social media lead generation"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'Social Media Marketing for Small Business',
+            url: 'https://www.metlifedm.com/services/social-media-marketing-advertising',
+            provider: { '@id': 'https://www.metlifedm.com/#organization' },
+            areaServed: { '@type': 'Country', name: 'United States' },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: SOCIAL_MEDIA_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+          ...(PUBLIC_PRICING_VISIBLE && plans.length > 0
+            ? [{
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
                 itemListElement: plans.map((plan, i) => ({
@@ -307,9 +349,9 @@ export default function SocialGrowthPage() {
                     offers: { '@type': 'Offer', price: plan.price, priceCurrency: plan.currency || 'USD' },
                   },
                 })),
-              }
-            : undefined
-        }
+              }]
+            : []),
+        ]}
       />
 
       {/* ============================================================ */}
@@ -318,19 +360,17 @@ export default function SocialGrowthPage() {
       <Section tone="ink" spacing="lg" divider={false} className="relative">
         <HeroImage
           src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1920&q=80&auto=format&fit=crop"
-          alt="A social audience actively engaging with a brand"
+          alt="Social media marketing content being planned for a small business"
         />
         <Container className="relative z-10">
-          <Eyebrow number="00" light>Social Growth</Eyebrow>
+          <Eyebrow number="00" light>Social media marketing / Small business</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            Don&apos;t just post.
-            <br />
-            <span className="text-italic-fraunces text-ultra-soft">Build an audience that moves.</span>
+            Social Media Marketing That Supports <span className="text-italic-fraunces text-ultra-soft">Real Business Goals</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            Your social media shouldn&apos;t exist to fill a content calendar. It should help people discover,
-            understand, trust, engage, enquire, buy and return. We build social systems around the business — not
-            just around Instagram.
+            Social media marketing for small businesses should do more than fill a content calendar. We plan content
+            and campaigns around how people discover the business, understand the offer, build trust and move toward
+            an enquiry or purchase.
           </p>
 
           <motion.div
@@ -908,6 +948,33 @@ export default function SocialGrowthPage() {
         </Container>
       </Section>
       )}
+
+      <Section tone="ivorySoft" spacing="lg">
+        <Container>
+          <div className="mx-auto max-w-4xl">
+            <Eyebrow>Social media pricing and questions</Eyebrow>
+            <h2 className="text-display-lg mt-4">Plan the channels, content and workload before setting a fee.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              Social media pricing depends on the number of platforms, publishing frequency, creative production,
+              approval process and whether paid campaigns or community support are included. The proposal identifies
+              what MetlifeDM produces and what the client must supply.
+            </p>
+            <p className="mt-4 leading-relaxed text-slate">
+              We also confirm who monitors comments and messages, how quickly enquiries should be routed and which
+              website or contact experience supports the campaign. Those operational details often matter more than
+              adding another weekly post.
+            </p>
+            <div className="mt-12 divide-y divide-hairline border-y border-hairline">
+              {SOCIAL_MEDIA_FAQS.map((faq) => (
+                <article key={faq.question} className="py-7">
+                  <h3 className="text-xl font-medium">{faq.question}</h3>
+                  <p className="mt-3 leading-relaxed text-slate">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       {/* ============================================================ */}
       {/* FINAL CTA                                                     */}

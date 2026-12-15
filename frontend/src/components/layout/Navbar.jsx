@@ -31,7 +31,7 @@ const NAV_ICONS = {
 // scrolls past, then solidifies like everywhere else.
 const DARK_HERO_ROUTES = new Set([
   '/', '/about', '/services', '/industries', '/portfolio', '/case-studies',
-  '/growth-solutions', '/miami-digital-marketing', '/diagnostic', '/pasco', '/control', '/customer-service', '/projects', '/seo', '/google-ads', '/social-growth',
+  '/local-seo-services-for-small-business', '/miami-digital-marketing', '/diagnostic', '/pasco', '/control', '/customer-service', '/projects',
   '/partners', '/blog', '/testimonials', '/faq', '/careers', '/contact', '/consultation',
 ]);
 const DARK_HERO_PREFIXES = ['/services/'];

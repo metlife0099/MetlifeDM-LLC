@@ -35,7 +35,7 @@ const SOLUTIONS = [
     title: 'Google Ads and PPC management',
     description: 'Reach people actively searching for construction services while controlling locations, search terms, landing pages and conversion measurement.',
     label: 'See Google Ads and PPC management',
-    href: '/services/pay-per-click-ppc-advertising',
+    href: '/services/google-ads-analytics-management',
   },
   {
     title: 'Construction website development',

@@ -44,10 +44,10 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Agency in Miami"
-        absoluteTitle="Digital Marketing Agency in Miami | MetlifeDM"
-        description="MetlifeDM helps Miami businesses grow with SEO, Google Ads, social media marketing and professional website development. Let's build your digital growth strategy."
-        keywords="Digital Marketing Agency in Miami, Miami Digital Marketing Company, Digital Marketing Agency Near Me, Online Marketing Agency Miami, Digital Marketing for Businesses"
+        title="Digital Marketing Services for Small Business"
+        absoluteTitle="Digital Marketing Services for Small Business | MetlifeDM"
+        description="Digital marketing services for small businesses across the US, including SEO, Google Ads, social media and websites built around practical business goals."
+        keywords="digital marketing services for small business, small business digital marketing, SEO services for small business, Google Ads management, website design and SEO services"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
@@ -75,8 +75,8 @@ export default function HomePage() {
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                 className="text-display-hero mt-8 text-ivory"
               >
-                Digital Marketing Agency Helping{' '}
-                <span className="text-italic-fraunces text-ultra-soft">Miami Businesses Grow</span>
+                Digital Marketing Services for{' '}
+                <span className="text-italic-fraunces text-ultra-soft">Small Businesses Across the US</span>
               </motion.h1>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -92,7 +92,7 @@ export default function HomePage() {
                 transition={{ duration: 1, delay: 0.3 }}
                 className="mt-8 max-w-xl text-lg text-ivory/75 leading-relaxed"
               >
-                MetlifeDM helps Miami and US businesses identify where their digital customer journey is breaking
+                MetlifeDM provides digital marketing services for small businesses across the US. We identify where the customer journey is breaking
                 down. We then prioritize the SEO, paid media, content, website or operational work most likely to
                 address that problem.
               </motion.p>
@@ -189,9 +189,10 @@ export default function HomePage() {
             <p className="text-mono text-xs uppercase tracking-widest text-slate mb-4">Explore core services</p>
             <div className="flex flex-wrap gap-x-8 gap-y-3">
               <Link to="/services/search-engine-optimization-seo" className="text-sm text-ink link-underline">SEO Services</Link>
-              <Link to="/services/pay-per-click-ppc-advertising" className="text-sm text-ink link-underline">Google Ads &amp; PPC Management</Link>
+              <Link to="/services/google-ads-analytics-management" className="text-sm text-ink link-underline">Google Ads Management Services</Link>
               <Link to="/services/social-media-marketing-advertising" className="text-sm text-ink link-underline">Social Media Marketing</Link>
-              <Link to="/services/professional-website-development-services" className="text-sm text-ink link-underline">Website Development</Link>
+              <Link to="/services/professional-website-development-services" className="text-sm text-ink link-underline">Website Design and SEO Services</Link>
+              <Link to="/local-seo-services-for-small-business" className="text-sm text-ink link-underline">Local SEO Services for Small Business</Link>
             </div>
           </nav>
         </Container>

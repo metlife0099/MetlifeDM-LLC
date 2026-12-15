@@ -33,10 +33,10 @@ const TRUST_POINTS = [
  * tables, diagnostics, guarantees) beyond the generic service detail page —
  * link straight there instead when one exists. */
 const FLAGSHIP_PAGES = {
-  'professional-website-development-services': '/growth-solutions',
-  'search-engine-optimization-seo': '/seo',
-  'pay-per-click-ppc-advertising': '/google-ads',
-  'social-media-marketing-advertising': '/social-growth',
+  'professional-website-development-services': '/services/professional-website-development-services',
+  'search-engine-optimization-seo': '/services/search-engine-optimization-seo',
+  'pay-per-click-ppc-advertising': '/services/google-ads-analytics-management',
+  'social-media-marketing-advertising': '/services/social-media-marketing-advertising',
 };
 
 /* One-time diagnostic products are sold standalone in the database, but on

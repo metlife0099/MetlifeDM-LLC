@@ -3,13 +3,33 @@ import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
 const SITE_URL = 'https://www.metlifedm.com';
-const priorityRoutes = ['/', '/services', '/miami-digital-marketing', '/about', '/industries', '/portfolio', '/blog'];
+const priorityRoutes = [
+  '/',
+  '/services',
+  '/services/search-engine-optimization-seo',
+  '/services/google-ads-analytics-management',
+  '/services/professional-website-development-services',
+  '/services/social-media-marketing-advertising',
+  '/local-seo-services-for-small-business',
+  '/miami-digital-marketing',
+  '/about',
+  '/industries',
+  '/portfolio',
+  '/blog',
+];
 const failures = [];
 const titles = new Map();
 const descriptions = new Map();
 const primaryHeadings = new Map();
 
 const count = (html, pattern) => (html.match(pattern) || []).length;
+const visibleText = (html) => html
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&(?:[a-z]+|#\d+);/gi, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
 const routeFile = (route) => route === '/'
   ? path.join(DIST_DIR, 'index.html')
   : path.join(DIST_DIR, route.slice(1), 'index.html');
@@ -60,6 +80,8 @@ for (const route of generatedRoutes) {
     [html.includes('data-prerendered'), 'must contain the prerender marker'],
     [html.includes('__REACT_QUERY_STATE__'), 'must contain dehydrated query state'],
     [!html.includes('data-static-shell'), 'must not contain the obsolete fallback shell'],
+    [!/<template\s+id=["']B:/i.test(html), 'must not leave lazy route content behind a Suspense fallback'],
+    [!html.includes('$RB=') && !html.includes('$RC=') && !html.includes('$RV='), 'must not require React streaming scripts to reveal static content'],
     [!/lorem ipsum|coming soon|placeholder content/i.test(html), 'must not contain placeholder content'],
   ];
 
@@ -104,9 +126,10 @@ const homepageHtml = await readFile(routeFile('/'), 'utf8');
 for (const [html, href, label, message] of [
   [homepageHtml, '/services', 'Explore Our Digital Marketing Services', '/: missing prominent Services hub link'],
   [homepageHtml, '/services/search-engine-optimization-seo', 'SEO Services', '/: missing SEO service link'],
-  [homepageHtml, '/services/pay-per-click-ppc-advertising', 'Google Ads &amp; PPC Management', '/: missing paid media service link'],
+  [homepageHtml, '/services/google-ads-analytics-management', 'Google Ads Management Services', '/: missing paid media service link'],
   [homepageHtml, '/services/social-media-marketing-advertising', 'Social Media Marketing', '/: missing social media service link'],
-  [homepageHtml, '/services/professional-website-development-services', 'Website Development', '/: missing website development link'],
+  [homepageHtml, '/services/professional-website-development-services', 'Website Design and SEO Services', '/: missing website development link'],
+  [homepageHtml, '/local-seo-services-for-small-business', 'Local SEO Services for Small Business', '/: missing local SEO service link'],
   [servicesHtml, '/', 'Discover MetlifeDM', '/services: missing contextual homepage link'],
   [servicesHtml, '/services', 'All Digital Marketing Services', '/services: missing footer Services hub link'],
 ]) {
@@ -137,7 +160,7 @@ const constructionChecks = [
   [count(constructionHtml, /<h1\b/gi) === 1, 'must contain exactly one construction H1'],
   [count(constructionHtml, /<h2\b/gi) >= 6, 'must contain complete construction content sections'],
   [constructionHtml.includes('href="/services/search-engine-optimization-seo"'), 'must link to construction SEO services'],
-  [constructionHtml.includes('href="/services/pay-per-click-ppc-advertising"'), 'must link to Google Ads and PPC services'],
+  [constructionHtml.includes('href="/services/google-ads-analytics-management"'), 'must link to Google Ads management services'],
   [constructionHtml.includes('href="/services/professional-website-development-services"'), 'must link to website development services'],
   [constructionHtml.includes('href="/consultation"'), 'must link to the construction consultation'],
   [constructionHtml.includes('building-a-digital-presence-that-generates-qualified-construction-leads'), 'must link to the genuine construction case study'],
@@ -148,10 +171,69 @@ for (const [passed, message] of constructionChecks) {
   if (!passed) failures.push(`/industries/construction: ${message}`);
 }
 
+const researchedPages = [
+  {
+    route: '/',
+    title: 'Digital Marketing Services for Small Business | MetlifeDM',
+    h1: 'Digital Marketing Services for Small Businesses Across the US',
+    phrase: 'digital marketing services for small businesses',
+  },
+  {
+    route: '/services/search-engine-optimization-seo',
+    title: 'SEO Services for Small Business | MetlifeDM',
+    h1: 'SEO Services for Small Business That Turn Searches into Leads',
+    phrase: 'SEO services for small businesses',
+  },
+  {
+    route: '/services/google-ads-analytics-management',
+    title: 'Google Ads Management Services | MetlifeDM',
+    h1: 'Google Ads Management Services That Track Every Dollar',
+    phrase: 'Google Ads management services',
+  },
+  {
+    route: '/services/professional-website-development-services',
+    title: 'Website Design and SEO Services | MetlifeDM',
+    h1: 'Website Design and SEO Services Built to Convert',
+    phrase: 'Website design and SEO services',
+  },
+  {
+    route: '/local-seo-services-for-small-business',
+    title: 'Local SEO Services for Small Business | MetlifeDM',
+    h1: 'Local SEO Services for Small Businesses',
+    phrase: 'Local SEO services for small businesses',
+  },
+];
+for (const page of researchedPages) {
+  const html = await readFile(routeFile(page.route), 'utf8');
+  const mainHtml = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  const heroEnd = html.indexOf('</section>');
+  const openingContent = heroEnd > 0 ? html.slice(0, heroEnd) : html;
+  const pageH1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() || '';
+  const pageChecks = [
+    [html.includes(`<title>${page.title}</title>`), `must use researched title ${page.title}`],
+    [pageH1 === page.h1, `must use researched H1 ${page.h1}`],
+    [openingContent.toLowerCase().includes(page.phrase.toLowerCase()), `must use ${page.phrase} in the opening content`],
+    [count(html, /<h1\b/gi) === 1, 'must contain exactly one H1'],
+    [mainHtml.includes('<h1'), 'must render the H1 visibly inside main without JavaScript'],
+    [visibleText(mainHtml).split(/\s+/).filter(Boolean).length >= 800, 'must contain at least 800 words of visible main content'],
+  ];
+  for (const [passed, message] of pageChecks) {
+    if (!passed) failures.push(`${page.route}: ${message}`);
+  }
+}
+
 const sitemap = await readFile(path.join(DIST_DIR, 'sitemap-fallback.xml'), 'utf8');
 for (const route of priorityRoutes) {
   const url = `${SITE_URL}${route}`;
   if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap-fallback.xml: missing ${url}`);
+}
+for (const retiredRoute of ['/seo', '/google-ads', '/social-growth', '/growth-solutions', '/services/pay-per-click-ppc-advertising']) {
+  if (sitemap.includes(`<loc>${SITE_URL}${retiredRoute}</loc>`)) {
+    failures.push(`sitemap-fallback.xml: retired URL must be removed: ${retiredRoute}`);
+  }
 }
 
 for (const edgePath of ['sitemap.xml', 'robots.txt']) {
@@ -171,12 +253,29 @@ for (const [source, destination] of [
   const routeRule = new RegExp(`source:\\s*${source.replaceAll('.', '\\.')}\\s+destination:\\s*${destination.replaceAll('.', '\\.')}`);
   if (!routeRule.test(renderConfig)) failures.push(`render.yaml: missing backend rewrite for ${source}`);
 }
+for (const [source, destination] of [
+  ['/seo', '/services/search-engine-optimization-seo'],
+  ['/google-ads', '/services/google-ads-analytics-management'],
+  ['/services/pay-per-click-ppc-advertising', '/services/google-ads-analytics-management'],
+  ['/social-growth', '/services/social-media-marketing-advertising'],
+  ['/growth-solutions', '/services/professional-website-development-services'],
+]) {
+  const escapedSource = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escapedDestination = destination.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const routeRule = new RegExp(`type:\\s*redirect\\s+source:\\s*${escapedSource}\\s+destination:\\s*${escapedDestination}`);
+  if (!routeRule.test(renderConfig)) failures.push(`render.yaml: missing permanent redirect from ${source} to ${destination}`);
+}
 for (const route of generatedRoutes.filter((candidate) => candidate !== '/' && candidate.split('/').filter(Boolean).length === 1)) {
   const escapedRoute = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const routeRule = new RegExp(`source:\\s*${escapedRoute}\\s+destination:\\s*${escapedRoute}\\.html`);
   if (!routeRule.test(renderConfig)) {
     failures.push(`render.yaml: missing explicit ${route} to ${route}.html rewrite`);
   }
+}
+for (const route of priorityRoutes.filter((candidate) => candidate.split('/').filter(Boolean).length > 1)) {
+  const escapedRoute = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const routeRule = new RegExp(`source:\\s*${escapedRoute}\\s+destination:\\s*${escapedRoute}\\.html`);
+  if (!routeRule.test(renderConfig)) failures.push(`render.yaml: missing explicit prerender rewrite for ${route}`);
 }
 if (/source:\s*\/\*[\s\S]*?destination:\s*\/index\.html/.test(renderConfig)) {
   failures.push('render.yaml: catch-all homepage rewrite would override route-specific SSG documents');

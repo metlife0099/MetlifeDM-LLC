@@ -10,19 +10,19 @@ const services = [
     icon: Search,
     title: 'Miami SEO and local search',
     description: 'Technical SEO, service-area content, local intent research and conversion paths built around how Miami customers search.',
-    href: '/seo',
+    href: '/services/search-engine-optimization-seo',
   },
   {
     icon: Target,
     title: 'Google Ads and paid growth',
     description: 'Search campaigns, landing pages, measurement and lead-quality feedback designed to turn local demand into qualified enquiries.',
-    href: '/google-ads',
+    href: '/services/google-ads-analytics-management',
   },
   {
     icon: Users,
     title: 'Social growth',
     description: 'Content and campaign systems that help Miami brands build attention, trust and a clearer path from audience to customer.',
-    href: '/social-growth',
+    href: '/services/social-media-marketing-advertising',
   },
   {
     icon: Code2,
