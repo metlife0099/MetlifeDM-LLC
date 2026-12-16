@@ -10,6 +10,25 @@ import { contentApi } from '@/api/index.js';
 import { SERVICE_CATEGORIES } from '@/utils/constants.js';
 import { cn } from '@/utils/format.js';
 
+const SERVICES_FAQS = [
+  {
+    question: 'What makes a digital marketing service affordable for a small business?',
+    answer: 'Affordable should mean the scope matches the commercial priority and available resources. It does not mean choosing the cheapest package. We identify the most important constraint first and explain what is included before work begins.',
+  },
+  {
+    question: 'Do we need SEO, Google Ads and social media at the same time?',
+    answer: 'Not always. A local service business may need search visibility and a better enquiry path before adding social campaigns. Another business may use Google Ads to capture existing demand while SEO develops. The recommendation depends on the customer journey and the immediate goal.',
+  },
+  {
+    question: 'Can MetlifeDM work with our existing website or marketing team?',
+    answer: 'Yes. A scope can focus on a specific gap such as technical SEO, campaign management, analytics or landing-page improvements. Responsibilities and approval steps are documented so internal staff and external specialists can work from the same plan.',
+  },
+  {
+    question: 'How is a small business marketing scope priced?',
+    answer: 'Pricing depends on the channels involved, current condition, target markets, content or development workload and reporting requirements. We review those factors first and provide a written scope instead of using one package for every business.',
+  },
+];
+
 export default function ServicesPage() {
   const [search, setSearch] = useSearchParams();
   const category = search.get('category') || '';
@@ -30,16 +49,16 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Small Business Digital Marketing Services"
-        absoluteTitle="Small Business Digital Marketing Services | MetlifeDM"
-        description="Explore practical digital marketing services for US small businesses, including SEO, Google Ads, social media, website design and conversion measurement."
-        keywords="small business digital marketing services, SEO services for small business, Google Ads management services, social media marketing, website design and SEO services"
+        title="Affordable Digital Marketing Services"
+        absoluteTitle="Affordable Digital Marketing Services | MetlifeDM"
+        description="Affordable digital marketing agency services for small business owners across the US, with clear scopes for SEO, Google Ads, social media and websites."
+        keywords="affordable digital marketing agency services for small business owners, small business digital marketing services, SEO services for small businesses, Google Ads management services, social media marketing services"
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
             '@id': 'https://www.metlifedm.com/services#service',
-            name: 'Small Business Digital Marketing Services',
+            name: 'Affordable Digital Marketing Agency Services for Small Business Owners',
             serviceType: 'Digital marketing strategy and execution',
             url: 'https://www.metlifedm.com/services',
             provider: { '@id': 'https://www.metlifedm.com/#organization' },
@@ -55,25 +74,34 @@ export default function ServicesPage() {
               { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.metlifedm.com/services' },
             ],
           },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: SERVICES_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
         ]}
       />
 
       <Section tone="ink" spacing="lg" divider={false} className="relative">
         <HeroImage
           src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&q=80&auto=format&fit=crop"
-          alt="Live campaign analytics dashboard"
+          alt="Small business team reviewing affordable digital marketing services and campaign data"
         />
         <Container className="relative z-10">
           <Eyebrow number="00" light>Digital marketing services</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            Digital Marketing Services Built for{' '}
-            <span className="text-italic-fraunces text-ultra-soft">Small Business Growth</span>
+            Affordable Digital Marketing Agency Services for{' '}
+            <span className="text-italic-fraunces text-ultra-soft">Small Business Owners</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            Our digital marketing services help small businesses across the US improve how customers discover,
-            evaluate and contact them. We begin by understanding the commercial goal, the audience and the point where potential customers are
-            being lost. That may lead to SEO, paid advertising, social media, website development or a coordinated
-            plan across several channels. Prefer to start with your industry instead?{' '}
+            Our affordable digital marketing agency services for small business owners are built around a defined
+            problem and a practical scope. We begin by understanding the commercial goal, the audience and the point
+            where potential customers are being lost. That may lead to SEO, paid advertising, social media, website
+            development or a coordinated plan across several channels. Prefer to start with your industry instead?{' '}
             <Link to="/industries" className="link-underline text-ivory">See industry playbooks</Link>.
           </p>
           <p className="text-ivory/75 mt-5 max-w-xl leading-relaxed">
@@ -81,6 +109,113 @@ export default function ServicesPage() {
             <Link to="/" className="link-underline text-ivory">Discover MetlifeDM</Link>{' '}
             and learn how our team plans and delivers digital marketing work.
           </p>
+        </Container>
+      </Section>
+
+      <Section tone="white" spacing="lg">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <div>
+              <Eyebrow number="02">Practical investment</Eyebrow>
+              <h2 className="text-display-lg mt-4">Affordable digital marketing starts with the right scope.</h2>
+            </div>
+            <div className="space-y-6 text-lg leading-relaxed text-slate">
+              <p>
+                Small business owners often receive proposals that include every available channel. That can create a
+                large monthly commitment without explaining which work addresses the immediate problem. We take a
+                narrower view first. If customers cannot find the business in search, the initial priority may be{' '}
+                <Link to="/services/search-engine-optimization-seo" className="link-underline text-ink">SEO services for small businesses</Link>.
+                If demand already exists and the business needs qualified enquiries sooner,{' '}
+                <Link to="/services/google-ads-analytics-management" className="link-underline text-ink">Google Ads management services</Link>{' '}
+                may deserve attention first.
+              </p>
+              <p>
+                Affordability is about sequencing work responsibly. A clear scope shows what the team will deliver,
+                what the business must provide and how progress will be reviewed. It also prevents unrelated tasks
+                from consuming the budget. We do not describe a service as affordable by hiding necessary work or
+                promising results that cannot be verified.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="ivory" spacing="lg">
+        <Container>
+          <div className="max-w-3xl">
+            <Eyebrow number="03">Who we help</Eyebrow>
+            <h2 className="text-display-lg mt-4">Digital marketing services for businesses with real operating constraints.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              Our work is suited to owner-led companies and growing teams that need experienced execution without
+              building a full in-house department. Common challenges include an outdated website, inconsistent lead
+              flow, unclear campaign tracking, weak local visibility or several vendors working without shared goals.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-px border border-hairline bg-hairline md:grid-cols-3">
+            {[
+              ['Local service businesses', 'For contractors, professional services and appointment-based businesses that need stronger local visibility and a clearer route from search to enquiry.'],
+              ['Growing small businesses', 'For teams that have proven demand but need better campaign structure, content, measurement or website support before increasing investment.'],
+              ['Businesses correcting past work', 'For owners dealing with poor tracking, disconnected vendors, thin content or campaigns that report activity without explaining business impact.'],
+            ].map(([title, copy]) => (
+              <article key={title} className="bg-ivory p-8">
+                <h3 className="text-xl font-medium">{title}</h3>
+                <p className="mt-4 leading-relaxed text-slate">{copy}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white" spacing="lg">
+        <Container>
+          <div className="max-w-3xl">
+            <Eyebrow number="04">How the work begins</Eyebrow>
+            <h2 className="text-display-lg mt-4">A focused plan before ongoing marketing activity.</h2>
+          </div>
+          <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['01', 'Understand the business', 'We discuss the offer, customers, sales process, geography, current marketing and the outcome the business needs.'],
+              ['02', 'Review the customer journey', 'We examine how people discover the company, what they see next and where tracking or conversion problems appear.'],
+              ['03', 'Prioritize the work', 'We separate urgent corrections from longer-term opportunities and recommend the channels that fit the current stage.'],
+              ['04', 'Deliver and review', 'The approved scope defines responsibilities, deliverables and the review process. Future work is based on evidence from the completed activity.'],
+            ].map(([number, title, copy]) => (
+              <li key={number} className="border-t border-ink pt-5">
+                <span className="text-mono text-xs text-ultra">{number}</span>
+                <h3 className="mt-4 text-xl font-medium">{title}</h3>
+                <p className="mt-3 leading-relaxed text-slate">{copy}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-12 max-w-3xl text-lg leading-relaxed text-slate">
+            The final mix may include{' '}
+            <Link to="/services/social-media-marketing-advertising" className="link-underline text-ink">social media marketing services for small businesses</Link>,{' '}
+            <Link to="/services/professional-website-development-services" className="link-underline text-ink">website design and SEO services</Link>{' '}
+            or <Link to="/local-seo-services-for-small-business" className="link-underline text-ink">local SEO services</Link>.
+            Each recommendation must connect to a specific audience or business problem.
+          </p>
+        </Container>
+      </Section>
+
+      <Section tone="ivory" spacing="lg">
+        <Container>
+          <div className="mx-auto max-w-4xl">
+            <Eyebrow number="05">Scope and pricing questions</Eyebrow>
+            <h2 className="text-display-lg mt-4">What small business owners should ask before choosing an agency.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              Ask what is included, who completes the work, what access is required and how decisions will be
+              explained. A useful proposal should distinguish media spend from management fees and one-time setup
+              from ongoing delivery. It should also state when additional content, development or creative work is
+              outside the scope. Those details make different proposals easier to compare.
+            </p>
+            <div className="mt-12 divide-y divide-hairline border-y border-hairline">
+              {SERVICES_FAQS.map((faq) => (
+                <article key={faq.question} className="py-7">
+                  <h3 className="text-xl font-medium">{faq.question}</h3>
+                  <p className="mt-3 leading-relaxed text-slate">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </Container>
       </Section>
 

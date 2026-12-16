@@ -125,9 +125,9 @@ const servicesHtml = await readFile(routeFile('/services'), 'utf8');
 const homepageHtml = await readFile(routeFile('/'), 'utf8');
 for (const [html, href, label, message] of [
   [homepageHtml, '/services', 'Explore Our Digital Marketing Services', '/: missing prominent Services hub link'],
-  [homepageHtml, '/services/search-engine-optimization-seo', 'SEO Services', '/: missing SEO service link'],
+  [homepageHtml, '/services/search-engine-optimization-seo', 'SEO Services for Small Businesses', '/: missing SEO service link'],
   [homepageHtml, '/services/google-ads-analytics-management', 'Google Ads Management Services', '/: missing paid media service link'],
-  [homepageHtml, '/services/social-media-marketing-advertising', 'Social Media Marketing', '/: missing social media service link'],
+  [homepageHtml, '/services/social-media-marketing-advertising', 'Social Media Marketing Services for Small Businesses', '/: missing social media service link'],
   [homepageHtml, '/services/professional-website-development-services', 'Website Design and SEO Services', '/: missing website development link'],
   [homepageHtml, '/local-seo-services-for-small-business', 'Local SEO Services for Small Business', '/: missing local SEO service link'],
   [servicesHtml, '/', 'Discover MetlifeDM', '/services: missing contextual homepage link'],
@@ -179,9 +179,15 @@ const researchedPages = [
     phrase: 'digital marketing services for small businesses',
   },
   {
+    route: '/services',
+    title: 'Affordable Digital Marketing Services | MetlifeDM',
+    h1: 'Affordable Digital Marketing Agency Services for Small Business Owners',
+    phrase: 'affordable digital marketing agency services for small business owners',
+  },
+  {
     route: '/services/search-engine-optimization-seo',
-    title: 'SEO Services for Small Business | MetlifeDM',
-    h1: 'SEO Services for Small Business That Turn Searches into Leads',
+    title: 'SEO Services for Small Businesses | MetlifeDM',
+    h1: 'SEO Services for Small Businesses That Turn Searches into Leads',
     phrase: 'SEO services for small businesses',
   },
   {
@@ -189,6 +195,12 @@ const researchedPages = [
     title: 'Google Ads Management Services | MetlifeDM',
     h1: 'Google Ads Management Services That Track Every Dollar',
     phrase: 'Google Ads management services',
+  },
+  {
+    route: '/services/social-media-marketing-advertising',
+    title: 'Social Media Marketing Services for Small Businesses',
+    h1: 'Social Media Marketing Services for Small Businesses',
+    phrase: 'social media marketing services for small businesses',
   },
   {
     route: '/services/professional-website-development-services',
@@ -222,6 +234,13 @@ for (const page of researchedPages) {
   ];
   for (const [passed, message] of pageChecks) {
     if (!passed) failures.push(`${page.route}: ${message}`);
+  }
+}
+
+const googleAdsHtml = await readFile(routeFile('/services/google-ads-analytics-management'), 'utf8');
+for (const phrase of ['Google Ads management service', 'Google Ad management services']) {
+  if (!googleAdsHtml.toLowerCase().includes(phrase.toLowerCase())) {
+    failures.push(`/services/google-ads-analytics-management: missing related phrase ${phrase}`);
   }
 }
 

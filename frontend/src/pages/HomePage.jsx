@@ -188,9 +188,9 @@ export default function HomePage() {
           <nav aria-label="Explore core digital marketing services" className="mt-10 border-t border-hairline pt-8">
             <p className="text-mono text-xs uppercase tracking-widest text-slate mb-4">Explore core services</p>
             <div className="flex flex-wrap gap-x-8 gap-y-3">
-              <Link to="/services/search-engine-optimization-seo" className="text-sm text-ink link-underline">SEO Services</Link>
+              <Link to="/services/search-engine-optimization-seo" className="text-sm text-ink link-underline">SEO Services for Small Businesses</Link>
               <Link to="/services/google-ads-analytics-management" className="text-sm text-ink link-underline">Google Ads Management Services</Link>
-              <Link to="/services/social-media-marketing-advertising" className="text-sm text-ink link-underline">Social Media Marketing</Link>
+              <Link to="/services/social-media-marketing-advertising" className="text-sm text-ink link-underline">Social Media Marketing Services for Small Businesses</Link>
               <Link to="/services/professional-website-development-services" className="text-sm text-ink link-underline">Website Design and SEO Services</Link>
               <Link to="/local-seo-services-for-small-business" className="text-sm text-ink link-underline">Local SEO Services for Small Business</Link>
             </div>

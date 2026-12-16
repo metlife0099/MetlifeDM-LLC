@@ -311,16 +311,16 @@ export default function SocialGrowthPage() {
   return (
     <>
       <Seo
-        title="Social Media Marketing for Small Business"
-        absoluteTitle="Social Media Marketing for Small Business | MetlifeDM"
-        description="Social media marketing for US small businesses, with practical content planning, campaign support and measurement connected to customer journeys."
+        title="Social Media Marketing Services for Small Businesses"
+        absoluteTitle="Social Media Marketing Services for Small Businesses"
+        description="Social media marketing services for small businesses across the US, including content planning, campaign support and practical performance measurement."
         canonical="/services/social-media-marketing-advertising"
-        keywords="social media marketing for small business, social media strategy, content planning, paid social campaigns, social media lead generation"
+        keywords="social media marketing services for small businesses, social media marketing for small business, social media strategy, content planning, paid social campaigns"
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'Social Media Marketing for Small Business',
+            name: 'Social Media Marketing Services for Small Businesses',
             url: 'https://www.metlifedm.com/services/social-media-marketing-advertising',
             provider: { '@id': 'https://www.metlifedm.com/#organization' },
             areaServed: { '@type': 'Country', name: 'United States' },
@@ -360,17 +360,17 @@ export default function SocialGrowthPage() {
       <Section tone="ink" spacing="lg" divider={false} className="relative">
         <HeroImage
           src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1920&q=80&auto=format&fit=crop"
-          alt="Social media marketing content being planned for a small business"
+          alt="Social media marketing services content plan for a small business"
         />
         <Container className="relative z-10">
           <Eyebrow number="00" light>Social media marketing / Small business</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-4xl text-ivory">
-            Social Media Marketing That Supports <span className="text-italic-fraunces text-ultra-soft">Real Business Goals</span>
+            Social Media Marketing Services for <span className="text-italic-fraunces text-ultra-soft">Small Businesses</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            Social media marketing for small businesses should do more than fill a content calendar. We plan content
-            and campaigns around how people discover the business, understand the offer, build trust and move toward
-            an enquiry or purchase.
+            Social media marketing services for small businesses should do more than fill a content calendar. We plan
+            content and campaigns around how people discover the business, understand the offer, build trust and move
+            toward an enquiry or purchase.
           </p>
 
           <motion.div
@@ -414,7 +414,7 @@ export default function SocialGrowthPage() {
           >
             <Eyebrow className="justify-center">The problem with social media</Eyebrow>
             <h2 className="text-display-lg mt-4">
-              &ldquo;What should your social presence <span className="text-italic-fraunces text-ultra">actually do?&rdquo;</span>
+              Social media strategy for small businesses must have <span className="text-italic-fraunces text-ultra">a defined job.</span>
             </h2>
             <p className="text-slate text-lg mt-6 leading-relaxed">
               Most businesses ask how many posts they&apos;ll get every month. We ask what your social presence

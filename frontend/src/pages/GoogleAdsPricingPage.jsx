@@ -332,7 +332,7 @@ export default function GoogleAdsPricingPage() {
         absoluteTitle="Google Ads Management Services | MetlifeDM"
         description="Google Ads management services for US small businesses, including campaign structure, conversion tracking, landing-page review and lead-quality analysis."
         canonical="/services/google-ads-analytics-management"
-        keywords="Google Ads management services, PPC management for small business, paid search management, conversion tracking, Google Ads analytics"
+        keywords="Google Ads management services, Google Ads management service, Google Ad management services, PPC management for small business, paid search management, conversion tracking"
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -386,8 +386,9 @@ export default function GoogleAdsPricingPage() {
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
             Google Ads management services should connect search terms, ads, landing pages and conversion tracking to
-            a real business objective. We build and review that complete path so spend can be evaluated against lead
-            quality and sales feedback instead of clicks alone.
+            a real business objective. A Google Ads management service should also explain how targeting, budget and
+            lead quality influence each other. We build and review that complete path so spend can be evaluated
+            against sales feedback instead of clicks alone.
           </p>
 
           <motion.div

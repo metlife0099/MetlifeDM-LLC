@@ -285,16 +285,16 @@ export default function SeoPricingPage() {
   return (
     <>
       <Seo
-        title="SEO Services for Small Business"
-        absoluteTitle="SEO Services for Small Business | MetlifeDM"
-        description="Practical SEO services for small business: technical fixes, content and link building tied to leads, with a clear scope and monthly reporting."
+        title="SEO Services for Small Businesses"
+        absoluteTitle="SEO Services for Small Businesses | MetlifeDM"
+        description="SEO services for small businesses with technical fixes, useful content, internal linking and reporting tied to search visibility, enquiries and leads."
         canonical="/services/search-engine-optimization-seo"
-        keywords="SEO services for small business, small business SEO services, technical SEO, local SEO services, SEO content strategy, SEO diagnostic"
+        keywords="SEO services for small businesses, SEO services for small business, small business SEO services, technical SEO, local SEO services, SEO content strategy"
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'SEO Services for Small Business',
+            name: 'SEO Services for Small Businesses',
             url: 'https://www.metlifedm.com/services/search-engine-optimization-seo',
             provider: { '@id': 'https://www.metlifedm.com/#organization' },
             areaServed: { '@type': 'Country', name: 'United States' },
@@ -334,12 +334,12 @@ export default function SeoPricingPage() {
       <Section tone="ink" spacing="lg" divider={false} className="relative">
         <HeroImage
           src="https://images.unsplash.com/photo-1571677208775-fd071cdba9a8?w=1920&q=80&auto=format&fit=crop"
-          alt="SEO services for a small business being reviewed by a search strategist"
+          alt="SEO services for small businesses being reviewed by a search strategist"
         />
         <Container className="relative z-10">
           <Eyebrow number="00" light>SEO services / Small business</Eyebrow>
           <h1 className="text-display-hero mt-8 max-w-3xl text-ivory">
-            SEO Services for Small Business That Turn Searches into Leads
+            SEO Services for Small Businesses That Turn Searches into Leads
           </h1>
           <p className="text-lg mt-6 max-w-2xl text-ivory/75 leading-relaxed">
             Our SEO services for small businesses combine technical corrections, useful content, internal linking,
