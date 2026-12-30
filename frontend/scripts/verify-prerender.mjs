@@ -39,6 +39,7 @@ const generatedRoutes = report.routes.map(({ route }) => route);
 
 for (const route of generatedRoutes) {
   const html = await readFile(routeFile(route), 'utf8');
+  const head = html.split('</head>')[0];
   const expectedCanonical = `${SITE_URL}${route}`;
   const isDetailRoute = route.split('/').filter(Boolean).length > 1;
   const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/<[^>]+>/g, '').trim() || '';
@@ -58,6 +59,7 @@ for (const route of generatedRoutes) {
   primaryHeadings.get(primaryHeading).push(route);
 
   const checks = [
+    [head.includes('<title>') && head.includes('name="description"') && head.includes('rel="canonical"'), 'page metadata must be in the document head'],
     [count(html, /<title\b/gi) === 1, 'must contain exactly one title'],
     [title.length >= 30 && title.length <= 65, `title must contain 30-65 characters, found ${title.length}`],
     [count(html, /<meta\b[^>]*name=["']description["']/gi) === 1, 'must contain exactly one meta description'],
@@ -85,6 +87,14 @@ for (const route of generatedRoutes) {
     [!/lorem ipsum|coming soon|placeholder content/i.test(html), 'must not contain placeholder content'],
   ];
 
+  if (route === '/industries/interior-design') {
+    const page = html.split('<script id="__REACT_QUERY_STATE__"')[0];
+    for (const id of ['studio-website', 'room-model']) {
+      checks.push([page.includes(`id="${id}"`) && page.includes(`href="/contact?project=${id}"`), `missing service section or inquiry link for ${id}`]);
+    }
+    checks.push([count(page, /"@type":"Service"/g) === 2, 'must describe both design services']);
+    checks.push([count(page, /"@type":"FAQPage"/g) === 1 && count(page, /<summary\b/g) >= 6, 'must include the visible studio FAQ']);
+  }
   const schemaMatches = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   const schemaTypes = [];
   for (const match of schemaMatches) {

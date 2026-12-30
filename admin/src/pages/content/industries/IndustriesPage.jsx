@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Plus, Building2, ExternalLink, Edit3, Trash2, ArrowLeft, Save } from 'lucide-react';
+import { Plus, Building2, ExternalLink, Edit3, Trash2, ArrowLeft, ArrowUp, ArrowDown, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { PageHeader, FilterBar, Breadcrumbs } from '@/components/ui/PageHeader.jsx';
 import DataTable from '@/components/ui/DataTable.jsx';
@@ -103,10 +103,43 @@ export function IndustriesListPage() {
   );
 }
 
+const workflowSchema = z.array(z.object({
+  title: z.string().trim().min(1, 'Enter a step title').max(60),
+  description: z.string().trim().min(1, 'Describe this step').max(220),
+})).max(6);
+
+function WorkflowFields({ field, workflow, register, errors }) {
+  return (
+    <>
+      {workflow.fields.map((row, index) => (
+        <fieldset key={row.id} className="border border-hairline-strong p-4 space-y-3">
+          <legend className="text-sm px-2">Step {index + 1}</legend>
+          <Input label="Step title" required maxLength={60} {...register(`${field}.${index}.title`)} error={errors[field]?.[index]?.title?.message} />
+          <Textarea label="Step description" required rows={2} maxLength={220} {...register(`${field}.${index}.description`)} error={errors[field]?.[index]?.description?.message} />
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" size="xs" variant="ghost" icon={ArrowUp} disabled={!index} onClick={() => workflow.move(index, index - 1)}>Up</Button>
+            <Button type="button" size="xs" variant="ghost" icon={ArrowDown} disabled={index === workflow.fields.length - 1} onClick={() => workflow.move(index, index + 1)}>Down</Button>
+            <Button type="button" size="xs" variant="ghost" icon={Trash2} onClick={() => workflow.remove(index)}>Remove</Button>
+          </div>
+        </fieldset>
+      ))}
+      <Button type="button" size="sm" variant="ghost" icon={Plus} disabled={workflow.fields.length >= 6} onClick={() => workflow.append({ title: '', description: '' })}>Add step</Button>
+    </>
+  );
+}
+
 const industrySchema = z.object({
   name: z.string().min(1, 'Required'),
   slug: z.string().min(1, 'Required'),
   shortDescription: z.string().min(1, 'Required').max(400, 'Max 400 characters'),
+  coverMode: z.enum(['editorial', 'upload']),
+  imageAlt: z.string().trim().max(180).optional(),
+  ctaLabel: z.string().trim().max(48).optional(),
+  ctaPath: z.enum(['/consultation', '/contact', '/services']),
+  workflowTitle: z.string().trim().max(90).optional(),
+  hideWorkflow: z.boolean().optional(),
+  workflow: workflowSchema,
+  modelingWorkflow: workflowSchema.optional(),
   icon: z.string().optional(),
   isPublished: z.boolean().optional(),
   isFeatured: z.boolean().optional(),
@@ -132,16 +165,24 @@ export function IndustryEditPage() {
 
   const { register, handleSubmit, control, reset, setValue, watch, formState: { errors } } = useForm({
     resolver: zodResolver(industrySchema),
-    defaultValues: { name: '', slug: '', shortDescription: '', isPublished: true, isFeatured: false, challenges: [], solutions: [], seo: {} },
+    defaultValues: { name: '', slug: '', shortDescription: '', isPublished: true, isFeatured: false, challenges: [], solutions: [], seo: {}, coverMode: 'editorial', ctaPath: '/consultation', workflow: [], hideWorkflow: false },
   });
 
   const challengesArr = useFieldArray({ control, name: 'challenges' });
   const solutionsArr = useFieldArray({ control, name: 'solutions' });
+  const workflow = useFieldArray({ control, name: 'workflow' });
+  const modeling = useFieldArray({ control, name: 'modelingWorkflow' });
+  const interior = watch('slug') === 'interior-design';
 
   useEffect(() => {
     if (ind && !isNew) {
       reset({
         ...ind,
+        coverMode: ind.coverMode || 'editorial',
+        ctaPath: ind.ctaPath || '/consultation',
+        workflow: ind.workflow || [],
+        modelingWorkflow: ind.modelingWorkflow || [],
+        hideWorkflow: Boolean(ind.hideWorkflow),
         challenges: (ind.challenges || []).map((c) => ({ title: c.title || '', description: c.description || '' })),
         solutions: (ind.solutions || []).map((s) => ({ title: s.title || '', description: s.description || '', icon: s.icon || '' })),
       });
@@ -160,7 +201,9 @@ export function IndustryEditPage() {
       const clean = {
         ...payload,
         description,
-        heroImage,
+        heroImage: heroImage?.url ? heroImage : null,
+        coverMode: heroImage?.url ? payload.coverMode : 'editorial',
+        seo: { ...ind?.seo, ...payload.seo },
         challenges: (payload.challenges || []).filter((c) => c.title || c.description),
         solutions: (payload.solutions || []).filter((s) => s.title || s.description || s.icon),
       };
@@ -168,6 +211,7 @@ export function IndustryEditPage() {
     },
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: ['admin', 'industries'] });
+      if (!isNew) qc.setQueryData(['admin', 'industry', id], data);
       toast.success(isNew ? 'Industry created' : 'Industry updated');
       if (isNew) navigate(`/content/industries/${data._id || data.industry?._id}`, { replace: true });
     },
@@ -261,17 +305,53 @@ export function IndustryEditPage() {
           </Card>
 
           <Card>
-            <div className="text-eyebrow mb-4">02 / Cover image</div>
-            <ImageUpload label="" value={heroImage} onChange={setHeroImage} hint="16:9 recommended, JPG/PNG/WebP" />
+            <div className="text-eyebrow mb-4">02 / Cover and call to action</div>
+            <div className="space-y-4">
+              <ImageUpload label="Custom image" value={heroImage} onChange={(image) => {
+                setHeroImage(image);
+                setValue('coverMode', image?.url ? 'upload' : 'editorial');
+                setValue('imageAlt', '');
+              }} hint="Use a centered photo in landscape orientation (JPG, PNG or WebP)." />
+              <Select label="Cover image" {...register('coverMode')} options={[
+                { value: 'editorial', label: 'Industry artwork when available' },
+                { value: 'upload', label: 'Use uploaded photo', disabled: !heroImage?.url },
+              ]} hint="When artwork is selected, the uploaded photo can appear alongside the description." />
+              <Input label="Image alt text" {...register('imageAlt')} maxLength={180} error={errors.imageAlt?.message} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input label="Hero button text" placeholder="Book a consultation" maxLength={48} {...register('ctaLabel')} />
+                <Select label="Button destination" {...register('ctaPath')} options={[
+                  { value: '/consultation', label: 'Consultation' },
+                  { value: '/contact', label: 'Contact' },
+                  { value: '/services', label: 'All services' },
+                ]} />
+              </div>
+            </div>
           </Card>
 
           <Card>
-            <div className="text-eyebrow mb-4">03 / Description</div>
+            <div className="text-eyebrow mb-4">03 / Workflow</div>
+            <div className="space-y-4">
+              <Switch label={interior ? 'Hide both workflows on this page' : 'Hide workflow on this page'} {...register('hideWorkflow')} />
+              <Input label={interior ? 'Website workflow heading' : 'Workflow heading'} placeholder={interior ? 'Website and marketing workflow' : 'How we work'} maxLength={90} {...register('workflowTitle')} />
+              <p className="text-sm text-slate">Leave the list empty for the standard industry workflow. Add up to six steps to replace it.</p>
+              <WorkflowFields field="workflow" workflow={workflow} register={register} errors={errors} />
+              {interior && (
+                <div className="space-y-4 pt-5 border-t border-hairline">
+                  <h3 className="text-sm font-medium">3D modeling workflow</h3>
+                  <p className="text-sm text-slate">These steps are independent of the website workflow. Leave empty for the standard modeling process.</p>
+                  <WorkflowFields field="modelingWorkflow" workflow={modeling} register={register} errors={errors} />
+                </div>
+              )}
+            </div>
+          </Card>
+
+          <Card>
+            <div className="text-eyebrow mb-4">04 / Description</div>
             <RichEditor value={description} onChange={setDescription} placeholder="Describe how MetlifeDM helps this industry…" />
           </Card>
 
           <Card>
-            <div className="text-eyebrow mb-4">04 / Challenges & solutions</div>
+            <div className="text-eyebrow mb-4">05 / Challenges & solutions</div>
             <div className="grid gap-6 xl:grid-cols-2">
               {arrayField(challengesArr, 'challenges', 'Challenges')}
               {arrayField(solutionsArr, 'solutions', 'Solutions', { withIcon: true })}

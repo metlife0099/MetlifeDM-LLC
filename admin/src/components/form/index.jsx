@@ -376,7 +376,7 @@ export const ImageUpload = ({ label, value, onChange, hint, error, folder = 'gen
       fd.append('file', file);
       fd.append('folder', folder);
       const result = await mediaApi.upload(fd);
-      const doc = result?.media?.[0];
+      const doc = Array.isArray(result) ? result[0] : result?.media?.[0];
       if (!doc?.url) throw new Error('Upload failed');
       onChange?.({ url: doc.url, publicId: doc.publicId });
     } catch (e) {

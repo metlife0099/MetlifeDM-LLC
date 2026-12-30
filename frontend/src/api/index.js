@@ -1,6 +1,7 @@
 import apiClient, { unwrap, unwrapMeta } from './client.js';
 import { ENDPOINTS as E } from './endpoints.js';
 import { buildCouponPreviewPayload } from '@/utils/commerce.js';
+import { interiorDesign, withInteriorDefaults } from '@/content/industries.js';
 
 /* ===================== AUTH ===================== */
 export const authApi = {
@@ -40,7 +41,19 @@ export const contentApi = {
 
   // Industries
   listIndustries: (params) => apiClient.get(E.industries.list, { params }).then(unwrapMeta),
-  getIndustryBySlug: (slug) => apiClient.get(E.industries.bySlug(slug)).then(unwrap),
+  getIndustryBySlug: async (slug) => {
+    try {
+      const data = unwrap(await apiClient.get(E.industries.bySlug(slug)));
+      if (data?.industry?.slug !== slug) throw new TypeError('Invalid industry response');
+      return { ...data, industry: withInteriorDefaults(data.industry) };
+    } catch (error) {
+      if (slug === interiorDesign.slug && error.response?.status === 404) {
+        const { meta } = await contentApi.listIndustries({ limit: 1 });
+        if (!meta?.catalogVersion) return { industry: interiorDesign };
+      }
+      throw error;
+    }
+  },
 
   // Portfolio
   listPortfolio: (params) => apiClient.get(E.portfolio.list, { params }).then(unwrapMeta),

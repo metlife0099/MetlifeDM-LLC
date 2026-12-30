@@ -1,6 +1,7 @@
 import { contentApi, leadsApi, settingsApi } from '@/api/index.js';
 import apiClient from '@/api/client.js';
 import { DEFAULT_PUBLIC_SETTINGS } from '@/utils/publicSettings.js';
+import { industryList, interiorDesign } from '@/content/industries.js';
 
 const siteUrl = import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com';
 if (!/^https?:\/\//i.test(apiClient.defaults.baseURL || '')) {
@@ -71,6 +72,7 @@ export const FALLBACK_SERVICES = [
 ];
 
 export const FALLBACK_INDUSTRIES = [
+  interiorDesign,
   {
     _id: 'static-construction', name: 'Construction', slug: 'construction', icon: '◫',
     shortDescription: 'Digital marketing systems designed to help construction companies improve local visibility, explain their capabilities and generate qualified project enquiries.',
@@ -181,7 +183,7 @@ export const loadBuildContent = () => {
         FALLBACK_SERVICES,
         (value) => Array.isArray(value) && value.length >= 5,
       ),
-      attempt('industries', () => contentApi.listIndustries({ limit: 30, sortBy: 'order', sortOrder: 'asc' }).then((result) => result.data), FALLBACK_INDUSTRIES, Array.isArray),
+      attempt('industries', () => contentApi.listIndustries({ limit: 30, sortBy: 'order', sortOrder: 'asc' }).then(industryList), FALLBACK_INDUSTRIES, Array.isArray),
       attempt('testimonials', () => contentApi.listTestimonials({ featured: 'true', limit: 6 }).then((result) => result.data), [], Array.isArray),
       attempt('faqs', () => contentApi.listFaqs({ featured: 'true', limit: 6 }), [], Array.isArray),
       attempt('portfolio', () => contentApi.listPortfolio({ limit: 24 }).then((result) => result.data), [], Array.isArray),
@@ -212,8 +214,11 @@ export const seedRouteQueries = async (queryClient, route) => {
   const industryDetailMatch = route.match(/^\/industries\/([^/]+)$/);
   if (industryDetailMatch) {
     const slug = decodeURIComponent(industryDetailMatch[1]);
-    const industry = (content.industries?.value || FALLBACK_INDUSTRIES)
+    const summary = (content.industries?.value || FALLBACK_INDUSTRIES)
       .find((item) => item?.slug === slug);
+    const industry = summary && content.industries.source === 'api' && summary !== interiorDesign
+      ? (await attempt('industryDetail', () => contentApi.getIndustryBySlug(slug).then((data) => data.industry), summary, (item) => item?.slug === slug)).value
+      : summary;
     if (industry) {
       queryClient.setQueryData(['industry', slug], {
         industry,

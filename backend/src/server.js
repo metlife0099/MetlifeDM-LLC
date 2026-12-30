@@ -6,6 +6,7 @@ import connectDatabase, { disconnectDatabase } from './config/database.js';
 import connectRedis, { disconnectRedis } from './config/redis.js';
 import { initSocket } from './sockets/index.js';
 import { startConsultationReminderJob } from './jobs/reminder.job.js';
+import { addInteriorDesignOnce } from './jobs/interiorDesign.js';
 import { startCleanupJob, recoverInterruptedCampaigns } from './jobs/cleanup.job.js';
 
 /* ---------------------------------------------------------------
@@ -31,7 +32,12 @@ const start = async () => {
     logger.info(`🚀  Starting MetlifeDM backend in ${config.env} mode...`);
 
     // 1. Database
-    await connectDatabase();
+    const connection = await connectDatabase();
+    if (config.env !== 'test') {
+      await addInteriorDesignOnce(connection.db).catch((error) => {
+        logger.error('Interior Design migration failed', { message: error.message });
+      });
+    }
     recoverInterruptedCampaigns().catch(() => {});
 
     // 2. Redis (non-fatal if unavailable)

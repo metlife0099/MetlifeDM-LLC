@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
+import { industryList, industryCover } from '@/content/industries.js';
 import { ArrowUpRight } from 'lucide-react';
 import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
 import { QueryError, Spinner } from '@/components/ui/index.jsx';
@@ -11,14 +11,14 @@ import { contentApi } from '@/api/index.js';
 export default function IndustriesPage() {
   const { data: industries = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['industries', 'list'],
-    queryFn: () => contentApi.listIndustries({ limit: 30 }).then((r) => r.data),
+    queryFn: () => contentApi.listIndustries({ limit: 30 }).then(industryList),
   });
 
   return (
     <>
       <Seo
         title="Industry-Specific Digital Marketing Solutions"
-        description="Specialized digital marketing for construction, real estate, healthcare, law firms, education, hospitality and ecommerce — outcome-focused, not one-size-fits-all."
+        description="Explore digital marketing for construction, interior design, real estate, healthcare, law firms, education, hospitality and ecommerce businesses."
         keywords="marketing by industry, industry specific marketing, construction marketing agency, healthcare marketing agency, real estate marketing agency, law firm marketing, ecommerce marketing agency"
       />
 
@@ -34,8 +34,8 @@ export default function IndustriesPage() {
             <span className="text-italic-fraunces text-ultra-soft">your industry.</span>
           </h1>
           <p className="text-ivory/75 text-lg mt-8 max-w-xl leading-relaxed">
-            We don&apos;t sell generic services — we solve the specific problem costing your industry leads, bookings,
-            or enquiries. Every playbook below starts with the outcome, not the service menu.
+            A hotel needs direct bookings. A design studio needs project briefs. Explore how we plan websites
+            and campaigns around the decisions your customers make.
           </p>
         </Container>
       </Section>
@@ -53,38 +53,23 @@ export default function IndustriesPage() {
           ) : industries.length === 0 ? (
             <div className="text-center py-24 text-slate">No industries yet.</div>
           ) : (
-            <div className="grid gap-px bg-hairline border border-hairline md:grid-cols-2 lg:grid-cols-3">
-              {industries.map((i, idx) => (
-                <motion.div
-                  key={i._id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: (idx % 6) * 0.05 }}
-                  viewport={{ once: true }}
-                >
-                  <Link
-                    to={`/industries/${i.slug}`}
-                    className="block bg-ivory p-8 md:p-10 group hover:bg-ink hover:text-ivory transition-colors duration-500 h-full"
-                  >
-                    <div className="text-3xl mb-6">{i.icon}</div>
-                    <div className="num-plate text-slate text-xs group-hover:text-ivory/50 mb-3 transition-colors">
-                      {String(idx + 1).padStart(2, '0')}
+            <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+              {industries.map((industry) => {
+                const cover = industryCover(industry);
+                return (
+                  <Link key={industry._id} to={`/industries/${industry.slug}`} className="group">
+                    <div className="aspect-3/2 bg-sand overflow-hidden">
+                      <img src={cover.src} srcSet={cover.srcSet} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        alt="" loading="lazy" className={`size-full motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-105 ${cover.logo ? 'object-contain' : 'object-cover'}`} />
                     </div>
-                    <h3 className="text-display-sm mb-3">{i.name}</h3>
-                    <p className="text-sm text-slate group-hover:text-ivory/70 leading-relaxed transition-colors">
-                      {i.shortDescription}
-                    </p>
-                    <div className="mt-8 flex items-center gap-2 text-mono text-xs uppercase tracking-widest">
-                      Learn more
-                      <ArrowUpRight
-                        size={14}
-                        strokeWidth={1.5}
-                        className="group-hover:rotate-45 transition-transform duration-300"
-                      />
+                    <div className="mt-5 flex justify-between gap-3 items-center group-hover:text-ultra">
+                      <h3 className="text-2xl">{industry.name}</h3>
+                      <ArrowUpRight size={20} className="shrink-0 text-ultra" />
                     </div>
+                    <p className="mt-3 text-sm text-ink/75 leading-relaxed">{industry.shortDescription}</p>
                   </Link>
-                </motion.div>
-              ))}
+                );
+              })}
             </div>
           )}
         </Container>

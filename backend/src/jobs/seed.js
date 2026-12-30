@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { interiorDesign } from './interiorDesign.js';
 import { config } from '../config/index.js';
 import connectDatabase, { disconnectDatabase } from '../config/database.js';
 import logger from '../config/logger.js';
@@ -135,6 +136,7 @@ const seedServices = async () => {
 
 const seedIndustries = async () => {
   const industries = [
+    interiorDesign,
     { name: 'E-Commerce', shortDescription: 'Search, paid media and conversion support for online stores.', icon: '🛒' },
     { name: 'SaaS', shortDescription: 'Content, search and paid acquisition support for software businesses.', icon: '☁️' },
     { name: 'Healthcare', shortDescription: 'Clear digital journeys for clinics, telehealth providers and health businesses.', icon: '⚕️' },

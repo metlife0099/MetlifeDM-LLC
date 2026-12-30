@@ -1,4 +1,6 @@
 import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
+import { interiorServices } from '@/content/interiorServices.js';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation } from '@tanstack/react-query';
@@ -33,6 +35,10 @@ const contactSchema = z.object({
 });
 
 export default function ContactPage() {
+  const [params] = useSearchParams();
+  const project = interiorServices.find(({ id }) => id === params.get('project'));
+  const categories = SERVICE_CATEGORIES.slice(0, 8);
+  if (project) categories.push({ value: '3d_modeling', label: '3D modeling' });
   const {
     register,
     handleSubmit,
@@ -42,7 +48,7 @@ export default function ContactPage() {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(contactSchema),
-    defaultValues: { servicesInterested: [] },
+    defaultValues: { subject: project?.subject || '', servicesInterested: project?.interests || [] },
   });
 
   const services = watch('servicesInterested') || [];
@@ -186,7 +192,7 @@ export default function ContactPage() {
               <Textarea
                 label="Message *"
                 rows={5}
-                placeholder="What are you trying to grow?"
+                placeholder={project?.prompt || 'What are you trying to grow?'}
                 {...register('message')}
                 error={errors.message?.message}
               />
@@ -195,12 +201,13 @@ export default function ContactPage() {
               <div>
                 <span className="text-eyebrow block mb-3">Services of interest</span>
                 <div className="flex flex-wrap gap-2">
-                  {SERVICE_CATEGORIES.slice(0, 8).map((s) => {
+                  {categories.map((s) => {
                     const active = services.includes(s.value);
                     return (
                       <button
                         key={s.value}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => toggleService(s.value)}
                         className={`px-4 py-2 text-mono text-xs uppercase tracking-widest border transition-colors ${
                           active ? 'bg-ink text-ivory border-ink' : 'border-hairline hover:border-ink'

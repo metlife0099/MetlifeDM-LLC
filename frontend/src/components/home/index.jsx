@@ -28,6 +28,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
 import Button from '@/components/ui/Button.jsx';
 import { contentApi } from '@/api/index.js';
+import { industryList, interiorDesign } from '@/content/industries.js';
 import { cn } from '@/utils/format.js';
 
 /* ================== 1b. SOLUTIONS, NOT SERVICES ==================
@@ -36,6 +37,7 @@ import { cn } from '@/utils/format.js';
  * in that vertical actually hires us for — pulled from the same Industry
  * content the /industries pages use, so it can't drift out of sync. */
 const FALLBACK_OUTCOMES = [
+  { ...interiorDesign, outcome: interiorDesign.shortDescription.split('. ')[0] + '.' },
   { name: 'Construction', slug: 'construction', outcome: 'We help construction companies generate more project enquiries.' },
   { name: 'Legal Services', slug: 'legal-services', outcome: 'We help law firms book more consultations.' },
   { name: 'Healthcare', slug: 'healthcare', outcome: 'We help healthcare clinics increase appointment bookings.' },
@@ -54,7 +56,7 @@ const firstSentence = (text) => {
 export const SolutionsNotServices = () => {
   const { data: industries = [] } = useQuery({
     queryKey: ['industries', 'home-outcomes'],
-    queryFn: () => contentApi.listIndustries({ limit: 8, sortBy: 'order', sortOrder: 'asc' }).then((r) => r.data),
+    queryFn: () => contentApi.listIndustries({ limit: 8, sortBy: 'order', sortOrder: 'asc' }).then(industryList),
   });
 
   const cards = industries.length > 0
@@ -76,7 +78,7 @@ export const SolutionsNotServices = () => {
           </p>
         </div>
         <div className="mt-14 grid gap-px bg-ivory/10 border border-ivory/10 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.slice(0, 7).map((c, i) => (
+          {cards.slice(0, 8).map((c, i) => (
             <motion.div
               key={c.slug}
               initial={{ opacity: 0, y: 20 }}

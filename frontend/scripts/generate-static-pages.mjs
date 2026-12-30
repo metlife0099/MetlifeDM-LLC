@@ -66,11 +66,15 @@ const stripTemplateSeo = (html) => html
   .replace(/\s*<meta\s+(?:name|property)=["'](?:description|keywords|author|robots|googlebot|twitter:[^"']+|og:[^"']+)["'][^>]*>/gi, '');
 
 const injectSsg = (template, { body, head, dehydratedState }) => {
-  const clean = stripTemplateSeo(template);
-  const withHead = clean.replace('</head>', `  ${head}\n</head>`);
-  const root = `<div id="root" data-prerendered>${body}</div>`;
+  // React 19 emits hoisted metadata at the beginning of a prerendered fragment.
+  // Only move that prefix, leaving page content and JSON-LD in the React tree.
+  const prefix = body.match(/^(?:<link\b[^>]*>|<meta\b[^>]*>|<title>[^<]*<\/title>)+/i)?.[0] || '';
+  let clean = stripTemplateSeo(template);
+  if (prefix.includes('name="theme-color"')) clean = clean.replace(/\s*<meta name="theme-color"[^>]*>/i, '');
+  const withHead = clean.replace('</head>', () => `  ${head}${prefix}\n</head>`);
+  const root = `<div id="root" data-prerendered>${body.slice(prefix.length)}</div>`;
   const state = `<script id="__REACT_QUERY_STATE__" type="application/json">${serializeJson(dehydratedState)}</script>`;
-  return withHead.replace('<div id="root"></div>', `${root}\n  ${state}`);
+  return withHead.replace('<div id="root"></div>', () => `${root}\n  ${state}`);
 };
 
 const replaceMeta = (html, attribute, key, value) => {

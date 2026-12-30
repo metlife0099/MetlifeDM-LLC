@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { Container, Section, Eyebrow, HeroImage } from '@/components/ui/Layout.jsx';
+import { Container, Section, Eyebrow } from '@/components/ui/Layout.jsx';
 import Button from '@/components/ui/Button.jsx';
+import { IndustryIntro, IndustryOverview, IndustryTopics } from '@/components/sections/IndustrySections.jsx';
+import { industryCover } from '@/content/industries.js';
 import Seo from '@/components/seo/Seo.jsx';
 
 const CHALLENGES = [
@@ -57,14 +58,6 @@ const SOLUTIONS = [
   },
 ];
 
-const PROCESS = [
-  ['Understand the business', 'We learn your project types, service areas, capacity, ideal clients, sales process and current sources of work.'],
-  ['Identify growth opportunities', 'We review search visibility, campaigns, competitors, website journeys, tracking and the quality of current enquiries.'],
-  ['Build a focused strategy', 'We prioritize the channels and improvements most relevant to your goals instead of prescribing a generic package.'],
-  ['Implement the plan', 'Our team creates the agreed campaigns, content, landing pages, website improvements and measurement foundations.'],
-  ['Measure and improve', 'We review visibility, enquiry quality, conversion activity and sales feedback to guide practical refinements.'],
-];
-
 const COMPANY_TYPES = [
   ['General contractors', 'Clarify commercial or residential capabilities and make it easier for suitable prospects to start a project conversation.'],
   ['Home builders', 'Showcase communities, custom-build expertise, completed work and the process prospective homeowners can expect.'],
@@ -95,16 +88,7 @@ const FAQS = [
   },
 ];
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-};
-
 export default function ConstructionIndustryPage({ industry }) {
-  const heroImage = industry?.heroImage?.url || 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80&auto=format&fit=crop';
-
   return (
     <>
       <Seo
@@ -113,7 +97,7 @@ export default function ConstructionIndustryPage({ industry }) {
         description="Grow your construction business with SEO, Google Ads, website development and lead generation strategies designed to attract more qualified project enquiries."
         canonical="/industries/construction"
         keywords="digital marketing for construction companies, construction digital marketing agency, construction SEO, contractor Google Ads, construction lead generation, construction website development"
-        ogImage={industry?.seo?.ogImage || industry?.heroImage?.url}
+        ogImage={industry.seo?.ogImage || industryCover(industry).src}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
@@ -125,63 +109,16 @@ export default function ConstructionIndustryPage({ industry }) {
         }}
       />
 
-      <Section tone="ink" spacing="lg" divider={false} className="relative">
-        <HeroImage src={heroImage} alt="Construction professionals planning a building project on site" />
-        <Container className="relative z-10">
-          <Link to="/industries" className="text-mono text-xs uppercase tracking-widest text-ivory/60 hover:text-ivory link-underline">
-            ← All industries
-          </Link>
-          <Eyebrow number="00" light className="mt-8">Construction digital marketing</Eyebrow>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-display-hero mt-8 max-w-5xl text-ivory"
-          >
-            Digital Marketing That Helps Construction Companies Generate More Leads
-          </motion.h1>
-          <p className="text-ivory/75 text-lg mt-8 max-w-2xl leading-relaxed">
-            MetlifeDM helps construction businesses improve search visibility, present their work professionally,
-            and build clearer paths from initial interest to a qualified project enquiry.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button to="/consultation" variant="inverse" size="lg">
-              Request a construction growth consultation <ArrowUpRight size={16} strokeWidth={1.5} />
-            </Button>
-            <Button to="/services" variant="ghost" size="lg" className="border-ivory/30 text-ivory hover:bg-ivory hover:text-ink">
-              Explore all digital marketing services
-            </Button>
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone="ivory" spacing="lg">
-        <Container>
-          <motion.div {...fadeUp} className="max-w-3xl mb-14">
-            <Eyebrow number="01">Construction marketing challenges</Eyebrow>
-            <h2 className="text-display-lg mt-4">Why strong construction companies can still struggle to generate consistent leads.</h2>
-            <p className="text-slate text-lg mt-6 leading-relaxed">
-              Good work does not automatically create online visibility. These are common problems we investigate before recommending a channel or campaign.
-            </p>
-          </motion.div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {CHALLENGES.map((item, index) => (
-              <motion.article key={item.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: index * 0.06 }} className="border border-hairline bg-white p-7 md:p-9">
-                <span className="num-plate text-xs text-slate">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="text-display-sm mt-4">{item.title}</h3>
-                <p className="text-slate mt-3 leading-relaxed">{item.description}</p>
-              </motion.article>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <IndustryIntro industry={industry} heading="Digital Marketing That Helps Construction Companies Generate More Leads" />
+      <IndustryOverview industry={industry} />
+      <IndustryTopics industry={{ ...industry, challenges: industry.challenges ?? CHALLENGES }} />
 
       <Section tone="ink" spacing="lg" divider={false}>
         <Container>
-          <motion.div {...fadeUp} className="max-w-3xl mb-14">
+          <div className="max-w-3xl mb-14">
             <div className="text-eyebrow text-ivory/50">02 / Construction marketing solutions</div>
             <h2 className="text-display-lg text-ivory mt-4">Services designed around visibility, trust and qualified project enquiries.</h2>
-          </motion.div>
+          </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SOLUTIONS.map((solution) => (
               <article key={solution.title} className="border border-ivory/15 p-7 flex flex-col">
@@ -199,28 +136,10 @@ export default function ConstructionIndustryPage({ industry }) {
 
       <Section tone="ivory" spacing="lg">
         <Container>
-          <motion.div {...fadeUp} className="max-w-3xl mb-14">
-            <Eyebrow number="03">How we work</Eyebrow>
-            <h2 className="text-display-lg mt-4">A practical process built around your construction business.</h2>
-          </motion.div>
-          <ol className="border-t border-hairline">
-            {PROCESS.map(([title, description], index) => (
-              <li key={title} className="grid gap-4 border-b border-hairline py-7 md:grid-cols-[5rem_1fr_2fr] md:items-start">
-                <span className="num-plate text-slate">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="text-display-sm">{title}</h3>
-                <p className="text-slate leading-relaxed">{description}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </Section>
-
-      <Section tone="ivory" spacing="lg">
-        <Container>
-          <motion.div {...fadeUp} className="max-w-3xl mb-14">
-            <Eyebrow number="04">Who we help</Eyebrow>
+          <div className="max-w-3xl mb-14">
+            <Eyebrow number="03">Who we help</Eyebrow>
             <h2 className="text-display-lg mt-4">Digital growth support for construction companies with clear commercial goals.</h2>
-          </motion.div>
+          </div>
           <div className="grid gap-6 md:grid-cols-2">
             {COMPANY_TYPES.map(([title, description]) => (
               <article key={title} className="border-l-2 border-ultra pl-6 py-3">
@@ -236,10 +155,10 @@ export default function ConstructionIndustryPage({ industry }) {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <div>
-              <div className="text-eyebrow text-ivory/50">05 / Construction client example</div>
+              <div className="text-eyebrow text-ivory/50">04 / Construction client example</div>
               <h2 className="text-display-lg text-ivory mt-4">Buildcare Interiors: building a professional digital foundation.</h2>
               <p className="text-ivory/70 mt-6 leading-relaxed">
-                Buildcare Interiors moved from referral-led visibility to a modern responsive website with clearer service information and an online enquiry path. The case study documents the work without inventing rankings or lead guarantees.
+                Buildcare Interiors moved from referral-led visibility to a modern responsive website with clearer service information and an online enquiry path.
               </p>
               <Link
                 to="/case-studies/building-a-digital-presence-that-generates-qualified-construction-leads"
@@ -250,7 +169,7 @@ export default function ConstructionIndustryPage({ industry }) {
             </div>
             <img
               src="https://images.unsplash.com/photo-1541976590-713941681591?w=1200&q=80&auto=format&fit=crop"
-              alt="Construction team reviewing plans beside an active building project"
+              alt="Construction professionals planning a building project on site"
               className="aspect-16/10 w-full object-cover border border-ivory/15"
               loading="lazy"
             />
@@ -260,10 +179,10 @@ export default function ConstructionIndustryPage({ industry }) {
 
       <Section tone="ivory" spacing="lg">
         <Container>
-          <motion.div {...fadeUp} className="max-w-3xl mb-12">
-            <Eyebrow number="06">Construction marketing FAQs</Eyebrow>
+          <div className="max-w-3xl mb-12">
+            <Eyebrow number="05">Construction marketing FAQs</Eyebrow>
             <h2 className="text-display-lg mt-4">Questions construction companies ask before investing in digital marketing.</h2>
-          </motion.div>
+          </div>
           <div className="divide-y divide-hairline border-y border-hairline">
             {FAQS.map(({ question, answer }) => (
               <article key={question} className="py-7 grid gap-4 md:grid-cols-[1fr_1.6fr]">
@@ -283,8 +202,8 @@ export default function ConstructionIndustryPage({ industry }) {
             <p className="text-slate mt-6 max-w-2xl mx-auto leading-relaxed">
               Tell us about your services, locations, current marketing and the kinds of projects you want to pursue. We will help identify a practical starting point.
             </p>
-            <Button to="/consultation" size="lg" className="mt-9">
-              Request a construction business growth consultation <ArrowUpRight size={16} strokeWidth={1.5} />
+            <Button to="/consultation" size="lg" className="mt-9 whitespace-normal max-w-full">
+              Book a consultation <ArrowUpRight size={16} strokeWidth={1.5} />
             </Button>
           </div>
         </Container>

@@ -44,14 +44,14 @@ export const industry = {
     const filter = { isPublished: true };
     if (req.query.featured === 'true') filter.isFeatured = true;
     const { items, meta } = await paginate(Industry, filter, opts, {
-      select: 'name slug shortDescription icon heroImage order',
+      select: 'name slug shortDescription icon heroImage coverMode imageAlt order',
     });
-    return ApiResponse.ok(res, items, 'Industries', meta);
+    return ApiResponse.ok(res, items, 'Industries', { ...meta, catalogVersion: 2 });
   }),
   bySlug: asyncHandler(async (req, res) => {
     const ind = await Industry.findOne({ slug: req.params.slug, isPublished: true })
-      .populate('recommendedServices', 'title slug icon startingPrice')
-      .populate('caseStudies', 'title slug heroImage tagline');
+      .populate({ path: 'recommendedServices', match: { isPublished: true }, select: 'title slug shortDescription heroImage icon' })
+      .populate({ path: 'caseStudies', match: { isPublished: true }, select: 'title slug heroImage tagline' });
     if (!ind) throw ApiError.notFound('Industry not found');
     return ApiResponse.ok(res, { industry: ind }, 'Industry');
   }),
@@ -69,7 +69,7 @@ export const industry = {
     return ApiResponse.created(res, { industry: ind }, 'Industry created');
   }),
   update: asyncHandler(async (req, res) => {
-    const ind = await Industry.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const ind = await Industry.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
     if (!ind) throw ApiError.notFound('Industry not found');
     return ApiResponse.ok(res, { industry: ind }, 'Updated');
   }),

@@ -27,7 +27,6 @@ import CaseStudiesPage from '@/pages/CaseStudiesPage.jsx';
 import CaseStudyDetailsPage from '@/pages/CaseStudyDetailsPage.jsx';
 import IndustriesPage from '@/pages/IndustriesPage.jsx';
 import IndustryDetailsPage from '@/pages/IndustryDetailsPage.jsx';
-import ConstructionIndustryPage from '@/pages/ConstructionIndustryPage.jsx';
 import PartnersPage from '@/pages/PartnersPage.jsx';
 import BlogPage from '@/pages/blog/BlogPage.jsx';
 import BlogDetailsPage from '@/pages/blog/BlogDetailsPage.jsx';
@@ -74,7 +73,6 @@ export default function AppServer() {
           <Route path="case-studies" element={<CaseStudiesPage />} />
           <Route path="case-studies/:slug" element={<CaseStudyDetailsPage />} />
           <Route path="industries" element={<IndustriesPage />} />
-          <Route path="industries/construction" element={<ConstructionIndustryPage />} />
           <Route path="industries/:slug" element={<IndustryDetailsPage />} />
           <Route path="partners" element={<PartnersPage />} />
           <Route path="blog" element={<BlogPage />} />

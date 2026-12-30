@@ -3,6 +3,14 @@ import { toSlug } from '../utils/helpers.js';
 
 const { Schema } = mongoose;
 
+const workflowField = {
+  type: [new Schema({
+    title: { type: String, required: true, trim: true, maxlength: 60 },
+    description: { type: String, required: true, trim: true, maxlength: 220 },
+  }, { _id: false })],
+  validate: [(steps) => Array.isArray(steps) && steps.length <= 6 && steps.every(Boolean), 'Use up to six workflow steps'],
+};
+
 const industrySchema = new Schema(
   {
     name: { type: String, required: true, unique: true, trim: true },
@@ -12,6 +20,14 @@ const industrySchema = new Schema(
 
     icon: String,
     heroImage: { url: String, publicId: String },
+    coverMode: { type: String, enum: ['editorial', 'upload'], default: 'editorial' },
+    imageAlt: { type: String, trim: true, maxlength: 180 },
+    ctaLabel: { type: String, trim: true, maxlength: 48 },
+    ctaPath: { type: String, trim: true, enum: ['', '/consultation', '/contact', '/services'] },
+    workflowTitle: { type: String, trim: true, maxlength: 90 },
+    hideWorkflow: { type: Boolean, default: false },
+    workflow: workflowField,
+    modelingWorkflow: workflowField,
     illustration: String,
 
     challenges: [{ title: String, description: String }],
