@@ -16,6 +16,7 @@
   <url><loc>https://www.metlifedm.com/projects</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.metlifedm.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.metlifedm.com/portfolio</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.metlifedm.com/portfolio/aurelia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.metlifedm.com/case-studies</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.metlifedm.com/industries</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.metlifedm.com/industries/interior-design</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

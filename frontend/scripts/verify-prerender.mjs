@@ -15,6 +15,7 @@ const priorityRoutes = [
   '/about',
   '/industries',
   '/portfolio',
+  '/portfolio/aurelia',
   '/blog',
 ];
 const failures = [];
@@ -87,6 +88,17 @@ for (const route of generatedRoutes) {
     [!/lorem ipsum|coming soon|placeholder content/i.test(html), 'must not contain placeholder content'],
   ];
 
+  if (route === '/portfolio' || route === '/industries/real-estate') {
+    checks.push([html.includes('href="/portfolio/aurelia"'), 'must link to the Aurelia tour']);
+  }
+  if (route === '/portfolio/aurelia') {
+    const frame = html.match(/<iframe\b[^>]*>/i)?.[0] || '';
+    checks.push([frame.includes('src="/Aurelia.html"') && /allowfullscreen/i.test(frame), 'must embed the local fullscreen tour']);
+    checks.push([html.includes('href="/Aurelia.html"'), 'must offer a standalone tour link']);
+    for (const file of ['Aurelia.html', 'images/aurelia-640.webp', 'images/aurelia-1280.webp']) {
+      await access(path.join(DIST_DIR, file));
+    }
+  }
   if (route === '/industries/interior-design') {
     const page = html.split('<script id="__REACT_QUERY_STATE__"')[0];
     for (const id of ['studio-website', 'room-model']) {

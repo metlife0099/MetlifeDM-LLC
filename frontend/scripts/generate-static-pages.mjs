@@ -22,6 +22,7 @@ const publicRoutes = [
   '/customer-service',
   '/projects',
   '/portfolio',
+  '/portfolio/aurelia',
   '/case-studies',
   '/industries',
   '/partners',

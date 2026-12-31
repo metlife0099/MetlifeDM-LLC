@@ -39,7 +39,7 @@ const mergeMessages = (prev, incoming) => {
   return next;
 };
 
-export default function ChatWidget() {
+export default function ChatWidget({ inline = false }) {
   const dispatch = useDispatch();
   const open = useSelector((s) => s.ui.chatOpen);
   const user = useSelector((s) => s.auth.user);
@@ -221,7 +221,7 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* Floating trigger */}
+      {/* Keep the trigger clear of the property tour's fullscreen control. */}
       <button
         ref={triggerRef}
         onClick={() => dispatch(toggleChat())}
@@ -229,13 +229,16 @@ export default function ChatWidget() {
         aria-expanded={open}
         aria-controls="support-chat-dialog"
         className={cn(
-          'fixed bottom-6 right-6 z-40 w-14 h-14 grid place-items-center rounded-full transition-all duration-300',
+          inline
+            ? 'relative mx-auto mb-10 flex items-center gap-3 px-6 py-4'
+            : 'fixed bottom-6 right-6 z-40 w-14 h-14 grid place-items-center',
+          'rounded-full transition-all duration-300',
           'bg-ink text-ivory hover:bg-ultra shadow-[0_16px_40px_-12px_rgba(10,23,48,0.5)] hover:scale-105',
           open && 'scale-0 opacity-0 pointer-events-none'
         )}
       >
         <MessageSquare size={20} strokeWidth={1.5} />
-        <span className="absolute top-1 right-1 w-2 h-2 bg-ultra rounded-full animate-pulse" />
+        {inline ? 'Open chat' : <span className="absolute top-1 right-1 w-2 h-2 bg-ultra rounded-full animate-pulse" />}
       </button>
 
       {/* Chat panel */}

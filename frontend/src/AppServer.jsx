@@ -22,6 +22,7 @@ import ControlPage from '@/pages/ControlPage.jsx';
 import CustomerServicePage from '@/pages/CustomerServicePage.jsx';
 import ProjectsPage from '@/pages/ProjectsPage.jsx';
 import PortfolioPage from '@/pages/PortfolioPage.jsx';
+import AureliaPage from '@/pages/AureliaPage.jsx';
 import PortfolioDetailsPage from '@/pages/PortfolioDetailsPage.jsx';
 import CaseStudiesPage from '@/pages/CaseStudiesPage.jsx';
 import CaseStudyDetailsPage from '@/pages/CaseStudyDetailsPage.jsx';
@@ -69,6 +70,7 @@ export default function AppServer() {
           <Route path="google-ads" element={<Navigate to="/services/google-ads-analytics-management" replace />} />
           <Route path="social-growth" element={<Navigate to="/services/social-media-marketing-advertising" replace />} />
           <Route path="portfolio" element={<PortfolioPage />} />
+          <Route path="portfolio/aurelia" element={<AureliaPage />} />
           <Route path="portfolio/:slug" element={<PortfolioDetailsPage />} />
           <Route path="case-studies" element={<CaseStudiesPage />} />
           <Route path="case-studies/:slug" element={<CaseStudyDetailsPage />} />

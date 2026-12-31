@@ -11,6 +11,7 @@ import ClientOnly from '@/components/utils/ClientOnly.jsx';
 export default function Layout() {
   const { pathname } = useLocation();
   const settings = usePublicSettings();
+  const isPropertyTour = /^\/portfolio\/aurelia\/?$/i.test(pathname);
   const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com').replace(/\/$/, '');
   const address = settings.contact.addresses.find((item) => item.isPrimary) || settings.contact.addresses[0];
   const fallbackOrganization = {
@@ -60,10 +61,12 @@ export default function Layout() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
-      <Footer />
       <ClientOnly>
-        {settings.features.chatbotEnabled && import.meta.env.VITE_ENABLE_CHAT !== 'false' && <ChatWidget />}
+        {settings.features.chatbotEnabled && import.meta.env.VITE_ENABLE_CHAT !== 'false' && (
+          <ChatWidget inline={isPropertyTour} />
+        )}
       </ClientOnly>
+      <Footer />
     </div>
   );
 }

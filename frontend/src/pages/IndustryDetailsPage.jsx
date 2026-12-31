@@ -8,6 +8,7 @@ import { CtaBanner, ServicesGrid } from '@/components/sections/index.jsx';
 import { contentApi } from '@/api/index.js';
 import ConstructionIndustryPage from '@/pages/ConstructionIndustryPage.jsx';
 import { IndustryIntro, IndustryOverview, IndustryTopics } from '@/components/sections/IndustrySections.jsx';
+import AureliaFeature from '@/components/sections/AureliaFeature.jsx';
 import { industryCover } from '@/content/industries.js';
 import { InteriorQuestions, InteriorServices } from '@/components/sections/InteriorServices.jsx';
 import { interiorSchemas } from '@/content/interiorServices.js';
@@ -60,6 +61,14 @@ export default function IndustryDetailsPage() {
 
       <IndustryIntro industry={ind} heading={interior && <>Websites, SEO and 3D modeling <span className="text-italic-fraunces text-ultra">for interior designers.</span></>} />
       {interior && <InteriorServices industry={ind} />}
+      {ind.slug === 'real-estate' && (
+        <Section spacing="md">
+          <Container>
+            <h2 className="text-display-md mb-8">An interactive property tour</h2>
+            <AureliaFeature />
+          </Container>
+        </Section>
+      )}
       <IndustryOverview industry={ind} />
       <IndustryTopics industry={ind} />
 

@@ -28,6 +28,7 @@ const GoogleAdsPricingPage = lazy(() => import('@/pages/GoogleAdsPricingPage.jsx
 const SocialGrowthPage = lazy(() => import('@/pages/SocialGrowthPage.jsx'));
 const LocalSeoServicesPage = lazy(() => import('@/pages/LocalSeoServicesPage.jsx'));
 const PortfolioPage = lazy(() => import('@/pages/PortfolioPage.jsx'));
+const AureliaPage = lazy(() => import('@/pages/AureliaPage.jsx'));
 const PortfolioDetailsPage = lazy(() => import('@/pages/PortfolioDetailsPage.jsx'));
 const CaseStudiesPage = lazy(() => import('@/pages/CaseStudiesPage.jsx'));
 const CaseStudyDetailsPage = lazy(() => import('@/pages/CaseStudyDetailsPage.jsx'));
@@ -135,6 +136,7 @@ export default function App() {
 
         {/* Work */}
         <Route path="portfolio" element={withSuspense(PortfolioPage, 'Portfolio')} />
+        <Route path="portfolio/aurelia" element={withSuspense(AureliaPage, 'Aurelia')} />
         <Route path="portfolio/:slug" element={withSuspense(PortfolioDetailsPage, 'Project')} />
         <Route path="case-studies" element={withSuspense(CaseStudiesPage, 'Case studies')} />
         <Route path="case-studies/:slug" element={withSuspense(CaseStudyDetailsPage, 'Case study')} />

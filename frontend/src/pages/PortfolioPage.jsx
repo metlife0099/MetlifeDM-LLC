@@ -8,6 +8,7 @@ import { Badge, QueryError } from '@/components/ui/index.jsx';
 import ScrollTabs from '@/components/ui/ScrollTabs.jsx';
 import Seo from '@/components/seo/Seo.jsx';
 import { CtaBanner } from '@/components/sections/index.jsx';
+import AureliaFeature from '@/components/sections/AureliaFeature.jsx';
 import { contentApi } from '@/api/index.js';
 import { cn } from '@/utils/format.js';
 
@@ -19,17 +20,22 @@ function ItemSkeleton() {
 
 export default function PortfolioPage() {
   const [category, setCategory] = useState('');
-
-  const { data: items = [], isLoading, isError, refetch } = useQuery({
-    queryKey: ['portfolio', 'list', category],
-    queryFn: () =>
-      contentApi.listPortfolio({ category: category || undefined, limit: 24 }).then((r) => r.data),
-  });
-
   const { data: categories = [] } = useQuery({
     queryKey: ['portfolio', 'categories'],
     queryFn: () => contentApi.getPortfolioCategories(),
   });
+  const realEstate = categories.find((c) => c.slug === 'real-estate' || c.name?.trim().toLowerCase() === 'real estate');
+  const filters = [{ _id: 'real-estate', name: 'Real Estate' }, ...categories.filter((c) => c !== realEstate)];
+  const showAurelia = !category || category === 'real-estate';
+  const categoryId = category === 'real-estate' ? realEstate?._id : category;
+
+  const { data: projects = [], isLoading, isError, refetch } = useQuery({
+    queryKey: ['portfolio', 'list', categoryId],
+    queryFn: () =>
+      contentApi.listPortfolio({ category: categoryId || undefined, limit: 24 }).then((r) => r.data),
+    enabled: !category || Boolean(categoryId),
+  });
+  const items = projects.filter((item) => item.slug !== 'aurelia');
 
   return (
     <>
@@ -57,49 +63,47 @@ export default function PortfolioPage() {
       </Section>
 
       {/* Category filter */}
-      {categories.length > 0 && (
-        <div className="sticky top-20 z-30 bg-ivory/90 backdrop-blur-md border-b border-hairline">
-          <Container>
-            <ScrollTabs trackClassName="py-4">
+      <div className="sticky top-20 z-30 bg-ivory/90 backdrop-blur-md border-b border-hairline">
+        <Container>
+          <ScrollTabs trackClassName="py-4">
+            <button
+              onClick={() => setCategory('')}
+              aria-pressed={!category}
+              className={cn(
+                'px-4 py-2 rounded-full text-mono text-xs uppercase tracking-widest border transition-colors whitespace-nowrap cursor-pointer',
+                !category ? 'bg-ink text-ivory border-ink' : 'border-hairline hover:border-ink'
+              )}
+            >
+              All categories
+            </button>
+            {filters.map((c) => (
               <button
-                onClick={() => setCategory('')}
+                key={c._id}
+                onClick={() => setCategory(c._id)}
+                aria-pressed={category === c._id}
                 className={cn(
                   'px-4 py-2 rounded-full text-mono text-xs uppercase tracking-widest border transition-colors whitespace-nowrap cursor-pointer',
-                  !category ? 'bg-ink text-ivory border-ink' : 'border-hairline hover:border-ink'
+                  category === c._id ? 'bg-ink text-ivory border-ink' : 'border-hairline hover:border-ink'
                 )}
               >
-                All categories
+                {c.name}
               </button>
-              {categories.map((c) => (
-                <button
-                  key={c._id}
-                  onClick={() => setCategory(c._id)}
-                  className={cn(
-                    'px-4 py-2 rounded-full text-mono text-xs uppercase tracking-widest border transition-colors whitespace-nowrap cursor-pointer',
-                    category === c._id ? 'bg-ink text-ivory border-ink' : 'border-hairline hover:border-ink'
-                  )}
-                >
-                  {c.name}
-                </button>
-              ))}
-            </ScrollTabs>
-          </Container>
-        </div>
-      )}
+            ))}
+          </ScrollTabs>
+        </Container>
+      </div>
 
-      <Section tone="ivory" spacing="lg" divider={false}>
+      <Section tone="ivory" spacing="sm" divider={false}>
         <Container>
-          <div className="mb-12 max-w-3xl">
-            <Eyebrow number="01">Selected work</Eyebrow>
-            <h2 className="text-display-lg mt-4">Digital work shaped by real business requirements.</h2>
-          </div>
+          <h2 className="text-display-md mb-8">{category ? filters.find((c) => c._id === category)?.name : 'Selected work'}</h2>
+          {showAurelia && <div className="mb-10"><AureliaFeature /></div>}
           {isLoading ? (
             <div className="grid gap-10 md:grid-cols-2">
               {Array.from({ length: 4 }).map((_, i) => <ItemSkeleton key={i} />)}
             </div>
           ) : isError ? (
             <QueryError title="Portfolio work is temporarily unavailable." onRetry={refetch} />
-          ) : items.length === 0 ? (
+          ) : items.length === 0 ? !showAurelia && (
             <div className="max-w-md mx-auto text-center py-20 border border-hairline bg-white px-8">
               <div className="w-14 h-14 mx-auto grid place-items-center bg-sand text-slate">
                 <ImageOff size={22} strokeWidth={1.5} />

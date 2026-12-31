@@ -6,6 +6,16 @@ services:
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
+    headers:
+      - path: /Aurelia.html
+        name: X-Robots-Tag
+        value: noindex
+      - path: /Aurelia.html
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /Aurelia.html
+        name: Content-Security-Policy
+        value: "default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:"
     routes:
       # Permanent URL consolidation. Keep redirects before every rewrite.
       - type: redirect
@@ -79,6 +89,9 @@ services:
       - type: rewrite
         source: /portfolio
         destination: /portfolio.html
+      - type: rewrite
+        source: /portfolio/aurelia
+        destination: /portfolio/aurelia.html
       - type: rewrite
         source: /case-studies
         destination: /case-studies.html

@@ -4,6 +4,7 @@
 
 # Dynamic CMS slugs and authenticated sub-routes remain client-rendered.
 /services/*       /public-shell.html  200
+/portfolio/aurelia /portfolio/aurelia.html  200
 /portfolio/*      /public-shell.html  200
 /case-studies/*   /public-shell.html  200
 /industries/*     /public-shell.html  200
