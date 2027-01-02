@@ -24,6 +24,7 @@ export default function BlogDetailsPage() {
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['blog', slug],
     queryFn: () => contentApi.getPostBySlug(slug),
+    refetchOnMount: 'always',
     enabled: !!slug,
   });
 
@@ -103,6 +104,10 @@ export default function BlogDetailsPage() {
   }
 
   const post = data.post;
+  // The editor can include the article title in the body as well as the title field.
+  const body = post.content?.replace(/^\s*<h1\b[^>]*>([\s\S]*?)<\/h1>/i, (heading, text) =>
+    text.replace(/<[^>]+>/g, '').trim() === post.title.trim() ? '' : heading
+  ).replace(/<(\/?)h1\b/gi, '<$1h2');
   const related = data.related || [];
   const comments = data.comments || post.comments || [];
   const topLevelComments = comments.filter((c) => !c.parent);
@@ -125,6 +130,11 @@ export default function BlogDetailsPage() {
     <>
       <Seo
         title={post.seo?.metaTitle || post.title}
+        absoluteTitle={
+          post.slug === '10-essential-features-every-business-website-should-have-in-2026'
+            ? '10 Essential Business Website Features | MetlifeDM'
+            : undefined
+        }
         description={post.seo?.metaDescription || post.excerpt}
         keywords={post.seo?.keywords?.length > 0 ? post.seo.keywords.join(', ') : undefined}
         ogImage={post.seo?.ogImage || post.coverImage?.url}
@@ -206,7 +216,7 @@ export default function BlogDetailsPage() {
               <div>
                 <div className="text-sm">{post.author?.firstName} {post.author?.lastName}</div>
                 <div className="text-mono text-xs text-slate">
-                  {formatDate(post.publishedAt || post.createdAt, 'medium')}
+                  {formatDate(post.publishedAt || post.createdAt, 'published')}
                 </div>
               </div>
             </div>
@@ -251,8 +261,16 @@ export default function BlogDetailsPage() {
         <Container className="max-w-3xl">
           <article
             className="prose prose-lg max-w-none"
-            dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.content) }}
+            dangerouslySetInnerHTML={{ __html: sanitizeRichText(body) }}
           />
+          <aside className="mt-12 border-t border-hairline pt-8">
+            <h2 className="text-display-sm">What should you work on first?</h2>
+            <p className="mt-4 leading-relaxed">
+              If people visit your site but rarely reach out, start with the mobile layout and the steps to request a quote.
+              See how we approach <Link className="link-underline" to="/services/professional-website-development-services">website design and SEO</Link>.
+              If the right customers rarely find you, review our <Link className="link-underline" to="/local-seo-services-for-small-business">local SEO services</Link>.
+            </p>
+          </aside>
 
           {/* Tags */}
           {post.tags?.length > 0 && (
@@ -364,7 +382,7 @@ export default function BlogDetailsPage() {
                     )}
                     <h3 className="text-display-sm mt-5 group-hover:text-ultra transition-colors duration-300">{r.title}</h3>
                     <div className="mt-2 text-mono text-xs uppercase tracking-widest text-slate">
-                      {timeAgo(r.publishedAt || r.createdAt)}
+                      {formatDate(r.publishedAt || r.createdAt, 'published')}
                     </div>
                   </Link>
                 </motion.div>

@@ -9,6 +9,7 @@ import { Modal } from '@/components/ui/Modal.jsx';
 import { Input, Textarea, Select } from '@/components/ui/index.jsx';
 import Button from '@/components/ui/Button.jsx';
 import { leadsApi } from '@/api/index.js';
+import { trackEvent } from '@/utils/analytics.js';
 import { getErrorMessage } from '@/api/client.js';
 import { cn } from '@/utils/format.js';
 
@@ -65,6 +66,7 @@ export default function PricingEnquiryModal({ open, onClose, service, plan }) {
         plan: plan || undefined,
       }),
     onSuccess: () => {
+      trackEvent('generate_lead', { lead_source: 'pricing_form', form_name: 'pricing_form' });
       toast.success("Thanks! We'll get back to you shortly.");
       reset();
       onClose();

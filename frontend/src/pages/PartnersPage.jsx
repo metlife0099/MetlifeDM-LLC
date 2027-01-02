@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
+import { trackEvent } from '@/utils/analytics.js';
 import {
   ArrowUpRight,
   Briefcase,
@@ -201,6 +202,7 @@ export default function PartnersPage() {
   const mutation = useMutation({
     mutationFn: leadsApi.submitPartnerInquiry,
     onSuccess: () => {
+      trackEvent('generate_lead', { lead_source: 'partner_form', form_name: 'partner_form' });
       toast.success("Application received — we'll review it and reply within 1-2 business days.");
       reset();
     },

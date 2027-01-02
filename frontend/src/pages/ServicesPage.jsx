@@ -130,10 +130,11 @@ export default function ServicesPage() {
                 may deserve attention first.
               </p>
               <p>
-                Affordability is about sequencing work responsibly. A clear scope shows what the team will deliver,
-                what the business must provide and how progress will be reviewed. It also prevents unrelated tasks
-                from consuming the budget. We do not describe a service as affordable by hiding necessary work or
-                promising results that cannot be verified.
+                If your site already attracts visitors, check what happens between a search and a sales call.
+                For example, a contractor might get dozens of requests outside the crew’s service area.
+                Our <Link to="/services/lead-generation" className="link-underline text-ink">lead generation services</Link> focus
+                on the jobs you want, the questions you ask and how your team follows up. A small change to a
+                quote form can be worth testing before you increase your ad budget.
               </p>
             </div>
           </div>

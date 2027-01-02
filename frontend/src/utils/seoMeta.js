@@ -64,6 +64,12 @@ const descriptionContext = (pathname, pageTitle) => {
 };
 
 export const buildSeoTitle = ({ title, absoluteTitle, siteName, pathname = '/' }) => {
+  if (!absoluteTitle && pathname.startsWith('/blog/') && title) {
+    const article = collapseWhitespace(title).replace(/\s*[|·-]\s*MetlifeDM( LLC)?$/i, '');
+    const branded = `${article} | MetlifeDM`;
+    if (branded.length >= TITLE_MIN && branded.length <= TITLE_MAX) return branded;
+    if (article.length >= TITLE_MIN && article.length <= TITLE_MAX) return article;
+  }
   const brand = collapseWhitespace(siteName) || 'MetlifeDM LLC';
   const suffix = ` · ${brand}`;
   const qualifier = absoluteTitle ? '' : detailQualifier(pathname);

@@ -10,6 +10,13 @@ import { CtaBanner, FaqAccordion, ProcessTimeline } from '@/components/sections/
 import { contentApi } from '@/api/index.js';
 import WishlistButton from '@/components/commerce/WishlistButton.jsx';
 import { sanitizeRichText } from '@/utils/sanitizeHtml.js';
+import { serviceOverview } from '@/utils/serviceOverview.js';
+
+const serviceTitles = {
+  'lead-generation': 'Lead Generation Services for Small Businesses | MetlifeDM',
+  'professional-content-creation': 'Content Creation Services for Small Businesses | MetlifeDM',
+  'brand-awareness-strategic-visibility': 'Brand Awareness and Visibility Services | MetlifeDM',
+};
 
 export default function ServiceDetailsPage() {
   const { slug } = useParams();
@@ -49,6 +56,7 @@ export default function ServiceDetailsPage() {
     <>
       <Seo
         title={service.seo?.metaTitle || service.title}
+        absoluteTitle={serviceTitles[slug]}
         description={service.seo?.metaDescription || service.shortDescription}
         keywords={service.seo?.keywords?.length > 0 ? service.seo.keywords.join(', ') : undefined}
         canonical={service.seo?.canonical}
@@ -59,7 +67,7 @@ export default function ServiceDetailsPage() {
             '@type': 'Service',
             name: service.title,
             description: service.shortDescription,
-            provider: { '@type': 'Organization', name: 'MetlifeDM LLC' },
+            provider: { '@id': 'https://www.metlifedm.com/#organization' },
             areaServed: 'US',
           },
           ...(service.process?.length > 0
@@ -124,18 +132,16 @@ export default function ServiceDetailsPage() {
                   <dt className="text-slate">Category</dt>
                   <dd className="text-ink">{service.category?.replace(/_/g, ' ')}</dd>
                 </div>
-                <div className="flex justify-between text-mono text-sm border-b border-hairline pb-3">
-                  <dt className="text-slate">Rating</dt>
-                  <dd className="text-ink flex items-center gap-1">
-                    <Star size={12} className="fill-ultra text-ultra" strokeWidth={0} />
-                    {reviews?.average || '—'}
-                    <span className="text-slate">({reviews?.count || 0})</span>
-                  </dd>
-                </div>
-                <div className="flex justify-between text-mono text-sm">
-                  <dt className="text-slate">Views</dt>
-                  <dd className="text-ink">{service.stats?.views?.toLocaleString() || 0}</dd>
-                </div>
+                {reviews?.count > 0 && (
+                  <div className="flex justify-between text-mono text-sm">
+                    <dt className="text-slate">Rating</dt>
+                    <dd className="text-ink flex items-center gap-1">
+                      <Star size={12} className="fill-ultra text-ultra" strokeWidth={0} />
+                      {reviews?.average || '—'}
+                      <span className="text-slate">({reviews?.count || 0})</span>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </div>
           </div>
@@ -147,10 +153,11 @@ export default function ServiceDetailsPage() {
         <Section tone="ivory" spacing="lg">
           <Container>
             <div className="grid gap-16 lg:grid-cols-[1fr_2fr]">
-              <Eyebrow number="01">Overview</Eyebrow>
+              <h2 className="text-display-md">What the service covers</h2>
               <div
+                data-service-description=""
                 className="prose prose-lg max-w-none text-lg text-ink leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: sanitizeRichText(service.description) }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichText(serviceOverview(service)) }}
               />
             </div>
           </Container>

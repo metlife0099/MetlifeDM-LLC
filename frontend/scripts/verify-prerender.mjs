@@ -88,6 +88,24 @@ for (const route of generatedRoutes) {
     [!/lorem ipsum|coming soon|placeholder content/i.test(html), 'must not contain placeholder content'],
   ];
 
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  if (route.startsWith('/blog/')) {
+    const article = main.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] || '';
+    checks.push([visibleText(article).length > 0, 'article body missing from initial HTML']);
+  }
+  if (route.startsWith('/case-studies/')) {
+    for (const step of ['The challenge', 'The solution', 'The result']) {
+      checks.push([main.includes(`>${step}</h3>`), `missing case study section "${step}"`]);
+    }
+  }
+  if (route.startsWith('/services/') && main.includes('Discuss this service')) {
+    const overview = main.match(/data-service-description=""[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
+    checks.push([visibleText(overview).length > 0, 'service description missing from initial HTML']);
+    checks.push([!visibleText(overview).includes('MedlifeDM'), 'incorrect brand name in service overview']);
+    if (route.endsWith('-diagnostic')) {
+      checks.push([!/\$\s*\d/.test(visibleText(overview)), 'unexpected diagnostic pricing in public copy']);
+    }
+  }
   if (route === '/portfolio' || route === '/industries/real-estate') {
     checks.push([html.includes('href="/portfolio/aurelia"'), 'must link to the Aurelia tour']);
   }

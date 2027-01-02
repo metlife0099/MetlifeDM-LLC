@@ -2,6 +2,44 @@ import { contentApi, leadsApi, settingsApi } from '@/api/index.js';
 import apiClient from '@/api/client.js';
 import { DEFAULT_PUBLIC_SETTINGS } from '@/utils/publicSettings.js';
 import { industryList, interiorDesign } from '@/content/industries.js';
+import { serviceOverview } from '@/utils/serviceOverview.js';
+
+// These routes render dedicated React pages, independent of CMS detail records.
+const customServices = new Set([
+  'search-engine-optimization-seo',
+  'google-ads-analytics-management',
+  'social-media-marketing-advertising',
+  'professional-website-development-services',
+]);
+
+// List endpoints omit article bodies, case study narratives and service details.
+// Never cache a list summary as a successfully loaded detail page.
+async function loadDetail(collection, slug, item) {
+  const { result, entry, load } = collection;
+  if (!load || entry?.source !== 'api') return { [result]: item };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const data = await load(slug, { prerender: '1' });
+      const detail = data?.[result];
+      if (detail?.slug !== slug || !collection.fields.every((field) => detail[field]?.trim())) {
+        throw new Error('Missing published content');
+      }
+      if (result === 'post') {
+        // Comments and reader-specific reactions belong to the live query.
+        const { comments: _comments, relatedPosts: _related, contentPlain: _plain, ...post } = detail;
+        return { post };
+      }
+      if (result === 'service') {
+        const { pricingPlans: _plans, comparisonTable: _table, relatedServices: _related, ...service } = detail;
+        return { service: { ...service, description: serviceOverview(service) }, reviews: data.reviews };
+      }
+      return data;
+    } catch (error) {
+      if (attempt === 2) throw new Error(`Could not prerender ${result} "${slug}": ${error.message}`);
+      await new Promise((resolve) => setTimeout(resolve, 750));
+    }
+  }
+}
 
 const siteUrl = import.meta.env.VITE_SITE_URL || 'https://www.metlifedm.com';
 if (!/^https?:\/\//i.test(apiClient.defaults.baseURL || '')) {
@@ -61,6 +99,7 @@ export const FALLBACK_SERVICES = [
     _id: 'static-analytics',
     title: 'Analytics & Conversion',
     slug: 'analytics-conversion-optimization',
+    description: '<p>We check which pages bring people to your contact form, whether successful submissions reach your team and which sources lead to qualified inquiries. We then test the tracking with consent enabled and disabled so your reports reflect what you can actually measure.</p>',
     category: 'analytics',
     icon: '⌁',
     shortDescription: 'Consent-aware tracking and reporting that connect marketing activity with enquiries, sales and business outcomes.',
@@ -229,21 +268,23 @@ export const seedRouteQueries = async (queryClient, route) => {
   }
 
   const detailCollections = [
-    { pattern: /^\/services\/([^/]+)$/, entry: content.services, fallback: FALLBACK_SERVICES, key: 'service', result: 'service' },
+    { pattern: /^\/services\/([^/]+)$/, entry: content.services, fallback: FALLBACK_SERVICES, key: 'service', result: 'service',
+      load: contentApi.getServiceBySlug, fields: ['description'] },
     { pattern: /^\/portfolio\/([^/]+)$/, entry: content.portfolio, fallback: [], key: 'portfolio', result: 'portfolio' },
-    { pattern: /^\/case-studies\/([^/]+)$/, entry: content.caseStudies, fallback: [], key: 'case-study', result: 'caseStudy' },
-    { pattern: /^\/blog\/([^/]+)$/, entry: content.posts, fallback: [], key: 'blog', result: 'post' },
+    { pattern: /^\/case-studies\/([^/]+)$/, entry: content.caseStudies, fallback: [], key: 'case-study', result: 'caseStudy',
+      load: contentApi.getCaseStudyBySlug, fields: ['challenge', 'solution', 'result'] },
+    { pattern: /^\/blog\/([^/]+)$/, entry: content.posts, fallback: [], key: 'blog', result: 'post',
+      load: contentApi.getPostBySlug, fields: ['content'] },
     { pattern: /^\/careers\/([^/]+)$/, entry: content.careers, fallback: [], key: 'career', result: 'job' },
   ];
   for (const collection of detailCollections) {
     const match = route.match(collection.pattern);
     if (!match) continue;
     const slug = decodeURIComponent(match[1]);
+    if (collection.key === 'service' && customServices.has(slug)) continue;
     const item = (collection.entry?.value || collection.fallback).find((candidate) => candidate?.slug === slug);
     if (item) {
-      const related = collection.result === 'post' ? { related: [], comments: [] } : {};
-      const reviews = collection.result === 'service' ? { reviews: [] } : {};
-      queryClient.setQueryData([collection.key, slug], { [collection.result]: item, ...related, ...reviews });
+      queryClient.setQueryData([collection.key, slug], await loadDetail(collection, slug, item));
     }
   }
 

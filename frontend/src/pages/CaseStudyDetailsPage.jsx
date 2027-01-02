@@ -27,6 +27,13 @@ const STORY_STEPS = [
   { key: 'result', label: 'The result', icon: TrendingUp },
 ];
 
+const caseTitles = {
+  'transforming-patient-access-through-a-modern-healthcare-digital-platform': 'Grand Health Institute Appointment Booking Website | MetlifeDM',
+  'building-a-digital-presence-that-generates-qualified-construction-leads': 'Buildcare Interiors Construction Website Case Study | MetlifeDM',
+  'modernizing-jms-global-exporters-with-a-scalable-corporate-digital-platform': 'JMS Global Exporters Website Case Study | MetlifeDM',
+  'transforming-art-by-bayshore-into-a-high-performance-digital-art-marketplace': 'Art By Bayshore Ecommerce Case Study | MetlifeDM',
+};
+
 export default function CaseStudyDetailsPage() {
   const { slug } = useParams();
   const [downloading, setDownloading] = useState(false);
@@ -73,6 +80,7 @@ export default function CaseStudyDetailsPage() {
     <>
       <Seo
         title={cs.seo?.metaTitle || cs.title}
+        absoluteTitle={caseTitles[slug]}
         description={cs.seo?.metaDescription || cs.tagline}
         keywords={cs.seo?.keywords?.length > 0 ? cs.seo.keywords.join(', ') : undefined}
         ogImage={cs.seo?.ogImage || cs.heroImage?.url}
@@ -135,7 +143,7 @@ export default function CaseStudyDetailsPage() {
             <motion.div {...fadeUp}>
               <div className="text-eyebrow text-ivory/50 mb-4">01 / Results</div>
               <h2 className="text-display-lg text-ivory mb-14">
-                What we <span className="text-italic-fraunces text-ultra-soft">moved.</span>
+                Project <span className="text-italic-fraunces text-ultra-soft">outcomes.</span>
               </h2>
             </motion.div>
             <div className="grid gap-6 md:grid-cols-3">
@@ -179,18 +187,14 @@ export default function CaseStudyDetailsPage() {
       {steps.length > 0 && (
         <Section tone="ivory" spacing="lg">
           <Container>
-            <motion.div {...fadeUp} className="grid gap-16 lg:grid-cols-[1fr_2fr]">
+            <div className="grid gap-16 lg:grid-cols-[1fr_2fr]">
               <div className="lg:sticky lg:top-32 lg:self-start">
-                <Eyebrow number="02">The story</Eyebrow>
+                <h2 className="text-display-md">How we worked with {cs.client}</h2>
               </div>
               <div className="space-y-12 max-w-3xl">
-                {steps.map((s, i) => (
-                  <motion.div
+                {steps.map((s) => (
+                  <div
                     key={s.key}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     className="flex gap-5"
                   >
                     <div className="w-11 h-11 shrink-0 rounded-full border border-hairline grid place-items-center">
@@ -200,10 +204,10 @@ export default function CaseStudyDetailsPage() {
                       <h3 className="text-display-sm mb-3">{s.label}</h3>
                       <p className="text-lg text-slate leading-relaxed whitespace-pre-line">{cs[s.key]}</p>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </Container>
         </Section>
       )}

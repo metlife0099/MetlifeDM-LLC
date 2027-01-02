@@ -37,7 +37,7 @@ export const contentApi = {
   // Services
   listServices: (params) => apiClient.get(E.services.list, { params }).then(unwrapMeta),
   getServiceCategories: () => apiClient.get(E.services.categories).then(unwrap),
-  getServiceBySlug: (slug) => apiClient.get(E.services.bySlug(slug)).then(unwrap),
+  getServiceBySlug: (slug, params) => apiClient.get(E.services.bySlug(slug), { params }).then(unwrap),
 
   // Industries
   listIndustries: (params) => apiClient.get(E.industries.list, { params }).then(unwrapMeta),
@@ -68,7 +68,7 @@ export const contentApi = {
 
   // Blog
   listPosts: (params) => apiClient.get(E.blog.list, { params }).then(unwrapMeta),
-  getPostBySlug: (slug) => apiClient.get(E.blog.bySlug(slug)).then(unwrap),
+  getPostBySlug: (slug, params) => apiClient.get(E.blog.bySlug(slug), { params }).then(unwrap),
   getBlogCategories: () => apiClient.get(E.blog.categories).then(unwrap),
   likePost: (id) => apiClient.post(E.blog.like(id)).then(unwrap),
   commentOnPost: (id, data) => apiClient.post(E.blog.comment(id), data).then(unwrap),
@@ -85,12 +85,20 @@ export const contentApi = {
 };
 
 /* ===================== LEADS ===================== */
+const confirmedSubmission = (response) => {
+  // A static host can return the HTML shell with HTTP 200 for an unmatched API path.
+  if (response.data?.success !== true) {
+    throw new Error('We could not confirm your request. Please try again.');
+  }
+  return unwrap(response);
+};
+
 export const leadsApi = {
-  submitContact: (data) => apiClient.post(E.contact, data).then(unwrap),
-  bookConsultation: (data) => apiClient.post(E.consultations, data).then(unwrap),
-  submitPartnerInquiry: (data) => apiClient.post(E.partnerInquiries, data).then(unwrap),
-  submitPricingEnquiry: (data) => apiClient.post(E.pricingEnquiries, data).then(unwrap),
-  subscribeNewsletter: (data) => apiClient.post(E.newsletter.subscribe, data).then(unwrap),
+  submitContact: (data) => apiClient.post(E.contact, data).then(confirmedSubmission),
+  bookConsultation: (data) => apiClient.post(E.consultations, data).then(confirmedSubmission),
+  submitPartnerInquiry: (data) => apiClient.post(E.partnerInquiries, data).then(confirmedSubmission),
+  submitPricingEnquiry: (data) => apiClient.post(E.pricingEnquiries, data).then(confirmedSubmission),
+  subscribeNewsletter: (data) => apiClient.post(E.newsletter.subscribe, data).then(confirmedSubmission),
   listCareers: (params) => apiClient.get(E.careers.list, { params }).then(unwrapMeta),
   getCareerBySlug: (slug) => apiClient.get(E.careers.bySlug(slug)).then(unwrap),
   applyToJob: (id, formData) =>

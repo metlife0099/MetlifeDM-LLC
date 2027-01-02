@@ -37,7 +37,9 @@ export const bySlug = asyncHandler(async (req, res) => {
     .lean();
   if (!post) throw ApiError.notFound('Post not found');
 
-  Blog.updateOne({ _id: post._id }, { $inc: { views: 1 } }).catch(() => {});
+  if (req.query.prerender !== '1') {
+    Blog.updateOne({ _id: post._id }, { $inc: { views: 1 } }).catch(() => {});
+  }
 
   // Public response: only approved, non-spam comments. Never expose the raw
   // guestEmail or the full likedBy user-id list — reduce each comment to a

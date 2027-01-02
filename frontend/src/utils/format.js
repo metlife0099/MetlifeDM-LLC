@@ -30,6 +30,7 @@ export const formatDate = (date, style = 'medium') => {
   if (!date) return '';
   const d = new Date(date);
   const styles = {
+    published: { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' },
     short: { month: 'short', day: 'numeric', year: 'numeric' },
     medium: { month: 'long', day: 'numeric', year: 'numeric' },
     long: { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' },

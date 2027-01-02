@@ -10,7 +10,7 @@ import Seo from '@/components/seo/Seo.jsx';
 import { CtaBanner } from '@/components/sections/index.jsx';
 import { contentApi } from '@/api/index.js';
 import { useDebounce } from '@/hooks/index.js';
-import { formatDate, cn, timeAgo, initials } from '@/utils/format.js';
+import { formatDate, cn, initials } from '@/utils/format.js';
 
 const cardShell =
   'bg-white border border-hairline transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-ink hover:-translate-y-1.5 hover:shadow-[0_32px_70px_-24px_rgba(10,23,48,0.28)]';
@@ -201,7 +201,7 @@ export default function BlogPage() {
                         <div className="text-mono text-xs uppercase tracking-widest text-slate flex items-center gap-3 flex-wrap">
                           <span>{featured.author?.firstName || 'MetlifeDM'}</span>
                           <span className="opacity-40">·</span>
-                          <span>{formatDate(featured.publishedAt || featured.createdAt, 'medium')}</span>
+                          <span>{formatDate(featured.publishedAt || featured.createdAt, 'published')}</span>
                           {featured.readingTime && (
                             <>
                               <span className="opacity-40">·</span>
@@ -264,7 +264,7 @@ export default function BlogPage() {
                           <p className="text-slate text-sm mt-3 leading-relaxed line-clamp-2">{post.excerpt}</p>
                         )}
                         <div className="mt-5 pt-4 border-t border-hairline flex items-center gap-3 text-mono text-xs uppercase tracking-widest text-slate">
-                          <span>{timeAgo(post.publishedAt || post.createdAt)}</span>
+                          <span>{formatDate(post.publishedAt || post.createdAt, 'published')}</span>
                           {post.readingTime && (
                             <>
                               <span className="opacity-40">·</span>

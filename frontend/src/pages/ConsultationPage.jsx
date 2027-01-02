@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -13,11 +13,13 @@ import Seo from '@/components/seo/Seo.jsx';
 import { leadsApi } from '@/api/index.js';
 import { getErrorMessage } from '@/api/client.js';
 import { BUDGET_OPTIONS, TIMELINE_OPTIONS, SERVICE_CATEGORIES } from '@/utils/constants.js';
-import { cn, formatDate } from '@/utils/format.js';
+import { cn } from '@/utils/format.js';
+import { consultationDates, formatConsultationDate } from '@/utils/consultationDates.js';
+import { trackEvent } from '@/utils/analytics.js';
 
 const consultationSchema = z.object({
-  firstName: z.string().min(1, 'Required'),
-  lastName: z.string().min(1, 'Required'),
+  firstName: z.string().trim().min(2, 'At least 2 characters'),
+  lastName: z.string().trim().min(2, 'At least 2 characters'),
   email: z.string().email('Enter a valid email'),
   phone: z.string().min(7, 'Enter a valid phone number'),
   company: z.string().optional(),
@@ -35,23 +37,6 @@ const consultationSchema = z.object({
   additionalNotes: z.string().optional(),
   agreeTerms: z.literal(true, { errorMap: () => ({ message: 'Please accept the terms' }) }),
 });
-
-// Offer convenient business-day preferences. These are not live availability;
-// the team confirms the final time after reviewing the request.
-const generateDates = () => {
-  const dates = [];
-  const today = new Date();
-  let d = new Date(today);
-  d.setDate(d.getDate() + 1);
-  while (dates.length < 10) {
-    const day = d.getDay();
-    if (day !== 0 && day !== 6) {
-      dates.push(new Date(d));
-    }
-    d.setDate(d.getDate() + 1);
-  }
-  return dates;
-};
 
 const TIME_SLOTS = [
   '09:00', '10:00', '11:00', '12:00',
@@ -72,22 +57,21 @@ const TIMEZONES = [
 ];
 
 export default function ConsultationPage() {
-  const dates = generateDates();
-  const [selectedDate, setSelectedDate] = useState(dates[0].toISOString().split('T')[0]);
-  const [selectedTime, setSelectedTime] = useState('');
-  const [meetingType, setMeetingType] = useState('google_meet');
+  const [dates, setDates] = useState([]);
 
   const {
     register,
     handleSubmit,
     reset,
+    getValues,
     setValue,
     watch,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(consultationSchema),
     defaultValues: {
-      preferredDate: selectedDate,
+      preferredDate: '',
+      preferredTimeSlot: '',
       timezone: 'America/New_York',
       durationMinutes: 30,
       meetingType: 'google_meet',
@@ -98,20 +82,39 @@ export default function ConsultationPage() {
 
   const services = watch('servicesInterested') || [];
   const timezone = watch('timezone');
+  const selectedDate = watch('preferredDate');
+  const selectedTime = watch('preferredTimeSlot');
+  const meetingType = watch('meetingType');
+
+  // A static deployment can outlive every date available at build time.
+  useEffect(() => {
+    const refresh = () => {
+      const options = consultationDates(timezone);
+      setDates(options);
+      if (!options.includes(getValues('preferredDate'))) {
+        setValue('preferredDate', options[0]);
+        setValue('preferredTimeSlot', '');
+      }
+    };
+    refresh();
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+  }, [timezone, getValues, setValue]);
 
   const mutation = useMutation({
     mutationFn: leadsApi.bookConsultation,
     onSuccess: () => {
+      trackEvent('generate_lead', { lead_source: 'consultation_form', form_name: 'consultation_form' });
       toast.success('Consultation request received. We will confirm availability by email.');
       reset({
         preferredDate: selectedDate,
-        timezone: 'America/New_York',
+        preferredTimeSlot: '',
+        timezone,
         durationMinutes: 30,
         meetingType: 'google_meet',
         urgency: 'exploring',
         servicesInterested: [],
       });
-      setSelectedTime('');
     },
     onError: (e) => toast.error(getErrorMessage(e)),
   });
@@ -119,9 +122,14 @@ export default function ConsultationPage() {
   const onSubmit = (data) => {
     // eslint-disable-next-line no-unused-vars
     const { agreeTerms, ...payload } = data;
-    payload.preferredDate = selectedDate;
-    payload.preferredTimeSlot = selectedTime;
-    payload.meetingType = meetingType;
+    const options = consultationDates(timezone);
+    if (!options.includes(payload.preferredDate)) {
+      setDates(options);
+      setValue('preferredDate', options[0]);
+      setValue('preferredTimeSlot', '');
+      toast.error('That date has passed. Please choose a new date and time.');
+      return;
+    }
     // Unfilled optional fields (empty Select/Input) come through as "" —
     // strip them so the backend's optional/enum validators see them as
     // absent rather than an invalid empty-string value.
@@ -138,16 +146,6 @@ export default function ConsultationPage() {
     setValue('servicesInterested', next);
   };
 
-  const pickDate = (d) => {
-    const iso = d.toISOString().split('T')[0];
-    setSelectedDate(iso);
-    setValue('preferredDate', iso);
-  };
-
-  const pickTime = (t) => {
-    setSelectedTime(t);
-    setValue('preferredTimeSlot', t);
-  };
 
   return (
     <>
@@ -193,6 +191,8 @@ export default function ConsultationPage() {
       <Section tone="ivory" spacing="lg">
         <Container>
           <motion.form
+            id="consultation-form"
+            name="consultation_form"
             onSubmit={handleSubmit(onSubmit)}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -284,28 +284,29 @@ export default function ConsultationPage() {
               <div>
                 <Eyebrow number="03">Preferred date</Eyebrow>
                 <p className="mt-3 text-xs leading-relaxed text-slate">Dates shown are request options, not live calendar availability.</p>
-                <div className="mt-6 grid grid-cols-5 gap-2">
-                  {dates.map((d) => {
-                    const iso = d.toISOString().split('T')[0];
+                <div className="mt-6 grid min-h-52 grid-cols-5 gap-2">
+                  {dates.map((iso) => {
                     const active = selectedDate === iso;
                     return (
                       <button
                         key={iso}
                         type="button"
-                        onClick={() => pickDate(d)}
+                        aria-pressed={active}
+                        aria-label={formatConsultationDate(iso)}
+                        onClick={() => setValue('preferredDate', iso, { shouldValidate: true })}
                         className={cn(
-                          'p-3 border text-center transition-colors',
+                          'px-1 py-3 border text-center transition-colors',
                           active ? 'bg-ink text-ivory border-ink' : 'border-hairline hover:border-ink'
                         )}
                       >
                         <div className="text-mono text-[0.65rem] uppercase tracking-widest opacity-60">
-                          {d.toLocaleDateString('en-US', { weekday: 'short' })}
+                          {formatConsultationDate(iso, { weekday: 'short' })}
                         </div>
                         <div className="text-display-sm mt-1 num-plate">
-                          {d.getDate()}
+                          {Number(iso.slice(-2))}
                         </div>
                         <div className="text-mono text-[0.65rem] uppercase tracking-widest opacity-60 mt-1">
-                          {d.toLocaleDateString('en-US', { month: 'short' })}
+                          {formatConsultationDate(iso, { month: 'short' })}
                         </div>
                       </button>
                     );
@@ -323,7 +324,8 @@ export default function ConsultationPage() {
                     <button
                       key={t}
                       type="button"
-                      onClick={() => pickTime(t)}
+                      aria-pressed={selectedTime === t}
+                      onClick={() => setValue('preferredTimeSlot', t, { shouldValidate: true })}
                       className={cn(
                         'p-3 border text-mono text-xs uppercase tracking-widest transition-colors',
                         selectedTime === t
@@ -353,7 +355,8 @@ export default function ConsultationPage() {
                     <button
                       key={value}
                       type="button"
-                      onClick={() => setMeetingType(value)}
+                      aria-pressed={meetingType === value}
+                      onClick={() => setValue('meetingType', value)}
                       className={cn(
                         'p-4 border flex flex-col items-center gap-2 transition-colors',
                         meetingType === value
@@ -380,7 +383,7 @@ export default function ConsultationPage() {
                     Requested window
                   </div>
                   <div className="text-display-sm">
-                    {formatDate(selectedDate, 'long')}
+                    {formatConsultationDate(selectedDate)}
                   </div>
                   <div className="text-mono text-sm text-ink mt-2">
                     {selectedTime} {TIMEZONES.find((item) => item.value === timezone)?.label} · 30 minutes · {MEETING_TYPES.find((m) => m.value === meetingType)?.label}

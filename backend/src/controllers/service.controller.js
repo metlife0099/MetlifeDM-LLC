@@ -41,7 +41,9 @@ export const getServiceBySlug = asyncHandler(async (req, res) => {
   ]);
 
   // Increment views (fire & forget)
-  Service.updateOne({ _id: service._id }, { $inc: { 'stats.views': 1 } }).catch(() => {});
+  if (req.query.prerender !== '1') {
+    Service.updateOne({ _id: service._id }, { $inc: { 'stats.views': 1 } }).catch(() => {});
+  }
 
   return ApiResponse.ok(
     res,
