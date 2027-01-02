@@ -15,6 +15,7 @@ const publicRoutes = [
   '/services/professional-website-development-services',
   '/services/social-media-marketing-advertising',
   '/local-seo-services-for-small-business',
+  '/contractor-lead-cost-calculator',
   '/miami-digital-marketing',
   '/diagnostic',
   '/pasco',

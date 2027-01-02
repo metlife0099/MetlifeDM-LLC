@@ -51,10 +51,10 @@ const SOLUTIONS = [
     href: '/services',
   },
   {
-    title: 'Lead generation journeys',
-    description: 'Connect campaigns and organic visibility to focused pages, clear calls to action and enquiry forms that collect useful project details.',
-    label: 'Discuss a construction lead generation strategy',
-    href: '/consultation',
+    title: 'Lead generation for contractors',
+    description: 'Compare calls and estimate requests with signed projects. A lead source that keeps your phone busy can still cost more per booked job.',
+    label: 'Try the contractor lead cost calculator',
+    href: '/contractor-lead-cost-calculator',
   },
 ];
 
@@ -67,24 +67,24 @@ const COMPANY_TYPES = [
 
 const FAQS = [
   {
-    question: 'How can SEO help a construction company generate enquiries?',
-    answer: 'Construction SEO helps search engines and prospective clients understand your services, locations, expertise and completed work. A useful strategy combines technical foundations, focused service pages, local visibility, project content and clear enquiry paths.',
+    question: 'How can local SEO help a construction company get inquiries?',
+    answer: 'Start with one service you want to sell. For a basement conversion, show a finished project, explain the site constraints and name the area you serve. Give homeowners a way to request a similar project directly from that page.',
   },
   {
     question: 'Do Google Ads work for contractors and construction firms?',
-    answer: 'Google Ads can support construction lead generation when campaigns target relevant services and locations, exclude unsuitable searches, use focused landing pages and measure meaningful enquiries. Results depend on the market, budget, offer, website and sales follow-up.',
+    answer: 'Search ads can reach someone looking for a contractor today. Pick one trade and the area your crew can cover. Track which calls lead to site visits and signed estimates before expanding to more towns.',
   },
   {
     question: 'What should a construction company website include?',
-    answer: 'A strong construction website should explain services and service areas, show genuine project examples, establish credibility, work well on mobile devices, load quickly and provide a clear way for prospective clients to share project requirements.',
+    answer: 'Show what you build, where you work and how to get an estimate. Pair project photos with the original brief and decisions your crew made. Ask for a ZIP code, project type and timeline so the person returning the call can prepare.',
   },
   {
     question: 'How much does construction digital marketing cost?',
-    answer: 'Cost depends on the selected channels, geographic reach, competition, website condition, content requirements, advertising budget and implementation scope. MetlifeDM recommends priorities after understanding the business rather than publishing a one-size-fits-all package.',
+    answer: 'Ask for separate figures for website work, monthly management and ad spend. A contractor with clear service pages may only need call tracking and campaign changes. A builder with an outdated portfolio may need project photography and new pages first.',
   },
   {
     question: 'How quickly can construction marketing produce results?',
-    answer: 'Timelines vary by channel and starting position. Paid campaigns may begin collecting data sooner, while SEO and content generally require sustained implementation. We set realistic measurement points and do not guarantee rankings, enquiries, or revenue.',
+    answer: 'Ads can start bringing visits once a campaign is approved. Search visibility can take longer to change. Review the fit of early inquiries first and allow for your usual bidding cycle before comparing the cost of signed jobs.',
   },
 ];
 
@@ -109,7 +109,10 @@ export default function ConstructionIndustryPage({ industry }) {
         }}
       />
 
-      <IndustryIntro industry={industry} heading="Digital Marketing That Helps Construction Companies Generate More Leads" />
+      <IndustryIntro
+        industry={industry}
+        heading="Digital Marketing That Helps Construction Companies Generate More Leads"
+      />
       <IndustryOverview industry={industry} />
       <IndustryTopics industry={{ ...industry, challenges: industry.challenges ?? CHALLENGES }} />
 
@@ -117,7 +120,11 @@ export default function ConstructionIndustryPage({ industry }) {
         <Container>
           <div className="max-w-3xl mb-14">
             <div className="text-eyebrow text-ivory/50">02 / Construction marketing solutions</div>
-            <h2 className="text-display-lg text-ivory mt-4">Services designed around visibility, trust and qualified project enquiries.</h2>
+            <h2 className="text-display-lg text-ivory mt-4">How we help contractors attract the right projects</h2>
+            <p className="mt-5 text-ivory/80 leading-relaxed">
+              Say your crew takes on whole-home remodels. A search for a drywall patch might bring a call but it takes time away from quoting the work you want.
+              We review those searches with you, narrow the ads and show the size of projects you handle before someone requests an estimate.
+            </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SOLUTIONS.map((solution) => (
@@ -138,7 +145,7 @@ export default function ConstructionIndustryPage({ industry }) {
         <Container>
           <div className="max-w-3xl mb-14">
             <Eyebrow number="03">Who we help</Eyebrow>
-            <h2 className="text-display-lg mt-4">Digital growth support for construction companies with clear commercial goals.</h2>
+            <h2 className="text-display-lg mt-4">What should a potential client see first?</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             {COMPANY_TYPES.map(([title, description]) => (
@@ -156,9 +163,9 @@ export default function ConstructionIndustryPage({ industry }) {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <div>
               <div className="text-eyebrow text-ivory/50">04 / Construction client example</div>
-              <h2 className="text-display-lg text-ivory mt-4">Buildcare Interiors: building a professional digital foundation.</h2>
+              <h2 className="text-display-lg text-ivory mt-4">How Buildcare Interiors shows its work online</h2>
               <p className="text-ivory/70 mt-6 leading-relaxed">
-                Buildcare Interiors moved from referral-led visibility to a modern responsive website with clearer service information and an online enquiry path.
+                A referral used to be the main way to learn about Buildcare Interiors. The new site gives potential clients a place to review services on their phone and ask about a project.
               </p>
               <Link
                 to="/case-studies/building-a-digital-presence-that-generates-qualified-construction-leads"
@@ -181,7 +188,7 @@ export default function ConstructionIndustryPage({ industry }) {
         <Container>
           <div className="max-w-3xl mb-12">
             <Eyebrow number="05">Construction marketing FAQs</Eyebrow>
-            <h2 className="text-display-lg mt-4">Questions construction companies ask before investing in digital marketing.</h2>
+            <h2 className="text-display-lg mt-4">Choosing a construction digital marketing agency</h2>
           </div>
           <div className="divide-y divide-hairline border-y border-hairline">
             {FAQS.map(({ question, answer }) => (

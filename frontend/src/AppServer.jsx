@@ -15,6 +15,7 @@ import GoogleAdsPricingPage from '@/pages/GoogleAdsPricingPage.jsx';
 import WebsiteDesignSeoPage from '@/pages/WebsiteDesignSeoPage.jsx';
 import SocialGrowthPage from '@/pages/SocialGrowthPage.jsx';
 import LocalSeoServicesPage from '@/pages/LocalSeoServicesPage.jsx';
+import ContractorCalculatorPage from '@/pages/ContractorCalculatorPage.jsx';
 import MiamiDigitalMarketingPage from '@/pages/MiamiDigitalMarketingPage.jsx';
 import DiagnosticPage from '@/pages/DiagnosticPage.jsx';
 import PascoPage from '@/pages/PascoPage.jsx';
@@ -58,6 +59,7 @@ export default function AppServer() {
           <Route path="services/social-media-marketing-advertising" element={<SocialGrowthPage />} />
           <Route path="services/:slug" element={<ServiceDetailsPage />} />
           <Route path="local-seo-services-for-small-business" element={<LocalSeoServicesPage />} />
+          <Route path="contractor-lead-cost-calculator" element={<ContractorCalculatorPage />} />
           <Route path="pricing" element={<Navigate to="/services" replace />} />
           <Route path="growth-solutions" element={<Navigate to="/services/professional-website-development-services" replace />} />
           <Route path="miami-digital-marketing" element={<MiamiDigitalMarketingPage />} />

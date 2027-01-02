@@ -11,6 +11,7 @@ const priorityRoutes = [
   '/services/professional-website-development-services',
   '/services/social-media-marketing-advertising',
   '/local-seo-services-for-small-business',
+  '/contractor-lead-cost-calculator',
   '/miami-digital-marketing',
   '/about',
   '/industries',
@@ -193,6 +194,14 @@ if (new Set(serviceDescriptions.filter(Boolean)).size < 5) {
 }
 
 const constructionHtml = await readFile(routeFile('/industries/construction'), 'utf8');
+const calculator = await readFile(routeFile('/contractor-lead-cost-calculator'), 'utf8');
+if (!constructionHtml.includes('href="/contractor-lead-cost-calculator"') ||
+    !calculator.includes('href="/contractor-lead-worksheet.csv"') ||
+    !visibleText(calculator).includes('Cost per booked job') ||
+    !calculator.includes('href="/industries/construction"')) {
+  failures.push('Contractor calculator needs initial results, worksheet and links to and from construction');
+}
+await readFile(path.join(DIST_DIR, 'contractor-lead-worksheet.csv'), 'utf8');
 const constructionChecks = [
   [constructionHtml.includes('<title>Digital Marketing for Construction Companies | MetlifeDM</title>'), 'must use the approved construction SEO title'],
   [constructionHtml.includes('content="Grow your construction business with SEO, Google Ads, website development and lead generation strategies designed to attract more qualified project enquiries."'), 'must use the approved construction meta description'],
@@ -306,8 +315,8 @@ for (const edgePath of ['sitemap.xml', 'robots.txt']) {
 
 const renderConfig = await readFile(path.resolve('../render.yaml'), 'utf8');
 for (const [source, destination] of [
-  ['/sitemap.xml', 'https://api.metlifedm.com/api/v1/seo/sitemap.xml'],
-  ['/robots.txt', 'https://api.metlifedm.com/api/v1/seo/robots.txt'],
+  ['/sitemap.xml', 'https://metlifedm-llc-backend.onrender.com/api/v1/seo/sitemap.xml'],
+  ['/robots.txt', 'https://metlifedm-llc-backend.onrender.com/api/v1/seo/robots.txt'],
 ]) {
   const routeRule = new RegExp(`source:\\s*${source.replaceAll('.', '\\.')}\\s+destination:\\s*${destination.replaceAll('.', '\\.')}`);
   if (!routeRule.test(renderConfig)) failures.push(`render.yaml: missing backend rewrite for ${source}`);

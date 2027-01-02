@@ -1,0 +1,3 @@
+Inquiry month,Source,Trade or job type,Spend USD,Unique inquiries,Estimates sent,Jobs booked,Cost per lead USD,Cost per estimate USD,Cost per booked job USD,Booking rate (%),Follow-up question
+Example A,Search ads,Kitchen remodel,1200,24,12,4,"=IF(E2>0,D2/E2,"""")","=IF(F2>0,D2/F2,"""")","=IF(G2>0,D2/G2,"""")","=IF(E2>0,100*G2/E2,"""")",Which estimates are still open?
+Example B,Directory,Kitchen remodel,1200,40,8,2,"=IF(E3>0,D3/E3,"""")","=IF(F3>0,D3/F3,"""")","=IF(G3>0,D3/G3,"""")","=IF(E3>0,100*G3/E3,"""")",How many calls were outside the service area?

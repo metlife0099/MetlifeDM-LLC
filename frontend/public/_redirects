@@ -1,6 +1,6 @@
-/api/*         https://api.metlifedm.com/api/:splat              200!
-/sitemap.xml  https://api.metlifedm.com/api/v1/seo/sitemap.xml  200!
-/robots.txt    https://api.metlifedm.com/api/v1/seo/robots.txt   200!
+/api/*         https://metlifedm-llc-backend.onrender.com/api/:splat              200!
+/sitemap.xml  https://metlifedm-llc-backend.onrender.com/api/v1/seo/sitemap.xml  200!
+/robots.txt    https://metlifedm-llc-backend.onrender.com/api/v1/seo/robots.txt   200!
 
 # Dynamic CMS slugs and authenticated sub-routes remain client-rendered.
 /services/*       /public-shell.html  200

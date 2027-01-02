@@ -216,19 +216,7 @@ Each URL includes a `<lastmod>` from the DB's `updatedAt`. Only entities where `
 
 ### Static fallback
 
-`frontend/public/sitemap.xml` exists as a static fallback for edge caches. In production, ensure your hosting redirects `/sitemap.xml` to the backend URL, OR replace the static file's content with a `<sitemapindex>` pointing to the dynamic one:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://api.metlifedm.com/api/v1/sitemap.xml</loc>
-    <lastmod>2026-07-04T00:00:00.000Z</lastmod>
-  </sitemap>
-</sitemapindex>
-```
-
-That way Google fetches the static file at your apex, sees the sitemap-index, and follows through to the dynamic one.
+The public sitemap at `https://www.metlifedm.com/sitemap.xml` is a rewrite to `https://metlifedm-llc-backend.onrender.com/api/v1/seo/sitemap.xml`. The build renames the static backup to `sitemap-fallback.xml` so it cannot shadow the dynamic endpoint. Keep the public URL on the website host. Verify HTTP 200, XML content and the latest published routes after deployment.
 
 ---
 
@@ -371,15 +359,14 @@ Facebook and LinkedIn cache OG data aggressively. Force a refresh:
 
 Two possibilities:
 
-1. **Backend not routing `/sitemap.xml`** — check that `seo.routes.js` is mounted in `routes/index.js` at the root, not under `/api/v1`.
-2. **Frontend host not proxying** — the sitemap must be accessible at `metlifedm.com/sitemap.xml`, not just at `api.metlifedm.com/sitemap.xml`. Add a rewrite in `frontend/vercel.json`:
+1. Check that the backend responds at `/api/v1/seo/sitemap.xml` and `/api/v1/seo/robots.txt`.
+2. Check the deployed host rules against `render.yaml`. For Vercel, keep these entries before any wildcard in the existing rewrites array.
 
 ```json
 {
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "https://api.metlifedm.com/sitemap.xml" },
-    { "source": "/robots.txt", "destination": "https://api.metlifedm.com/robots.txt" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/sitemap.xml", "destination": "https://metlifedm-llc-backend.onrender.com/api/v1/seo/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "https://metlifedm-llc-backend.onrender.com/api/v1/seo/robots.txt" }
   ]
 }
 ```

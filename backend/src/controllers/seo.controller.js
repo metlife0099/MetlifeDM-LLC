@@ -31,6 +31,7 @@ export const sitemap = asyncHandler(async (req, res) => {
     { path: '/blog', priority: 0.9, changefreq: 'daily' },
     { path: '/miami-digital-marketing', priority: 0.9, changefreq: 'weekly' },
     { path: '/local-seo-services-for-small-business', priority: 0.9, changefreq: 'weekly' },
+    { path: '/contractor-lead-cost-calculator', priority: 0.7, changefreq: 'monthly' },
     { path: '/services/search-engine-optimization-seo', priority: 0.9, changefreq: 'weekly' },
     { path: '/services/google-ads-analytics-management', priority: 0.9, changefreq: 'weekly' },
     { path: '/services/professional-website-development-services', priority: 0.9, changefreq: 'weekly' },

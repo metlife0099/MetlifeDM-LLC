@@ -37,13 +37,13 @@ services:
       # Proxy browser API requests before applying any HTML route mapping.
       - type: rewrite
         source: /api/*
-        destination: https://api.metlifedm.com/api/*
+        destination: https://metlifedm-llc-backend.onrender.com/api/*
       - type: rewrite
         source: /sitemap.xml
-        destination: https://api.metlifedm.com/api/v1/seo/sitemap.xml
+        destination: https://metlifedm-llc-backend.onrender.com/api/v1/seo/sitemap.xml
       - type: rewrite
         source: /robots.txt
-        destination: https://api.metlifedm.com/api/v1/seo/robots.txt
+        destination: https://metlifedm-llc-backend.onrender.com/api/v1/seo/robots.txt
 
       # Render must map clean public URLs to their own prerendered documents.
       # Keep these before every client-side fallback rule.
@@ -68,6 +68,9 @@ services:
       - type: rewrite
         source: /local-seo-services-for-small-business
         destination: /local-seo-services-for-small-business.html
+      - type: rewrite
+        source: /contractor-lead-cost-calculator
+        destination: /contractor-lead-cost-calculator.html
       - type: rewrite
         source: /miami-digital-marketing
         destination: /miami-digital-marketing.html

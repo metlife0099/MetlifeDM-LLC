@@ -27,6 +27,7 @@ const SeoPricingPage = lazy(() => import('@/pages/SeoPricingPage.jsx'));
 const GoogleAdsPricingPage = lazy(() => import('@/pages/GoogleAdsPricingPage.jsx'));
 const SocialGrowthPage = lazy(() => import('@/pages/SocialGrowthPage.jsx'));
 const LocalSeoServicesPage = lazy(() => import('@/pages/LocalSeoServicesPage.jsx'));
+const ContractorCalculatorPage = lazy(() => import('@/pages/ContractorCalculatorPage.jsx'));
 const PortfolioPage = lazy(() => import('@/pages/PortfolioPage.jsx'));
 const AureliaPage = lazy(() => import('@/pages/AureliaPage.jsx'));
 const PortfolioDetailsPage = lazy(() => import('@/pages/PortfolioDetailsPage.jsx'));
@@ -122,6 +123,7 @@ export default function App() {
         <Route path="services/social-media-marketing-advertising" element={withSuspense(SocialGrowthPage, 'Social Media Marketing')} />
         <Route path="services/:slug" element={withSuspense(ServiceDetailsPage, 'Service')} />
         <Route path="local-seo-services-for-small-business" element={withSuspense(LocalSeoServicesPage, 'Local SEO Services')} />
+        <Route path="contractor-lead-cost-calculator" element={withSuspense(ContractorCalculatorPage, 'Contractor Lead Cost Calculator')} />
         <Route path="pricing" element={<Navigate to="/services" replace />} />
         <Route path="growth-solutions" element={<Navigate to="/services/professional-website-development-services" replace />} />
         <Route path="miami-digital-marketing" element={withSuspense(MiamiDigitalMarketingPage, 'Miami Digital Marketing')} />

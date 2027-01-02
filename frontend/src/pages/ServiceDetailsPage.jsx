@@ -149,6 +149,18 @@ export default function ServiceDetailsPage() {
       </Section>
 
       {/* Overview */}
+      {slug === 'lead-generation' && (
+        <Section spacing="sm" tone="ivorySoft">
+          <Container>
+            <h2 className="text-display-sm">Which leads turn into booked work?</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed">
+              If you quote projects, compare each channel by how many estimates get signed.
+              Our <Link to="/contractor-lead-cost-calculator" className="text-ultra underline">free contractor lead cost calculator</Link> shows
+              how two campaigns with the same budget can produce very different costs per job.
+            </p>
+          </Container>
+        </Section>
+      )}
       {service.description && (
         <Section tone="ivory" spacing="lg">
           <Container>

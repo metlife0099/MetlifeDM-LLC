@@ -4,6 +4,8 @@
 
 **Enterprise digital marketing agency platform for USA businesses.**
 
+[Visit MetlifeDM](https://www.metlifedm.com/) · [Try the contractor lead cost calculator](https://www.metlifedm.com/contractor-lead-cost-calculator) · [Get the sample comparison worksheet](frontend/public/contractor-lead-worksheet.csv)
+
 Three-project MERN stack: a Node.js API, a React 19 public site, and a React 19 admin console — sharing one MongoDB database, one Stripe account, and one editorial design language.
 
 [![Node](https://img.shields.io/badge/Node-20+-1547FF?style=flat-square)](https://nodejs.org)
